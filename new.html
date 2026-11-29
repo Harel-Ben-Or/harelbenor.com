@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harel Ben Or Portfolio</title>
+<meta name="description" content="Harel Ben Or: Product Manager, Data and AI platforms. My work, with live projects you can open.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#F5F3EE;--card:#FFFFFF;--ink:#16191D;--mute:#5B6470;--soft:#8A919B;--line:#E3DFD6;--dot:#D9D4C8;--hi:#16191D;
+--c-career:#4A63D9;--c-geo:#0F8F84;--c-town:#C2690A;--c-port:#7C3AED;--c-play:#D02670;--c-skills:#5A8F12;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;margin:0;text-wrap:balance}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--paper)}
+.who h1{font-size:22px;letter-spacing:-.01em;line-height:1.1}
+.who p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri:hover{background:#000}
+.btn:focus-visible,.row:focus-visible,.node:focus-visible,summary:focus-visible{outline:2px solid var(--c-career);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:calc(100vh - 74px)}
+.map{position:relative;min-width:0;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+.map svg{display:block;width:100%;height:100%;max-height:calc(100vh - 74px);min-height:520px}
+.hint{position:absolute;left:20px;bottom:16px;color:var(--soft);font-size:13px;display:flex;gap:14px;flex-wrap:wrap;pointer-events:none}
+.hint i{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);margin-right:6px;vertical-align:-1px}
+.hint i.l{background:var(--ink)}
+.side{border-left:1px solid var(--line);background:var(--card);min-width:0;position:sticky;top:0;max-height:100vh;overflow:auto}
+.pane{padding:26px 28px 40px;display:flex;flex-direction:column;gap:18px}
+.kick{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.pane h2{font-size:28px;line-height:1.1;letter-spacing:-.015em}
+.pane p{margin:0}
+.lead{font-size:16px;color:#2B3036}
+.mute{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+.back{align-self:flex-start;border:0;background:none;padding:0;color:var(--mute);cursor:pointer;font-size:14px}
+.back:hover{color:var(--ink)}
+.spots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spot{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.spot b{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:24px;line-height:1.1}
+.spot span{font-size:13px;color:var(--mute);line-height:1.35}
+.sec{display:flex;flex-direction:column;gap:8px}
+.sec>h3{font-size:13px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;border-top:1px solid var(--line);background:var(--card);padding:12px 14px;cursor:pointer;width:100%}
+.row:first-child{border-top:0}
+.row:hover{background:#FAF9F6}
+.row .sw{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--c)}
+.row .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.row b{font-weight:600}
+.row span{font-size:13.5px;color:var(--mute);line-height:1.4}
+.row em{flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:2px 8px;margin-top:2px}
+.row .n{flex:none;color:var(--soft);font-size:13px;margin-top:2px}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.kv{display:flex;flex-direction:column;gap:3px}
+.kv>span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#3A4048}
+details{border:1px solid var(--line);border-radius:12px;padding:0 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--soft);font-weight:400}
+details[open] summary::after{content:"–"}
+summary small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+details ul,details ol{margin:0 0 14px;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+details>p{margin:0 0 14px}
+.wf li b{display:block;font-size:13px}
+.wf li p{margin:2px 0 0;color:#2B3036}
+.note{margin:0;font-size:13px;line-height:1.5;color:var(--mute)}
+.frame{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.frame iframe{width:100%;height:560px;max-height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.res{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.addr{font-weight:600;user-select:all;word-break:break-all}
+.flex{display:flex;gap:8px;flex-wrap:wrap}
+/* graph */
+.edge{stroke:var(--line);stroke-width:1.4;fill:none;transition:opacity .2s}
+.edge.h{stroke-width:1.8}
+.node{cursor:pointer;transition:opacity .2s}
+.node .hub{fill:var(--card);stroke:var(--c);stroke-width:2.5}
+.node .core{fill:var(--c)}
+.node text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.node .hl{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:21px;font-weight:700}
+.node .hs{font-size:13.5px;fill:var(--mute)}
+.node .lf{fill:var(--paper);stroke:var(--c);stroke-width:2}
+.node.live .lf{fill:var(--c)}
+.node .ll{font-size:15px;font-weight:500;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.node:hover .lf{r:8}
+.node:hover .ll{fill:var(--c)}
+.me circle{fill:var(--ink)}
+.me text{fill:#fff;font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700}
+svg.dim .g{opacity:.18}
+svg.dim .g.on{opacity:1}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@media (prefers-reduced-motion:reduce){.drift{animation:none}}
+@media (max-width:980px){
+ .wrap{grid-template-columns:1fr}
+ .map svg{max-height:none;min-height:0;height:auto}
+ .side{position:static;max-height:none;border-left:0;border-top:1px solid var(--line)}
+ .hint{position:static;padding:0 20px 12px}
+}
+@media (max-width:520px){
+ .pane{padding:22px max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px))}
+ .top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ .pane h2{font-size:24px}
+ .spots{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="who"><h1>Harel Ben Or</h1><p>Product Manager · Data &amp; AI platforms</p></div>
+ <nav class="acts" aria-label="Main"><button class="btn" id="b-home" type="button">Start</button><button class="btn" id="b-cv" type="button">One-page CV</button><button class="btn pri" id="b-ct" type="button">Contact</button></nav>
+</header>
+<main class="wrap">
+ <section class="map" aria-label="Map of my work">
+  <svg id="g" viewBox="0 0 1000 720" role="group" aria-label="Six areas of my work and the projects in each. Select a node to open it."></svg>
+  <div class="hint"><span><i></i>project</span><span><i class="l"></i>live: opens the real thing</span></div>
+ </section>
+ <aside class="side" id="side" aria-live="polite"><div class="pane" id="pane"></div></aside>
+</main>
+<script src="neural-data.js"></script>
+<script src="me-voice.js"></script>
+<script src="wf-data.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(c,x,fn){const b=el('button',c,x);b.type='button';b.onclick=fn;return b}
+function sv(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+const LIVE={signatures:['https://harel-ben-or-signature-check.hf.space','Try it live'],'base-to-tech':['https://base-to-tech.vercel.app','Open the live app (sign-in required)'],survivelmon:['https://harel-ben-or.github.io/survivalmon/','Play the real game'],hog:['https://harel-ben-or.github.io/HandOfGod-Play/','Play the real game']};
+const SPOTS=[["17","years in geospatial intelligence"],["~500","analysts adopted the standards I wrote"],["~10x","area coverage after I brought AI into the workflow"],["93.6","master's GPA, Information Science"]];
+const AVAIL="Israel · Hebrew (native) · English (fluent) · available from January 2027";
+const EMAIL='Baleshbenor1990@gmail.com',LI='https://www.linkedin.com/in/harel-ben-or-1b911a243';
+const CL=[
+ {k:'career',n:'Career',sh:'Career',s:'four roles in seven years',c:'var(--c-career)',items:ROLES.map((r,i)=>({t:['Data product','Analysis ops','Partnerships','Research team'][i]||r.title,go:()=>openCareer(i)}))},
+ {k:'geo',n:'Geospatial',sh:'Geospatial',s:'my home ground',c:'var(--c-geo)'},
+ {k:'town',n:'Products & AI agents',sh:'Products',s:'products and agent teams',c:'var(--c-town)'},
+ {k:'port',n:'Computer vision',sh:'Vision',s:'teaching machines to see',c:'var(--c-port)'},
+ {k:'play',n:'Games & film',sh:'Games',s:'systems you can feel',c:'var(--c-play)'},
+ {k:'skills',n:'Skills & education',sh:'Skills',s:'sorted by honest level',c:'var(--c-skills)',items:LEVELS.map((l,i)=>({t:l.name,go:()=>openSkills(i)}))}
+];
+CL.forEach(c=>{if(!c.items){c.cat=siteBy[c.k].cat.slice();c.items=c.cat.map(id=>({id,t:byId[id].title,go:()=>openProj(id)}))}});
+const clOf={};CL.forEach(c=>(c.cat||[]).forEach(id=>clOf[id]=c));
+const pane=$('#pane'),side=$('#side'),svg=$('#g');
+let cur=null;
+
+/* ---------- graph ---------- */
+const groups=[];let lastC=null;
+function tw(s,fs){return s.length*fs*0.56}
+function draw(){svg.textContent='';groups.length=0;
+ const compact=svg.clientWidth<620;lastC=compact;
+ const W=compact?640:1180,H=compact?600:760,CX=W/2,CY=H/2,RX=compact?205:330,RY=compact?200:250,FS=15;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ const hubs=CL.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/CL.length+Math.PI/CL.length;return{c,i,a,x:CX+RX*Math.cos(a),y:CY+RY*Math.sin(a)}});
+ hubs.forEach(h=>{h.up=h.y>CY+1;h.tY=h.up?h.y-50:h.y+48;h.sY=h.up?h.y-32:h.y+66});
+ const leaves=[];
+ hubs.forEach(h=>{const m=h.c.items.length,spread=Math.min(2.4,.48*m+.3),r=compact?62:118;
+  h.c.items.forEach((it,j)=>{const a=h.a+(m===1?0:(-spread/2+spread*j/(m-1)));
+   const L={h,it,x:h.x+r*1.15*Math.cos(a),y:h.y+r*.95*Math.sin(a)};L.live=!!(it.id&&LIVE[it.id]);
+   L.t=it.t+(L.live?' ↗':'');L.w=tw(L.t,FS);L.right=L.x>=h.x-4;leaves.push(L)})});
+ if(!compact){
+  leaves.forEach(L=>{if(L.right&&L.x+12+L.w>W-8)L.right=false;else if(!L.right&&L.x-12-L.w<8)L.right=true});
+  const box=L=>L.right?[L.x-8,L.x+12+L.w]:[L.x-12-L.w,L.x+8];
+  for(let k=0;k<120;k++){let moved=false;
+   for(let a=0;a<leaves.length;a++)for(let b=a+1;b<leaves.length;b++){const A=leaves[a],B=leaves[b],ba=box(A),bb=box(B);
+    if(ba[1]<bb[0]||bb[1]<ba[0])continue;const dy=B.y-A.y,need=23;if(Math.abs(dy)>=need)continue;
+    const s=(need-Math.abs(dy))/2+.5,d=dy>=0?1:-1;A.y-=s*d;B.y+=s*d;moved=true}
+   leaves.forEach(L=>hubs.forEach(h=>{const b=box(L),hw=Math.max(tw(h.c.n,21),tw(h.c.s,13.5))/2+8;if(b[1]<h.x-hw||b[0]>h.x+hw)return;
+    const top=Math.min(h.tY,h.sY)-16,bot=Math.max(h.tY,h.sY)+8;if(L.y>top&&L.y<bot){L.y+=(L.y<(top+bot)/2)?-2:2;moved=true}}));
+   leaves.forEach(L=>{L.y=Math.max(18,Math.min(H-18,L.y))});
+   if(!moved)break}}
+ hubs.forEach(h=>{const c=h.c,i=h.i,g=sv('g',{class:'g'});g.style.setProperty('--c',c.c);
+  const dr=sv('g',{class:'drift'});dr.style.setProperty('--dx',(Math.cos(h.a*3)*4).toFixed(1)+'px');dr.style.setProperty('--dy',(Math.sin(h.a*2)*5).toFixed(1)+'px');dr.style.animationDelay=(-i*1.7)+'s';
+  g.append(sv('line',{class:'edge',x1:CX,y1:CY,x2:h.x,y2:h.y}));
+  leaves.filter(L=>L.h===h).forEach(L=>{dr.append(sv('line',{class:'edge',x1:h.x,y1:h.y,x2:L.x,y2:L.y}));
+   if(compact){const d=sv('g',{class:'node'+(L.live?' live':''),'aria-hidden':'true'});d.append(sv('circle',{class:'lf',cx:L.x,cy:L.y,r:7}));dr.append(d);return}
+   const n=sv('g',{class:'node'+(L.live?' live':''),tabindex:0,role:'button','aria-label':L.it.t+(L.live?', live':'')});
+   n.append(sv('circle',{class:'lf',cx:L.x,cy:L.y,r:6.5}));
+   const tx=sv('text',{class:'ll',x:L.x+(L.right?12:-12),y:L.y+4.5,'text-anchor':L.right?'start':'end'});tx.textContent=L.t;n.append(tx);
+   n.addEventListener('click',()=>L.it.go());n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();L.it.go()}});dr.append(n)});
+  const hub=sv('g',{class:'node',tabindex:0,role:'button','aria-label':c.n+': '+c.s});
+  hub.append(sv('circle',{class:'hub',cx:h.x,cy:h.y,r:compact?26:22}),sv('circle',{class:'core',cx:h.x,cy:h.y,r:compact?9:7}));
+  const t1=sv('text',{class:'hl',x:compact?Math.max(70,Math.min(W-70,h.x)):h.x,y:compact?(h.up?h.y-40:h.y+58):h.tY,'text-anchor':'middle'});t1.textContent=compact?c.sh:c.n;if(compact)t1.style.fontSize='28px';
+  const ts=[t1];if(!compact){const t2=sv('text',{class:'hs',x:h.x,y:h.sY,'text-anchor':'middle'});t2.textContent=c.s;ts.push(t2)}
+  ts.forEach(t=>{t.setAttribute('paint-order','stroke');t.style.stroke='var(--paper)';t.style.strokeWidth='6px';t.style.strokeLinejoin='round';hub.append(t)});
+  hub.addEventListener('click',()=>openCluster(c));hub.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCluster(c)}});
+  dr.append(hub);g.append(dr);svg.append(g);
+  g.addEventListener('mouseenter',()=>focusG(i,true));g.addEventListener('mouseleave',()=>focusG(cur,false));groups.push(g)});
+ const me=sv('g',{class:'me node',tabindex:0,role:'button','aria-label':'Start: who I am'});
+ me.append(sv('circle',{cx:CX,cy:CY,r:compact?58:46}));
+ const m1=sv('text',{x:CX,y:CY-2,'text-anchor':'middle','font-size':compact?24:18});m1.textContent='Harel';
+ const m2=sv('text',{x:CX,y:CY+(compact?22:17),'text-anchor':'middle','font-size':compact?15:12,'font-weight':500,opacity:.75});m2.textContent='start here';
+ me.append(m1,m2);me.addEventListener('click',()=>openHome());me.addEventListener('keydown',e=>{if(e.key==='Enter')openHome()});svg.append(me);
+ focusG(cur,false)}
+addEventListener('resize',()=>{if((svg.clientWidth<620)!==lastC)draw()});
+function focusG(i,hover){if(i==null||i<0){svg.classList.remove('dim');groups.forEach(g=>g.classList.remove('on'));return}
+ svg.classList.add('dim');groups.forEach((g,k)=>g.classList.toggle('on',k===i))}
+function mark(c){cur=c?CL.indexOf(c):null;focusG(cur,false)}
+
+/* ---------- panel helpers ---------- */
+function show(hash){pane.textContent='';side.scrollTop=0;if(hash!=null){try{history.replaceState(null,'',hash?'#'+hash:location.pathname)}catch(e){}}
+ if(innerWidth<=980&&started){const y=side.getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'auto'})}}
+let started=false;
+function kick(t,c){const k=el('div','kick',t);if(c)k.style.color=c;return k}
+function back(label,fn){return btn('back','‹ '+label,fn)}
+function row(o){const b=btn('row',null,o.go);b.style.setProperty('--c',o.c||'var(--ink)');b.append(el('i','sw'));const t=el('span','tx');t.append(el('b',null,o.t));if(o.s)t.append(el('span',null,o.s));b.append(t);if(o.live)b.append(el('em',null,'live'));if(o.n!=null)b.append(el('span','n',o.n));return b}
+function sec(title,nodes){const s=el('div','sec');s.append(el('h3',null,title));nodes.forEach(n=>s.append(n));return s}
+function spots(){const s=el('div','spots');SPOTS.forEach(r=>{const d=el('div','spot');d.append(el('b',null,r[0]),el('span',null,r[1]));s.append(d)});return s}
+function det(h,sub,open){const d=el('details'),s=el('summary'),w=el('span');w.append(document.createTextNode(h));if(sub)w.append(el('small',null,sub));s.append(w);d.append(s);if(open)d.open=true;return d}
+function contactBits(){const f=el('div','sec'),ad=el('span','addr',EMAIL),r=el('div','flex'),cp=btn('btn pri','Copy my email',()=>{const t=cp.textContent;try{navigator.clipboard.writeText(EMAIL).then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent=t,1600)},()=>{selectText(ad)})}catch(e){selectText(ad)}}),a=el('a','btn','LinkedIn ↗');
+ a.href=LI;a.target='_blank';a.rel='noopener';r.append(cp,a);f.append(ad,r);return f}
+function selectText(n){try{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+
+/* ---------- views ---------- */
+function openHome(){show('');mark(null);
+ pane.append(kick('Start here'),el('h2',null,'Product manager for data and AI platforms'),
+  el('p','lead','Seventeen years in geospatial intelligence, leading data products and teams. Now I build products with AI: tools, models, agent teams and games. The map shows real work; nodes marked live open the real thing.'),
+  spots());
+ const live=Object.keys(LIVE).map(id=>row({t:byId[id].title,s:byId[id].line,c:clOf[id]?clOf[id].c:'var(--ink)',live:true,go:()=>openProj(id)}));
+ const ll=el('div','list');live.forEach(r=>ll.append(r));pane.append(sec('Live: open the real thing',[ll]));
+ const al=el('div','list');CL.forEach(c=>al.append(row({t:c.n,s:c.s,c:c.c,n:c.items.length,go:()=>openCluster(c)})));pane.append(sec('All of it, by area',[al]));
+ pane.append(el('p','small',AVAIL))}
+function openCluster(c){if(c.k==='career')return openCareer(-1);if(c.k==='skills')return openSkills(-1);show('a-'+c.k);mark(c);
+ pane.append(back('Start',openHome),kick(c.n,c.c),el('h2',null,siteBy[c.k].title||c.n));
+ const l=el('div','list');c.cat.forEach(id=>l.append(row({t:byId[id].title,s:byId[id].line,c:c.c,live:!!LIVE[id],go:()=>openProj(id)})));pane.append(l)}
+function openProj(id){const p=byId[id],c=clOf[id];if(!p)return openHome();show('p-'+id);mark(c);
+ pane.append(back(c?c.n:'Start',()=>c?openCluster(c):openHome()),kick(c?c.n:'Project',c&&c.c),el('h2',null,p.title),el('p','lead',p.line));
+ if(LIVE[id]){const a=el('a','btn pri',LIVE[id][1]+' ↗');a.href=LIVE[id][0];a.target='_blank';a.rel='noopener';a.style.alignSelf='flex-start';pane.append(a)}
+ if(typeof EXTRA==='object'&&EXTRA[id])EXTRA[id](pane,p,el,btn);
+ if(p.shot){const im=el('img','shot');im.src=p.shot;im.alt='Screenshot of '+p.title+'. '+(p.cap||'');im.loading='lazy';pane.append(im);if(p.cap)pane.append(el('p','small',p.cap))}
+ [["What it is",p.what],["My part",p.part],["What it shows",p.shows]].forEach(r=>{if(!r[1])return;const k=el('div','kv');k.append(el('span',null,r[0]),el('p',null,r[1]));pane.append(k)});
+ if(p.stack&&p.stack.length){const k=el('div','kv'),t=el('div','tags');p.stack.forEach(x=>t.append(el('span',null,x)));k.append(el('span',null,'Built with'),t);pane.append(k)}
+ if(typeof WF==='object'&&WF[id]){const d=det('How it was built','the product steps, from this project’s own files');const o=el('ol','wf');WF[id].forEach(r=>{const li=el('li'),g=STG[r[0]];const b=el('b',null,g[0]);b.style.color=g[2]==='#A3E635'?'#5A8F12':g[2];li.append(b,el('p',null,r[1]));o.append(li)});d.append(o);pane.append(d)}}
+function openCareer(i){const c=CL[0];show('career');mark(c);
+ pane.append(back('Start',openHome),kick('Career',c.c),el('h2',null,'Four roles in seven years'));
+ const w=el('div');ROLES.forEach((r,k)=>{const d=det(r.title,r.sub,i<0?k===0:k===i);const u=el('ul');r.pts.forEach(p=>u.append(el('li',null,p)));d.append(u);w.append(d)});pane.append(w,el('p','small','Military work is described by type and impact only.'))}
+function openSkills(i){const c=CL[5];show('skills');mark(c);
+ pane.append(back('Start',openHome),kick('Skills & education',c.c),el('h2',null,'Education and skills'));
+ const ed=el('div');[["Master's in Information Science","Bar-Ilan University, Information Technologies track, 2024 to 2026. GPA 93.6. Coursework: supervised and unsupervised ML, deep learning, LLMs and knowledge graphs, big data, SQL, Python, BI."],["B.A. Geography","Ben-Gurion University of the Negev, 2017 to 2019. Accelerated two-year track."]].forEach(e=>{const d=det(e[0],null,false);d.append(el('p',null,e[1]));ed.append(d)});pane.append(sec('Education',[ed]));
+ LEVELS.forEach((lv,k)=>{const w=el('div');lv.skills.forEach((s,j)=>{const d=det(s.n,null,k===i&&j===0);d.append(el('p',null,s.e));if(s.p&&s.p.length){const f=el('div','flex');f.style.marginBottom='14px';s.p.forEach(id=>{if(byId[id])f.append(btn('btn',byId[id].title,()=>openProj(id)))});d.append(f)}w.append(d)});pane.append(sec(lv.name,[w]))})}
+function openCV(){show('cv');mark(null);
+ pane.append(back('Start',openHome),kick('One-page CV'),el('h2',null,'Harel Ben Or, in brief'),
+  el('p','lead','Platform and data leader with 17 years in the IDF intelligence community. I turn user needs into requirements, KPIs and priorities with engineering teams, and turn large, complex, multi-source data into clear, actionable insights. I am looking for product roles in data and AI platforms.'),spots());
+ const w=el('div');ROLES.forEach((r,k)=>{const d=det(r.title,r.sub,k===0);const u=el('ul');r.pts.forEach(p=>u.append(el('li',null,p)));d.append(u);w.append(d)});pane.append(sec('Experience',[w]));
+ const ed=el('div','list');ed.append(row({t:"Master's in Information Science, GPA 93.6",s:'Bar-Ilan University, 2024 to 2026',c:'var(--c-skills)',go:()=>openSkills(-1)}),row({t:'B.A. Geography',s:'Ben-Gurion University of the Negev, 2017 to 2019',c:'var(--c-skills)',go:()=>openSkills(-1)}));pane.append(sec('Education',[ed]));
+ const t=el('div','tags');LEVELS[0].skills.forEach(s=>t.append(el('span',null,s.n)));pane.append(sec('Strongest skills',[t]),sec('Contact',[contactBits()]),el('p','small',AVAIL))}
+function openContact(){show('contact');mark(null);
+ pane.append(back('Start',openHome),kick('Contact'),el('h2',null,'Get in touch'),el('p','lead','The fastest way to reach me is email. I usually answer within a day.'),contactBits(),el('p','small',AVAIL))}
+
+$('#b-home').onclick=openHome;$('#b-cv').onclick=openCV;$('#b-ct').onclick=openContact;
+function route(){const h=decodeURIComponent(location.hash.slice(1));
+ if(h.startsWith('p-')&&byId[h.slice(2)])return openProj(h.slice(2));
+ if(h.startsWith('a-')){const c=CL.find(x=>x.k===h.slice(2));if(c)return openCluster(c)}
+ if(h==='cv')return openCV();if(h==='contact')return openContact();if(h==='career')return openCareer(-1);if(h==='skills')return openSkills(-1);openHome()}
+draw();route();started=true;addEventListener("hashchange",route);
+})();
+</script>
+</body>
+</html>
