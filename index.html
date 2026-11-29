@@ -113,6 +113,9 @@ details .in{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
 .shot{padding:0;border:1px solid var(--line);border-radius:4px;background:none;overflow:hidden;display:block;width:100%}
 .shot img{display:block;width:100%;max-height:230px;object-fit:contain;background:#05070A}
 .kv{display:flex;flex-direction:column;gap:4px}
+.frame{display:flex;flex-direction:column;gap:6px}.frame iframe{width:100%;height:560px;max-height:70vh;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:#fff}
+.note{margin:0;font-size:12.5px;line-height:1.5;opacity:.78}
+.res{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;line-height:1.45}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tags span{font:11px 'JetBrains Mono',monospace;border:1px solid var(--line2);border-radius:3px;padding:4px 7px;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -204,7 +207,7 @@ const SPOTS=[["17","years in geospatial intelligence"],["~500","analysts adopted
 const AVAIL="Israel · Hebrew (native) · English (fluent) · available from January 2027";
 const pb=$('#pb'),panel=$('#panel');
 let sel=0,G=null,tk=0;
-const LIVE={survivelmon:['https://harel-ben-or.github.io/survivalmon/','Play the real game'],hog:['https://harel-ben-or.github.io/HandOfGod-Play/','Play the real game'],'base-to-tech':['https://base-to-tech.vercel.app','Open the live app (sign-in required)']};
+const LIVE={survivelmon:['https://harel-ben-or.github.io/survivalmon/','Play the real game'],hog:['https://harel-ben-or.github.io/HandOfGod-Play/','Play the real game'],'base-to-tech':['https://base-to-tech.vercel.app','Open the live app (sign-in required)'],signatures:['https://harel-ben-or-signature-check.hf.space','Try it live']};
 $('#st-n').textContent=(A.length-1)+' areas · '+PROJECTS.length+' projects';
 
 /* ---------- typing ---------- */
@@ -256,6 +259,7 @@ function openProj(id){const a=A.find(x=>x.cat&&x.cat.includes(id)),p=byId[id];hi
 head(a.n+' · project',a.c,p.title);pb.insertBefore(btn('bk','‹ back to '+a.n,()=>openArea(a.i)),pb.firstChild);
 pb.append(el('p',null,p.line));
 if(LIVE[id]){const l=el('a','btn pri live',LIVE[id][1]+' ↗');l.href=LIVE[id][0];l.target='_blank';l.rel='noopener';pb.append(l)}
+if(typeof EXTRA==='object'&&EXTRA[id])EXTRA[id](pb,p,el,btn);
 if(WF[id]){pb.append(el('div','lab','How it was built'),wfList(id))}
 if(p.shot){const im=el('img');im.src=p.shot;im.alt='Screenshot of '+p.title+'. '+p.cap;const b=btn('shot',null,()=>{const big=el('img');big.src=p.shot;big.alt=im.alt;const o=over(big);big.onclick=o._close});b.setAttribute('aria-label','Enlarge screenshot of '+p.title);b.append(im);pb.append(b,el('p','lab',p.cap))}
 [["What it is",p.what],["My part",p.part],["What it shows",p.shows]].forEach(r=>{const k=el('div','kv');k.append(el('span','lab',r[0]),el('p',null,r[1]));pb.append(k)});

@@ -18,13 +18,23 @@ PROJECTS.push({id:"portfolio",title:"This portfolio",shot:null,
 byId.portfolio=PROJECTS[PROJECTS.length-1];
 siteBy.town.cat.push("portfolio");
 
-/* The signature project shown is the newer solo build (fraud-detection-signatures), not the earlier master's course project. */
-(function(p){p.title="Signature Check";
- p.line="Compares handwritten signatures and says whether they look like the same hand or a forgery, in five plain answers.";
- p.what="A website and a model. Upload up to ten signatures and up to five known references; each one gets an answer from genuine to forged, most suspicious first. The model turns each signature into 256 numbers and compares distances, so it works on people it has never seen and nobody has to be registered.";
- p.part="A solo project. I set the goal, chose the public datasets (English, Bengali, Hindi, Dutch and Persian signatures), decided the five answer levels and how strict each line is, and judged the results. AI tools wrote the code; training ran on free cloud GPUs.";
- p.shows="I report what a model is bad at, not only what it is good at. It catches someone else's signature well and practised copies only moderately, and the page says so.";
- p.stack=["Siamese network","ResNet-18","Triplet loss","PyTorch","ONNX","FastAPI"];})(byId.signatures);
+/* Signature Check: hosted on Hugging Face, see PORTFOLIO.md in Harel-Ben-Or/fraud-detection-signatures.
+   The card served by the Space is the source of truth. SIGCARD is the last good copy (fallback when the Space is asleep). */
+var SIGURL="https://harel-ben-or-signature-check.hf.space";
+var SIGCARD={"title":"Signature check","line":"I built a neural network that compares handwritten signatures and flags the ones that look forged.","what":"A website where you add signatures you know are genuine and the ones you want to check. Each one is cleaned of paper, ink colour and lighting, turned into 256 numbers by a Siamese ResNet-18 trained with a triplet loss, and placed on a five-answer scale from genuine to forged.","part":"I built it end to end: gathering and cleaning ten public signature datasets, training on Kaggle, setting the answer thresholds on people the network never saw, and the website, working with an AI coding assistant.","shows":"Metric learning that works for people it was never trained on, honest evaluation on held-out writers, and a model served on a CPU behind a privacy-first web page that stores no images.","stack":["Python","PyTorch","ResNet-18","Triplet loss","ONNX Runtime","OpenCV","FastAPI","JavaScript","Docker","Hugging Face Spaces"],"results":["Practised forgeries: 19.0% equal error rate with 1 reference, 16.6% with 3","Another person's signature: 5.1% equal error rate with 1 reference, 3.1% with 3","Measured on 74 validation people it never trained on; not yet scored on the test people","Clean scans only; phone photos are less accurate"],"updated":"2026-11-29"};
+function sigApply(c){var p=byId.signatures;if(!c||typeof c.title!=="string")return;
+ ["title","line","what","part","shows","updated"].forEach(function(k){if(typeof c[k]==="string"&&c[k])p[k]=c[k]});
+ ["stack","results"].forEach(function(k){if(Array.isArray(c[k])&&c[k].length)p[k]=c[k].map(String)})}
+(function(){var c=null;try{c=JSON.parse(localStorage.getItem("sigcard")||"null")}catch(e){}
+ sigApply(SIGCARD);if(c&&c.updated>=SIGCARD.updated)sigApply(c);
+ if(window.fetch){var ac=window.AbortController?new AbortController():null;var t=setTimeout(function(){if(ac)ac.abort()},20000);
+  fetch(SIGURL+"/portfolio.json",ac?{signal:ac.signal}:{}).then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(t);if(j&&typeof j.title==="string"){sigApply(j);try{localStorage.setItem("sigcard",JSON.stringify(j))}catch(e){}}}).catch(function(){clearTimeout(t)})}})();
+/* Extra blocks shown inside a project's drawer, after its live link. */
+var EXTRA={signatures:function(pb,p,el,btn){
+ pb.append(el("p","note","Hosted on a free server that sleeps; the first visit can take about a minute."));
+ var f=el("div","frame");var b=btn("btn","Show it here",function(){var i=document.createElement("iframe");i.src=SIGURL+"/";i.title="Signature check, live";i.loading="lazy";i.setAttribute("referrerpolicy","no-referrer");f.textContent="";f.append(el("p","note","Loading the live app. If it is waking up, this can take about a minute."),i)});f.append(b);pb.append(f);
+ if(p.results&&p.results.length){pb.append(el("div","lab","Results"));var u=el("ul","res");p.results.forEach(function(r){u.append(el("li",null,r))});pb.append(u)}
+ pb.append(el("p","note","A machine-learning demo, not forensic evidence. Uploaded images are processed in memory and never stored or logged. The model weights are private."+(p.updated?" Last updated "+p.updated+".":"")))}};
 (function(s){s.e="Master's grades of 98 to 100 in deep learning and unsupervised ML, course projects, and two self-driven projects: ship detection and signature verification."})(LEVELS[1].skills.find(function(k){return /Applied ML/.test(k.n)}));
 
 var WF={
@@ -33,7 +43,7 @@ var WF={
   [1,"Phone photos were left out of the installed model: it is trained on clean scans, and the page says tilted or dim photos are not handled yet. A slightly better setting was rejected because it did not hold up on the validation people."],
   [2,"Writers are split 70/15/15, so every test writer is a stranger to the model. Five answers are set by four distance lines, tuned so at most about 5% of forgeries are called likely genuine."],
   [4,"47 automated tests. With one reference, the error rate is 5.1% for another person's signature and 19.0% for a practised forgery. The write-up notes the lines were set on the same people they were measured on, so the figures are a little optimistic."],
-  [5,"Changed after testing: a stricter \"likely genuine\" line with the distances shown, then five-level answers and up to 40 checks at once. Packaged to run on Hugging Face Spaces; not online yet."]
+  [5,"Changed after testing: a stricter \"likely genuine\" line with the distances shown, then five-level answers and up to 40 checks at once. Now live on a free Hugging Face Space that rebuilds itself on every push to the repo."]
  ],
  portfolio:[
   [0,"The user is a hiring manager with two minutes. The job: show real work fast, without overclaiming."],
