@@ -35,6 +35,23 @@ var EXTRA={signatures:function(pb,p,el,btn){
  var f=el("div","frame");var b=btn("btn","Show it here",function(){var i=document.createElement("iframe");i.src=SIGURL+"/";i.title="Signature check, live";i.loading="lazy";i.setAttribute("referrerpolicy","no-referrer");f.textContent="";f.append(el("p","note","Loading the live app. If it is waking up, this can take about a minute."),i)});f.append(b);pb.append(f);
  if(p.results&&p.results.length){pb.append(el("div","lab","Results"));var u=el("ul","res");p.results.forEach(function(r){u.append(el("li",null,r))});pb.append(u)}
  pb.append(el("p","note","A machine-learning demo, not forensic evidence. Uploaded images are processed in memory and never stored or logged. The model weights are private."+(p.updated?" Last updated "+p.updated+".":"")))}};
+
+/* Earth Watch: its own repo (earth-watch), live on a Hugging Face Space. Every figure here comes from its README and EVAL. */
+var EWURL="https://harel-ben-or-earth-watch.hf.space";
+PROJECTS.push({id:"earthwatch",title:"Earth Watch",shot:null,
+ line:"Live maps from free public data: where new building may have started, shop prices by branch, and who can reach a cheap supermarket.",
+ what:"A small open GeoAI pipeline with three pages. Places to check: monthly Sentinel-2 images of Gush Dan flag places that started to look built, as a list for an analyst. Retail prices: one day of shelf prices from 557 Shufersal and Carrefour branches, with a basket index per branch. Groceries and income: 3,037 neighbourhoods compared on how far their homes are from a cheap branch on foot, by car and by bus, against the CBS socio-economic index.",
+ part:"I set the questions, the definitions and the targets, chose the data, decided what to keep and what to drop after each test, and judged every result on the map. AI tools wrote the code.",
+ shows:"I measure before I claim. The first version was right about 38% of the time, and it took seven written rounds to get there; the groceries answer turned out to be car ownership, not price.",
+ stack:["Python","Sentinel-2","U-Net","PostGIS","FastAPI","MapLibre","GTFS","Spatial statistics (PySAL)","Docker","Hugging Face Spaces"],
+ results:["New building, Gush Dan, 2020 to mid-2023: 31 of 33 sampled detections were real, and 29 of 37 real changes were found","Tip list for an analyst: 42 of 59 sampled half-year tips were real","Groceries: 12% of residents in the poorest tenth have no car and no cheap branch within an hour, against 2% in the richest"]});
+byId.earthwatch=PROJECTS[PROJECTS.length-1];
+siteBy.geo.cat.push("earthwatch");
+EXTRA.earthwatch=function(pb,p,el,btn){
+ pb.append(el("p","note","Hosted on a free server that sleeps; the first visit can take about a minute."));
+ var f=el("div","frame");var b=btn("btn","Show it here",function(){var i=document.createElement("iframe");i.src=EWURL+"/groceries";i.title="Earth Watch, live";i.loading="lazy";i.setAttribute("referrerpolicy","no-referrer");f.textContent="";f.append(el("p","note","Loading the live maps. If the server is waking up, this can take about a minute."),i)});f.append(b);pb.append(f);
+ pb.append(el("div","lab","Results"));var u=el("ul","res");p.results.forEach(function(r){u.append(el("li",null,r))});pb.append(u);
+ pb.append(el("p","note","The samples were labelled with AI help from public imagery and have not yet been checked by a person. A coarse screen for an analyst, not an accurate statistic. Prices come from two chains only."))};
 (function(s){s.e="Master's grades of 98 to 100 in deep learning and unsupervised ML, course projects, and two self-driven projects: ship detection and signature verification."})(LEVELS[1].skills.find(function(k){return /Applied ML/.test(k.n)}));
 
 var WF={
@@ -81,6 +98,14 @@ var WF={
   [2,"Written cleaning and matching rules: bus segments implying over 100 km/h or with gaps over 3 minutes are dropped; two earthquake reports are the same event within 30 seconds and 150 km."],
   [4,"Raw bus data went from 2.3 million pings to 1.19 million clean ones. The road network extracted from GPS traces matches OpenStreetMap at 77% precision and 69% recall, up from 71% and 56% with a simple threshold. The construction model is tested on held-out 2 km blocks, because random pixels leak."],
   [5,"A failure caught on the map and fixed: light rail inside the bus feed had become the top \"congestion corridor\". It runs as one Docker stack on a laptop, with a static snapshot."]
+ ],
+ earthwatch:[
+  [0,"The user is an analyst who needs a free, coarse screen of where new building may have started, not an exact statistic. Two more questions came later: do new bus routes confirm a flag, and do poorer neighbourhoods pay more for groceries?"],
+  [1,"One 289 km² test region first, then Gush Dan. Left out on purpose: all of Israel, retraining for Gush Dan, and chains whose price files need a login."],
+  [2,"Written definitions before measuring: built-up is any built surface; a change is not built in the 2019 baseline, then built three months running; the smallest change reported is 0.25 ha. Targets: precision 0.80, recall 0.60."],
+  [3,"Monthly satellite composites, a U-Net per month and a yearly check, polygons in PostGIS, an API and map pages. The monthly job gives the same result when it runs twice."],
+  [4,"Seven rounds, from about 38% right to 31 of 33 sampled detections real and 29 of 37 real changes found. Fixes that did not hold up were recorded and dropped. The labels were made with AI help and are not yet checked by a person."],
+  [5,"Live on a free Hugging Face Space with all three pages. The groceries analysis changed as it went: counting one change between bus lines moved the result, and the page now leads with the answer."]
  ],
  elections:[
   [4,"Joining 2011 statistical areas to 2022 polygons by code placed only 48% of votes correctly. The rebuild places 99.5%."]
