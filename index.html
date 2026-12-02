@@ -269,8 +269,11 @@ var LIVE=/(^|\.)harelbenor\.com$/.test(location.hostname)&&window.top===window;
 function rid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)}
 var SQ=[],STimer=0,SID=rid(),ST0=Date.now(),SREF=(new URLSearchParams(location.search).get("r")||"").replace(/[^\w.-]/g,"").slice(0,40),AID;
 try{AID=localStorage.getItem("harelbenor.anonId");if(!AID){AID=rid();localStorage.setItem("harelbenor.anonId",AID)}}catch(e){AID=AID||rid()}
+/* Harel's own browsers: open the site once with ?me=1 and this browser never sends stats again (?me=0 undoes it) */
+var ME=false;try{var mq=new URLSearchParams(location.search).get("me");if(mq==="1")localStorage.setItem("harelbenor.me","1");if(mq==="0")localStorage.removeItem("harelbenor.me");ME=localStorage.getItem("harelbenor.me")==="1"}catch(e){}
+if(ME&&DRY)console.log("[stats] off for this browser (?me=1)");
 function track(ev,props){
-  if(!LIVE&&!DRY)return;
+  if(ME||(!LIVE&&!DRY))return;
   var p={distinct_id:AID,$session_id:SID,$current_url:location.origin+location.pathname,$host:location.host,$pathname:location.pathname,
     $referrer:document.referrer||"$direct",$device_type:matchMedia("(pointer: coarse)").matches?"Mobile":"Desktop",
     $screen_width:screen.width,$screen_height:screen.height,$lib:"portfolio",ref:SREF||null};
