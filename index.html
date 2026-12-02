@@ -397,7 +397,9 @@ var PROJECTS=[
   what:"Each scout covers one domain, reads the news first, keeps a watchlist of companies and writes down what it learned for its next run. A manager agent removes duplicates and writes one report. A checker keeps old entries fresh. Walk into their house, click an agent to see its schedule and its latest run, and open the board on the wall to see how the tracker works.",
   part:"Harel wrote the operating rules and keeps tightening them, including a verification rule: a find counts only if it appears on the company's official page.",
   shows:"He designs processes that improve with every run and have quality rules built in.",
-  stack:["Claude scheduled agents","Shared database","Playbooks","PixelLab","JavaScript"],link:"scout-house/",linkText:"Walk into the house",linkNote:"The roles shown inside are examples; the real finds are private."},
+  stack:["Claude scheduled agents","Shared database","Playbooks","PixelLab","JavaScript"],link:"scout-house/",linkText:"Walk into the house",linkNote:"The roles shown inside are examples; the real finds are private.",
+  show:[{k:"poster",art:"scoutposter",t:"Poster",s:"The crew on one page",src:"scout-house/poster.html"}],
+  showNote:"Tap it to open it full screen."},
  {id:"shirutim",title:"Sherut(im) LaTzarchan",shot:"shots/shirutim.jpg",cap:"The prototype, centered on Tel Aviv.",line:"A phone-first guide to public toilets in Israel that you can rate in ten seconds.",
   what:"Finds nearby public toilets on a map and lets people rate them on six playful measures, scored in toilet-paper rolls. The goal is serious: visible scores give businesses a reason to keep their toilets clean. The name is a Hebrew pun on a consumer-affairs phrase.",
   part:"His idea, name, rating design and tone of voice. He checked first that no active Hebrew product like it exists.",
@@ -514,6 +516,7 @@ function say(text){return el("p","intro",text)}
 /* small 3D previews for the Signature check pieces */
 var SHOWART={
  poster:'<div class="paper"><img src="sig/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
+ scoutposter:'<div class="paper"><img src="scout-house/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
  deck:'<div class="deck"><img class="d3" src="sig/thumb-slide13.jpg" alt=""><img class="d2" src="sig/thumb-slide2.jpg" alt=""><img class="d1" src="sig/thumb-slide0.jpg" alt=""></div><i class="shadow"></i>',
  sim:'<div class="screen"><img src="sig/thumb-sim.jpg" alt=""><i class="scan"></i><i class="dot a"></i><i class="dot b"></i><i class="dot c"></i></div><i class="shadow"></i>'
 };
@@ -539,7 +542,7 @@ function projectDetails(p,open){
   if(p.link){var lr=el("dd","live-row");lr.appendChild(linkBtn(p.link,p.linkText,"primary","live:"+p.id));if(p.linkNote)lr.appendChild(el("span","small",p.linkNote));dl.appendChild(lr)}
   if(p.show){dl.appendChild(el("dt",null,"How it works"));var sg=el("dd","show3d");
     p.show.forEach(function(m){var b=el("button","tile t-"+m.k);b.type="button";b.setAttribute("data-track","show:"+p.id+":"+m.k);b.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" full screen");
-      var art=el("div","art");art.innerHTML=SHOWART[m.k];b.appendChild(art);var c=el("span","tcap");c.appendChild(el("b",null,m.t));c.appendChild(el("small",null,m.s));b.appendChild(c);
+      var art=el("div","art");art.innerHTML=SHOWART[m.art||m.k];b.appendChild(art);var c=el("span","tcap");c.appendChild(el("b",null,m.t));c.appendChild(el("small",null,m.s));b.appendChild(c);
       b.addEventListener("click",function(){openViewer(m.src,m.t,b)});sg.appendChild(b)});dl.appendChild(sg);
     if(p.showNote)dl.appendChild(el("dd","small",p.showNote))}
   if(p.results){dl.appendChild(el("dt",null,"Results"));var rd=el("dd"),ru=el("ul","res");p.results.forEach(function(r){ru.appendChild(el("li",null,r))});rd.appendChild(ru);dl.appendChild(rd)}
