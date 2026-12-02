@@ -451,8 +451,8 @@ var SITES=[
   say:"Twelve AI scouts, a manager that merges their finds, and a checker that keeps them fresh."},
  {key:"port",name:"Ship detector",title:"Computer vision: ships",x:42,z:10,h:1.000,az:1.1,cat:["ships"],
   say:"Finds ships in satellite images and estimates which way each one is heading."},
- {key:"play",hide:true,name:"Games & film",title:"Games, a film and a tunnel",x:34,z:-18,h:3.200,az:.9,cat:["merge","hog","survivelmon","four-circles","tunnels"],
-  say:"Three games in progress, a short film and a tunnel generator."},
+ {key:"play",name:"Survivelmon",title:"A game: Survivelmon",x:34,z:-18,h:3.200,az:.9,cat:["survivelmon"],
+  say:"A pixel-art survival game you can play in the browser or on a phone."},
  {key:"campus",name:"Education",title:"Education and skills",x:8,z:-30,h:4.200,az:.1,
   say:"Master's in Information Science, GPA 93.6. Skills are sorted by honest level."},
  {key:"kitchen",hide:true,name:"Kitchen",title:"",x:-14,z:-38,h:2.400,az:-.3,say:""},
@@ -525,7 +525,7 @@ var RENDER={
  base:function(b){
   spots(b);
   b.appendChild(block("What he did","Owned the roadmap of a data platform used daily by hundreds of analysts: user needs, priorities with engineering teams, KPIs and the data model. Led teams of 10 to more than 60."));
-  b.appendChild(block("What he builds now","Products with AI tools: a GeoAI pipeline with live maps, a signature-checking model, a ship detector and a crew of AI agents. He owns the product and the decisions; AI tools write most of the code."));
+  b.appendChild(block("What he builds now","Products with AI tools: a GeoAI pipeline with live maps, a signature-checking model, a ship detector, a crew of AI agents and a game. He owns the product and the decisions; AI tools write most of the code."));
   b.appendChild(block("What he is looking for","Product roles in data and AI platforms, geospatial, intelligence and defense tech, govtech and cyber threat intelligence."));
   var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature check");sg.type="button";sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
   var cvb=el("button","btn","CV on one page");cvb.type="button";cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
@@ -533,7 +533,6 @@ var RENDER={
   b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"));
  },
  career:function(b){roles(b,true);b.appendChild(el("p","label","Military work is described by type and impact only."))},
- play:function(b){var g=el("button","btn","Try small playable demos");g.type="button";g.addEventListener("click",function(){openArcade(0)});b.appendChild(g);renderProjects(b,siteBy.play.cat,null)},
  campus:function(b){
   b.appendChild(block("Master's in Information Science","Bar-Ilan University, Information Technologies track, 2024 to 2026. GPA 93.6. Coursework: supervised and unsupervised ML, deep learning, LLMs and knowledge graphs, big data, SQL, Python, BI."));
   b.appendChild(block("B.A. Geography","Ben-Gurion University of the Negev, 2017 to 2019. Accelerated two-year track."));
