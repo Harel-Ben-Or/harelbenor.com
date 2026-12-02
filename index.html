@@ -238,17 +238,6 @@ summary .live{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text
     </div>
     <div class="scale"><i></i><span class="label">Tap a place to open it &middot; drag to turn</span></div>
     <nav id="fallback" aria-label="Places"></nav>
-    <div id="hello">
-      <div class="hello-card" role="dialog" aria-labelledby="hello-h">
-        <h2 id="hello-h">Product manager for data and AI platforms</h2>
-        <p>17 years in geospatial intelligence, leading a data platform and the teams around it. Each place on this island opens one part of his work.</p>
-        <div class="row">
-          <button class="btn primary" id="h-tour" type="button">Start the tour</button>
-          <button class="btn" id="h-free" type="button">Explore the island</button>
-          <button class="btn" id="h-facts" type="button">CV on one page</button>
-        </div>
-      </div>
-    </div>
   </div>
   <aside id="panel" aria-live="polite">
     <div class="p-head"><div><span class="label" id="p-kicker"></span><h2 id="p-title"></h2></div><button class="x" id="p-close" type="button" aria-label="Close and return to the map">&times;</button></div>
@@ -454,14 +443,15 @@ var SITES=[
   say:"17 years in geospatial intelligence. In his last role he owned the roadmap of a data platform that hundreds of analysts use every day. Now he is moving into product management in tech."},
  {key:"career",name:"Career",title:"Four roles in seven years",x:-32,z:16,h:9.500,az:-.5,
   say:"A research team, international strategy, wartime operations, then a data product. Open a role for the details."},
- {key:"lookout",hide:true,name:"Lookout",title:"",x:-30,z:-14,h:7.500,az:-.9,say:""},
- {key:"geo",name:"Geospatial",title:"Geospatial work",x:-4,z:-2,h:8.500,az:.3,cat:["earthwatch","geo-pipelines","elections"],
-  say:"His home ground, rebuilt on the open-source stack, now with a live GeoAI pipeline."},
- {key:"town",name:"Products & AI",title:"Products and AI agents",x:14,z:24,h:2.200,az:.5,cat:["base-to-tech","village","scouts","shirutim"],
-  say:"Two products for people and two teams of AI agents. He found each problem and decided what to build."},
- {key:"port",name:"Computer vision",title:"Computer vision",x:42,z:10,h:1.000,az:1.1,cat:["signatures","ships","cnn","parking"],
-  say:"Models that check signatures, find ships and show what a network sees."},
- {key:"play",name:"Games & film",title:"Games, a film and a tunnel",x:34,z:-18,h:3.200,az:.9,cat:["merge","hog","survivelmon","four-circles","tunnels"],
+ {key:"lookout",name:"Signature check",title:"Computer vision: signatures",x:-30,z:-14,h:7.500,az:-.9,cat:["signatures"],
+  say:"A neural network that compares handwritten signatures and flags the ones that look forged."},
+ {key:"geo",name:"Earth Watch",title:"Geospatial: Earth Watch",x:-4,z:-2,h:8.500,az:.3,cat:["earthwatch"],
+  say:"His home ground, now a live GeoAI pipeline built on free public data."},
+ {key:"town",name:"AI agents",title:"A crew of AI agents",x:14,z:24,h:2.200,az:.5,cat:["scouts"],
+  say:"Twelve AI scouts, a manager that merges their finds, and a checker that keeps them fresh."},
+ {key:"port",name:"Ship detector",title:"Computer vision: ships",x:42,z:10,h:1.000,az:1.1,cat:["ships"],
+  say:"Finds ships in satellite images and estimates which way each one is heading."},
+ {key:"play",hide:true,name:"Games & film",title:"Games, a film and a tunnel",x:34,z:-18,h:3.200,az:.9,cat:["merge","hog","survivelmon","four-circles","tunnels"],
   say:"Three games in progress, a short film and a tunnel generator."},
  {key:"campus",name:"Education",title:"Education and skills",x:8,z:-30,h:4.200,az:.1,
   say:"Master's in Information Science, GPA 93.6. Skills are sorted by honest level."},
@@ -535,18 +525,14 @@ var RENDER={
  base:function(b){
   spots(b);
   b.appendChild(block("What he did","Owned the roadmap of a data platform used daily by hundreds of analysts: user needs, priorities with engineering teams, KPIs and the data model. Led teams of 10 to more than 60."));
-  b.appendChild(block("What he builds now","Products with AI tools: a career app, a GeoAI pipeline with live maps, a signature-checking model, agent teams and games. He owns the product and the decisions; AI tools write most of the code."));
+  b.appendChild(block("What he builds now","Products with AI tools: a GeoAI pipeline with live maps, a signature-checking model, a ship detector and a crew of AI agents. He owns the product and the decisions; AI tools write most of the code."));
   b.appendChild(block("What he is looking for","Product roles in data and AI platforms, geospatial, intelligence and defense tech, govtech and cyber threat intelligence."));
-  var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature check");sg.type="button";sg.addEventListener("click",function(){openSite(siteBy.port.i,"signatures")});
+  var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature check");sg.type="button";sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
   var cvb=el("button","btn","CV on one page");cvb.type="button";cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
   st.appendChild(sg);st.appendChild(ewb);st.appendChild(cvb);b.appendChild(st);
   b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"));
  },
  career:function(b){roles(b,true);b.appendChild(el("p","label","Military work is described by type and impact only."))},
- lookout:function(b){
-  NOTES.forEach(function(n){var d=el("div","note");d.appendChild(el("h3",null,n[0]));d.appendChild(el("p",null,n[1]));b.appendChild(d)});
-  b.appendChild(el("p","label","These notes come from the records of his working sessions with me."));
- },
  play:function(b){var g=el("button","btn","Try small playable demos");g.type="button";g.addEventListener("click",function(){openArcade(0)});b.appendChild(g);renderProjects(b,siteBy.play.cat,null)},
  campus:function(b){
   b.appendChild(block("Master's in Information Science","Bar-Ilan University, Information Technologies track, 2024 to 2026. GPA 93.6. Coursework: supervised and unsupervised ML, deep learning, LLMs and knowledge graphs, big data, SQL, Python, BI."));
@@ -554,7 +540,8 @@ var RENDER={
   LEVELS.forEach(function(lv){
    b.appendChild(el("h3","level",lv.name));var l=el("div","list");
    lv.skills.forEach(function(s){var d=el("details"),sm=el("summary");sm.appendChild(el("h3",null,s.n));d.appendChild(sm);var dl=el("dl");dl.appendChild(el("dd",null,s.e));d.appendChild(dl);
-    if(s.p.length){var k=el("div","links");k.appendChild(el("span","label","See it in:"));s.p.forEach(function(id){var bt=el("button",null,byId[id].title);bt.type="button";bt.addEventListener("click",function(){var st=siteOfProject(id);openSite(st.i,id)});k.appendChild(bt)});d.appendChild(k)}
+    var sp=s.p.filter(function(id){var st=siteOfProject(id);return st&&!st.hide});
+    if(sp.length){var k=el("div","links");k.appendChild(el("span","label","See it in:"));sp.forEach(function(id){var bt=el("button",null,byId[id].title);bt.type="button";bt.addEventListener("click",function(){var st=siteOfProject(id);openSite(st.i,id)});k.appendChild(bt)});d.appendChild(k)}
     l.appendChild(d)});
    b.appendChild(l)});
  },
@@ -565,7 +552,7 @@ var RENDER={
 
 /* ================= panel, tour, overlays ================= */
 var app=$("app"),pBody=$("p-body"),pFoot=$("p-foot"),current=null,world=null;
-function showPanel(kicker,title){app.classList.add("open");$("p-kicker").textContent=kicker;$("p-title").textContent=title;pBody.textContent="";pBody.scrollTop=0;$("hello").hidden=true}
+function showPanel(kicker,title){app.classList.add("open");$("p-kicker").textContent=kicker;$("p-title").textContent=title;pBody.textContent="";pBody.scrollTop=0}
 function openSite(i,projId){
   var s=SITES[i];if(!s||s.hide)return;var ti=TOUR.indexOf(s);current=s.key;showPanel((ti+1)+" of "+TOUR.length+" · "+s.name,s.title);
   if(s.say)pBody.appendChild(say(s.say));
@@ -634,7 +621,6 @@ var MIN=[
   g:'<circle cx="48" cy="48" r="38"/><path d="M48 4v10M48 82v10M4 48h10M82 48h10"/><path d="M66 30 54 54 30 66 42 42z"/><path d="M66 30 54 54 42 42z" AC/>'}
 ];
 function openMinute(){
-  $("hello").hidden=true;
   var o=el("div","over"),c=el("div","story"),i=0;o.setAttribute("role","dialog");o.setAttribute("aria-label","Harel in one minute");
   var bar=el("div","s-bar");MIN.forEach(function(){bar.appendChild(el("i"))});
   var top=el("div","s-top"),lab=el("span","label"),x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Close and go to the map");top.appendChild(lab);top.appendChild(x);
@@ -666,9 +652,8 @@ function openMinute(){
   render();next.focus();
 }
 $("p-close").addEventListener("click",closePanel);
-$("h-tour").addEventListener("click",function(){openSite(0)});$("t-tour").addEventListener("click",function(){openSite(0)});
-$("h-free").addEventListener("click",function(){$("hello").hidden=true;if(world)world.wake()});
-$("h-facts").addEventListener("click",openFacts);$("t-facts").addEventListener("click",openFacts);
+$("t-tour").addEventListener("click",function(){openSite(0)});
+$("t-facts").addEventListener("click",openFacts);
 $("t-contact").addEventListener("click",function(){openSite(siteBy.signal.i)});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document.querySelector(".over");if(o){if(o._close)o._close();else document.body.removeChild(o)}else if(current)closePanel()});
 TOUR.forEach(function(s){var b=el("button","btn",s.name);b.type="button";b.addEventListener("click",function(){openSite(s.i)});$("fallback").appendChild(b)});
