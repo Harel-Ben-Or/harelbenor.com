@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Signature check: how it was built</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+:root {
+  --paper: #F6F4EE; --card: #FFFEFB; --ink: #14213D; --soft: #4A5568; --line: #C9C6BC;
+  --blue: #1D3A8A; --orange: #B8460F; --green: #1D7A4C; --amber: #8A5A00; --red: #B3261E;
+  --pale-blue: #E3E9F7;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; background: var(--paper); display: flex; flex-direction: column; gap: 40px; }
+section.dark { background: var(--ink); color: #F6F4EE; }
+section.footed { padding: 128px 128px 160px; }
+
+h1, h2, h3 { font-family: 'EB Garamond', Georgia, serif; font-weight: 600; margin: 0; }
+h1 { font-size: 120px; line-height: 1.02; }
+h2 { font-size: 72px; line-height: 1.08; }
+h3 { font-size: 40px; line-height: 1.15; }
+p { font-size: 32px; line-height: 1.4; margin: 0; color: var(--soft); }
+.dark p { color: #C9D2E6; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--orange); }
+.dark .eyebrow { color: #F0A070; }
+.lead { font-size: 36px; color: var(--ink); max-width: 1500px; }
+.small { font-size: 24px; }
+.note { font-size: 24px; color: var(--soft); }
+
+.row { display: flex; gap: 32px; }
+.grow { flex: 1; }
+.col { display: flex; flex-direction: column; gap: 20px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.card h3 { font-size: 36px; }
+.card p { font-size: 26px; }
+.num { font-family: 'EB Garamond', Georgia, serif; font-size: 96px; font-weight: 600; line-height: 1; color: var(--blue); margin: 0; }
+.num-label { font-size: 26px; color: var(--soft); }
+.step-no { font-size: 24px; font-weight: 600; color: var(--orange); letter-spacing: 2px; }
+
+.flow { display: flex; gap: 0; align-items: stretch; }
+.flow .card { flex: 1; border-radius: 0; border-left: none; padding: 28px 24px; }
+.flow .card.first { border-left: 2px solid var(--line); border-radius: 16px 0 0 16px; }
+.flow .card.last { border-radius: 0 16px 16px 0; }
+.flow .card h3 { font-size: 32px; }
+.flow .card p { font-size: 24px; }
+
+.pic { background: #FFFFFF; border: 2px solid var(--line); border-radius: 12px; object-fit: contain; }
+.cap { font-size: 24px; color: var(--soft); }
+.cap b { color: var(--ink); }
+
+table { font-size: 28px; color: var(--ink); width: 100%; }
+.tbl-small { font-size: 26px; }
+.win { background: var(--pale-blue); }
+
+.tier { padding: 10px 20px; border-radius: 999px; font-size: 24px; font-weight: 600; color: #FFFEFB; margin: 0; }
+.t-gen { background: var(--green); }
+.t-prob { background: #4F7A1F; }
+.t-inc { background: var(--amber); }
+.t-lik { background: var(--orange); }
+.t-for { background: var(--red); }
+
+.pill { background: var(--pale-blue); color: var(--blue); border-radius: 999px; padding: 8px 20px; font-size: 24px; font-weight: 600; margin: 0; }
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--soft); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+html,body{margin:0;height:100%;background:#0E1626;overflow:hidden}
+section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden}
+th{text-align:left;font-weight:600;color:var(--soft);border-bottom:2px solid var(--line);padding:10px 12px}
+td{padding:12px;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse}
+#stage{position:absolute;inset:0 0 64px;overflow:hidden}
+#frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;display:none}
+.slide.on{display:block}
+.bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:16px;color:#C9D2E6;font:15px Inter,Arial,sans-serif}
+.bar button{font:inherit;color:#F6F4EE;background:#1D2A44;border:1px solid #33456A;border-radius:8px;padding:9px 16px;cursor:pointer;min-width:44px}
+.bar button:disabled{opacity:.35;cursor:default}
+#n{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div id="stage"><div id="frame"><div class="slide"><section id="cover" class="dark" style="justify-content:space-between;">
+<p class="eyebrow">SIGNATURE CHECK · PROJECT WALKTHROUGH</p>
+<div class="col" style="gap:36px;">
+<h1 style="max-width:1500px;">From a phone photo to a ranked verdict</h1>
+<p style="font-size:36px; max-width:1300px;">How the signature fraud detector was built: the data, the cleaning, the training, how answers are decided, and the website.</p>
+</div>
+<div class="row" style="align-items:center; gap:40px;">
+<img src="img/d73771b05d1d5b20d67c2a2aacab1482.png" alt="A real genuine signature after cleaning: black ink on white" style="width:420px; height:210px; object-fit:contain; background:#FFFEFB; border-radius:12px;">
+<p class="small" style="max-width:1000px;">The signatures shown are real ones from two openly licensed research collections in the project’s database: SOHI and HMS (Mendeley Data, CC BY 4.0).</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="what">
+<p class="eyebrow">WHAT IT DOES</p>
+<h2>Compare signatures with known genuine ones, and rank which look forged</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card grow rise" style="--i:0;">
+<p class="step-no">YOU GIVE IT</p>
+<h3>1 to 5 genuine signatures</h3>
+<p>Photos or scans of signatures you know belong to the person. More examples give a steadier answer.</p>
+</div>
+<div class="card grow rise" style="--i:1;">
+<p class="step-no">AND</p>
+<h3>Up to 40 signatures to check</h3>
+<p>Each one is judged on its own against the same genuine examples, so their order never changes an answer.</p>
+</div>
+<div class="card grow rise" style="--i:2;">
+<p class="step-no">IT RETURNS</p>
+<h3>A ranked list in five groups</h3>
+<p>Forged, likely forged, inconclusive, probably genuine, genuine. The most suspicious signature comes first.</p>
+</div>
+</div>
+<p class="note">Nobody has to be enrolled: the network learned what makes two signatures “the same hand” from thousands of other people, so it works for people it has never seen.</p>
+
+</section></div>
+<div class="slide"><section id="pipeline">
+<p class="eyebrow">THE PATH, START TO FINISH</p>
+<h2>Six steps from public datasets to a website</h2>
+<div class="flow" style="flex:1;">
+<div class="card first rise" style="--i:0;"><p class="step-no">1</p><h3>Collect</h3><p>Eight public signature collections, scans only.</p></div>
+<div class="card rise" style="--i:1;"><p class="step-no">2</p><h3>One database</h3><p>Every picture labelled: whose signature, genuine or forged.</p></div>
+<div class="card rise" style="--i:2;"><p class="step-no">3</p><h3>Clean</h3><p>Paper, colour and shadows removed; ink cropped to 320×160.</p></div>
+<div class="card rise" style="--i:3;"><p class="step-no">4</p><h3>Train</h3><p>A triplet network on a Kaggle GPU, about 25 minutes a run.</p></div>
+<div class="card rise" style="--i:4;"><p class="step-no">5</p><h3>Calibrate</h3><p>Four distance lines set on people kept aside.</p></div>
+<div class="card last rise" style="--i:5;"><p class="step-no">6</p><h3>Website</h3><p>Upload, check, and see ranked results.</p></div>
+</div>
+<p class="note">The same cleaning code runs in training and on the website, so the network always sees the same kind of picture.</p>
+
+</section></div>
+<div class="slide"><section id="data" class="footed">
+<p class="eyebrow">STEP 1 · COLLECT</p>
+<h2>Eight public collections, 1,344 signatures</h2>
+<div class="row" style="gap:56px; align-items:flex-start;">
+<table class="grow tbl-small">
+<tr><th style="width:44%;">Collection</th><th style="width:26%;">Script</th><th style="width:30%; text-align:right;">Signatures</th></tr>
+<tr><td>BHSig260 Hindi</td><td>Hindi</td><td style="text-align:right;">160</td></tr>
+<tr><td>BHSig260 Bengali</td><td>Bengali</td><td style="text-align:right;">100</td></tr>
+<tr><td>CEDAR</td><td>English</td><td style="text-align:right;">55</td></tr>
+<tr><td>SigComp 2011</td><td>Dutch</td><td style="text-align:right;">64</td></tr>
+<tr><td>UTSig</td><td>Persian</td><td style="text-align:right;">115</td></tr>
+<tr><td>HMS</td><td>Mixed</td><td style="text-align:right;">395</td></tr>
+<tr><td>SOHI</td><td>Mixed</td><td style="text-align:right;">123</td></tr>
+<tr><td>SignatureAuth</td><td>Mixed</td><td style="text-align:right;">332</td></tr>
+</table>
+<div class="col" style="width:560px; gap:28px;">
+<div><p class="num">39,440</p><p class="num-label">pictures: 17,556 genuine, 21,884 forged</p></div>
+<p style="font-size:26px;">Collections of phone photos were left out on purpose: first a clean model on flat scans, then real phone photos later.</p>
+<p style="font-size:26px;">Duplicates were removed by content. One mislabelled person in the Hindi set was found and fixed.</p>
+</div>
+</div>
+<p class="footer">Sources: Kaggle and Mendeley Data (HMS, SOHI, SignatureAuth under CC BY 4.0). The data is not in the code repository.</p>
+
+</section></div>
+<div class="slide"><section id="database">
+<p class="eyebrow">STEP 2 · ONE DATABASE</p>
+<h2>Every picture in one table, split by person</h2>
+<div class="row" style="gap:56px; align-items:flex-start;">
+<div class="col grow" style="gap:24px;">
+<p class="lead">One row per picture records whose signature it is (or whom it imitates), whether it is genuine or forged, and which part of the work it belongs to.</p>
+<table class="tbl-small">
+<tr><th style="width:30%;">Column</th><th>What it holds</th></tr>
+<tr><td>person</td><td>e.g. cedar-12: the owner of the signature</td></tr>
+<tr><td>label</td><td>genuine or forged</td></tr>
+<tr><td>split</td><td>train, validation or test</td></tr>
+<tr><td>clean</td><td>the cleaned picture the network sees</td></tr>
+</table>
+</div>
+<div class="col" style="width:600px; gap:16px;">
+<div class="card" style="padding:22px 28px; gap:6px;"><p class="step-no">TRAIN · 31,922 PICTURES</p><h3>1,196 signatures</h3><p>The network learns from these.</p></div>
+<div class="card" style="padding:22px 28px; gap:6px;"><p class="step-no">VALIDATION · 3,739 PICTURES</p><h3>74 signatures</h3><p>Choose settings, set the answer lines.</p></div>
+<div class="card" style="padding:22px 28px; gap:6px;"><p class="step-no">TEST · 3,779 PICTURES</p><h3>74 signatures</h3><p>Sealed for a final, honest score.</p></div>
+</div>
+</div>
+
+</section></div>
+<div class="slide"><section id="clean1">
+<p class="eyebrow">STEP 3 · CLEAN, PART 1</p>
+<h2>Separate the ink from the paper, the light and the pen colour</h2>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="col grow" style="gap:16px;">
+<img class="pic" src="img/3acba29f0051ce8ce7d8dac856fb231e.png" alt="A real scanned signature with a dark shadow down the right side" style="width:780px; height:300px;">
+<p class="cap"><b>In:</b> a real scan from the HMS collection, with a dark shadow down one side.</p>
+</div>
+<div class="col grow" style="gap:16px;">
+<img class="pic" src="img/a2aee62e01d140bf2832d275a0d3f55e.png" alt="The same signature after the paper and the shadow are removed" style="width:780px; height:300px;">
+<p class="cap"><b>Out:</b> how strongly each pixel differs from its own paper, with the shadow gone.</p>
+</div>
+</div>
+<div class="row" style="gap:32px;">
+<p class="small grow"><b>1 · Estimate the paper.</b> Rough ink is found and painted over with nearby paper, then smoothed: what remains is the page with no ink.</p>
+<p class="small grow"><b>2 · Compare every pixel</b> with the paper around it, in every colour channel, so red, blue or black ink all count the same.</p>
+<p class="small grow"><b>3 · Remove shadows.</b> Strokes are narrow and shadows are wide: anything wider than a few strokes is subtracted.</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="clean2">
+<p class="eyebrow">STEP 3 · CLEAN, PART 2</p>
+<h2>Keep only real strokes, then crop to one fixed size</h2>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="col grow" style="gap:16px;">
+<img class="pic" src="img/0ceafa0f0b5d6f898d90f9ca9f621248.png" alt="The ink mask: black strokes on white, shadow grain gone" style="width:780px; height:300px;">
+<p class="cap"><b>Ink mask:</b> each pixel is ink or paper. The shadow grain is gone.</p>
+</div>
+<div class="col grow" style="gap:16px;">
+<img class="pic" src="img/ef3bcde73fea298dac4f41da45442a58.png" alt="The final 320 by 160 picture the network sees" style="width:780px; height:300px;">
+<p class="cap"><b>What the network sees:</b> 320 × 160 pixels, ink only.</p>
+</div>
+</div>
+<div class="row" style="gap:32px;">
+<p class="small grow"><b>4 · Threshold each stroke</b> against its own darkness, so a light stroke keeps its full length and a heavy one does not swell.</p>
+<p class="small grow"><b>5 · Drop strays:</b> paper noise, far-away specks and page edges. Grainy strokes are joined first so they survive.</p>
+<p class="small grow"><b>6 · Crop and fit</b> the ink into 320 × 160, keeping its shape. On scans, under 1% of the pen line is lost.</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="network">
+<p class="eyebrow">STEP 4 · THE NETWORK</p>
+<h2>A triplet network turns each signature into 256 numbers</h2>
+<div class="row" style="gap:28px; align-items:stretch;">
+<div class="card grow" style="gap:12px;">
+<p class="step-no">ANCHOR</p>
+<img class="pic" src="img/d73771b05d1d5b20d67c2a2aacab1482.png" alt="A real genuine signature of person sohi-007" style="width:460px; height:200px;">
+<p>A genuine signature of one person (SOHI, person 7).</p>
+</div>
+<div class="card grow" style="gap:12px;">
+<p class="step-no" style="color:#1D7A4C;">POSITIVE · PULL CLOSER</p>
+<img class="pic" src="img/b7e6f5fbec7e3ffd9b8718ba65bedea4.png" alt="Another real genuine signature of the same person" style="width:460px; height:200px;">
+<p>Another genuine one. Distance after training: <b style="color:#1D7A4C;">0.21</b></p>
+</div>
+<div class="card grow" style="gap:12px;">
+<p class="step-no" style="color:#B3261E;">NEGATIVE · PUSH AWAY</p>
+<img class="pic" src="img/0776eae4880bb3e269ce3a6c049e5084.png" alt="A real forgery of the same person's signature" style="width:460px; height:200px;">
+<p>A real forgery of it. Distance after training: <b style="color:#B3261E;">1.18</b></p>
+</div>
+</div>
+<div class="row" style="gap:32px;">
+<p class="small grow"><b>The body</b> is ResNet-18, a proven image network, adapted to one-channel ink pictures and started from ImageNet weights.</p>
+<p class="small grow"><b>The output</b> is 256 numbers on a unit sphere. The distance between two signatures’ numbers is the whole answer: 0 is identical, 2 is opposite.</p>
+<p class="small grow"><b>Training rule:</b> the positive must end up closer to the anchor than the negative, by at least 0.3.</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="embed">
+<p class="eyebrow">INSIDE THE NETWORK · ONE REAL EXAMPLE</p>
+<h2>Same hand, same pattern; a forgery, a different one</h2>
+<div class="row" style="gap:28px; align-items:stretch;">
+<div class="card grow" style="gap:12px; align-items:center; padding:24px 32px;">
+<p class="step-no" style="align-self:flex-start;">GENUINE · REFERENCE</p>
+<img class="pic" src="img/d73771b05d1d5b20d67c2a2aacab1482.png" alt="Genuine reference signature" style="width:440px; height:136px;">
+<img src="img/02efd48521ca24c01db989d4863b6556.png" alt="Its 256 numbers as a 16 by 16 grid of coloured squares" style="width:192px; height:192px; image-rendering:pixelated; border-radius:8px;">
+</div>
+<div class="card grow" style="gap:12px; align-items:center; padding:24px 32px;">
+<p class="step-no" style="align-self:flex-start; color:#1D7A4C;">GENUINE · TO CHECK</p>
+<img class="pic" src="img/b7e6f5fbec7e3ffd9b8718ba65bedea4.png" alt="Genuine signature being checked" style="width:440px; height:136px;">
+<img src="img/48d5ba83c43a9c42b71e7f9055adc415.png" alt="Its 256 numbers: a pattern very like the reference" style="width:192px; height:192px; image-rendering:pixelated; border-radius:8px;">
+</div>
+<div class="card grow" style="gap:12px; align-items:center; padding:24px 32px;">
+<p class="step-no" style="align-self:flex-start; color:#B3261E;">FORGED · TO CHECK</p>
+<img class="pic" src="img/0776eae4880bb3e269ce3a6c049e5084.png" alt="Forged signature being checked" style="width:440px; height:136px;">
+<img src="img/7cef084c6c8fded8e9e6a70bea9bac1f.png" alt="Its 256 numbers: a clearly different pattern" style="width:192px; height:192px; image-rendering:pixelated; border-radius:8px;">
+</div>
+</div>
+<p class="small">Each square is one of the 256 numbers the network outputs: <b style="color:#B8460F;">orange</b> above zero, <b style="color:#6B4FA0;">purple</b> below, pale near zero. The genuine pair share a pattern (distance 0.21). The forgery’s pattern differs (distance 1.18), even though it spells the same name.</p>
+
+</section></div>
+<div class="slide"><section id="training">
+<p class="eyebrow">STEP 4 · TRAINING</p>
+<h2>How a training run works</h2>
+<div class="row" style="gap:28px; align-items:stretch;">
+<div class="card grow"><p class="num">20</p><p class="num-label">people per batch, each with 4 genuine and up to 4 forged pictures</p></div>
+<div class="card grow"><p class="num">5,000</p><p class="num-label">training steps, about 25 minutes on one Kaggle GPU</p></div>
+<div class="card grow"><p class="num">½</p><p class="num-label">weight for strangers next to forgeries as the “wrong” example</p></div>
+</div>
+<table class="tbl-small">
+<tr><th style="width:28%;">Ingredient</th><th>Why</th></tr>
+<tr><td>Small random tilt, shear, zoom</td><td>No picture is seen exactly the same twice, so the network learns shapes, not pixels.</td></tr>
+<tr><td>Averaged weights (EMA)</td><td>A smoothed copy of the network is kept; it is steadier than the last step.</td></tr>
+<tr><td>One-cycle learning rate</td><td>Learning speeds up, then settles, so the run ends calm.</td></tr>
+<tr><td>Test people never loaded</td><td>The training script refuses to read them, so the final score stays honest.</td></tr>
+</table>
+
+</section></div>
+<div class="slide"><section id="choosing">
+<p class="eyebrow">STEP 4 · CHOOSING THE SETTINGS</p>
+<h2>Each idea was tested on three rounds of unseen people</h2>
+<table>
+<tr><th style="width:52%;">Setting</th><th style="width:24%; text-align:right;">Forgeries missed</th><th style="width:24%; text-align:right;">Strangers missed</th></tr>
+<tr><td>Forgeries only as the wrong example</td><td style="text-align:right;">19.9%</td><td style="text-align:right;">18.8%</td></tr>
+<tr><td>Forgeries and strangers</td><td style="text-align:right;">18.5%</td><td style="text-align:right;">4.2%</td></tr>
+<tr><td>Same, half the training</td><td style="text-align:right;">18.8%</td><td style="text-align:right;">5.0%</td></tr>
+<tr class="win"><td>Same, all eight collections (chosen)</td><td style="text-align:right;">17.8%</td><td style="text-align:right;">4.6%</td></tr>
+<tr><td>New collections limited to a third</td><td style="text-align:right;">17.3%</td><td style="text-align:right;">4.0%</td></tr>
+</table>
+<div class="row" style="gap:32px;">
+<p class="small grow"><b>The rule, set in advance:</b> a change is kept only if it is at least 0.5 points better on average and better in all three rounds.</p>
+<p class="small grow"><b>Strangers are essential:</b> without them the network cannot tell another person from the owner.</p>
+<p class="small grow"><b>The last row</b> was barely better and not better on the validation people, so it was not adopted.</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="answers">
+<p class="eyebrow">STEP 5 · CALIBRATE</p>
+<h2>Four distance lines turn one number into five answers</h2>
+<div class="row" style="gap:14px; align-items:center;">
+<p class="tier t-gen">Genuine</p>
+<p class="tier t-prob">Probably genuine</p>
+<p class="tier t-inc">Inconclusive</p>
+<p class="tier t-lik">Likely forged</p>
+<p class="tier t-for">Forged</p>
+<p class="note" style="margin-left:16px;">← closer · further →</p>
+</div>
+<table class="tbl-small">
+<tr><th style="width:28%;">With 3 genuine examples</th><th style="text-align:right;">Genuine</th><th style="text-align:right;">Probably genuine</th><th style="text-align:right;">Inconclusive</th><th style="text-align:right;">Likely forged</th><th style="text-align:right;">Forged</th></tr>
+<tr><td>Real signatures</td><td style="text-align:right;">63%</td><td style="text-align:right;">11%</td><td style="text-align:right;">16%</td><td style="text-align:right;">7%</td><td style="text-align:right;">3%</td></tr>
+<tr><td>Practised forgeries</td><td style="text-align:right;">5%</td><td style="text-align:right;">5%</td><td style="text-align:right;">20%</td><td style="text-align:right;">26%</td><td style="text-align:right;">45%</td></tr>
+</table>
+<div class="row" style="gap:32px;">
+<p class="small grow"><b>Genuine</b> is strict: only 5% of practised forgeries get this close. <b>Probably genuine</b> lets in up to 10%.</p>
+<p class="small grow"><b>Likely forged</b> starts where only 10% of real signatures fall; <b>forged</b> where only 3% do.</p>
+<p class="small grow">Lines are measured separately for 1 to 5 genuine examples, on the 74 validation people.</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="example">
+<p class="eyebrow">A WORKED EXAMPLE · REAL SIGNATURES</p>
+<h2>Three genuine references, three signatures to check</h2>
+<div class="row" style="gap:20px; align-items:center;">
+<p class="step-no" style="width:220px;">REFERENCES</p>
+<img class="pic" src="img/d73771b05d1d5b20d67c2a2aacab1482.png" alt="Genuine reference 1" style="width:340px; height:104px;">
+<img class="pic" src="img/b8f73d48faf605141c0f23e3ce138ff2.png" alt="Genuine reference 2" style="width:340px; height:104px;">
+<img class="pic" src="img/5318a476239216faa1f7a817dc6183bd.png" alt="Genuine reference 3" style="width:340px; height:104px;">
+</div>
+<div class="col" style="gap:8px;">
+<div class="row" style="gap:20px; align-items:center;">
+<img class="pic" src="img/b7e6f5fbec7e3ffd9b8718ba65bedea4.png" alt="Genuine signature to check" style="width:240px; height:86px;">
+<p class="grow" style="color:var(--ink);"><b>A 4th genuine signature</b>: average distance <b>0.28</b></p>
+<p class="t-gen" style="color:#fff; padding:10px 24px; border-radius:999px; font-size:26px; font-weight:600;">Genuine</p>
+</div>
+<div class="row" style="gap:20px; align-items:center;">
+<img class="pic" src="img/0776eae4880bb3e269ce3a6c049e5084.png" alt="Forgery to check" style="width:240px; height:86px;">
+<p class="grow" style="color:var(--ink);"><b>A forgery of this signature</b>: average distance <b>1.14</b></p>
+<p class="t-for" style="color:#fff; padding:10px 24px; border-radius:999px; font-size:26px; font-weight:600;">Forged</p>
+</div>
+<div class="row" style="gap:20px; align-items:center;">
+<img class="pic" src="img/b6325145732434ced67010bbb7ed3ae9.png" alt="Another person's genuine signature" style="width:240px; height:86px;">
+<p class="grow" style="color:var(--ink);"><b>Another person’s real signature</b>: average distance <b>1.27</b></p>
+<p class="t-for" style="color:#fff; padding:10px 24px; border-radius:999px; font-size:26px; font-weight:600;">Forged</p>
+</div>
+</div>
+<div style="position:relative; height:76px; width:1664px; flex:none;">
+<div style="position:absolute; top:0; left:0; height:24px; width:1664px; display:flex; border-radius:8px; overflow:hidden;">
+<div class="t-gen" style="width:656px;"></div><div class="t-prob" style="width:85px;"></div><div class="t-inc" style="width:223px;"></div><div class="t-lik" style="width:208px;"></div><div class="t-for" style="flex:1;"></div>
+</div>
+<div style="position:absolute; top:-8px; left:313px; width:4px; height:40px; background:var(--ink);"></div>
+<div style="position:absolute; top:-8px; left:1265px; width:4px; height:40px; background:var(--ink);"></div>
+<div style="position:absolute; top:-8px; left:1408px; width:4px; height:40px; background:var(--ink);"></div>
+<p class="cap" style="position:absolute; top:36px; left:0;">0 · identical</p>
+<p class="cap" style="position:absolute; top:36px; left:250px;">genuine 0.28</p>
+<p class="cap" style="position:absolute; top:36px; left:1120px;">forgery 1.14</p>
+<p class="cap" style="position:absolute; top:36px; left:1380px;">other 1.27</p>
+<p class="cap" style="position:absolute; top:36px; right:0;">1.5</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="results" class="footed">
+<p class="eyebrow">HOW WELL IT WORKS</p>
+<h2>More genuine examples help, up to about three</h2>
+<div class="row" style="gap:56px; align-items:flex-start;">
+<table class="grow">
+<tr><th style="width:40%;">Genuine examples</th><th style="width:30%; text-align:right;">Forgeries missed</th><th style="width:30%; text-align:right;">Strangers missed</th></tr>
+<tr><td>1</td><td style="text-align:right;">19.0%</td><td style="text-align:right;">5.1%</td></tr>
+<tr><td>2</td><td style="text-align:right;">17.6%</td><td style="text-align:right;">3.5%</td></tr>
+<tr><td>3</td><td style="text-align:right;">16.6%</td><td style="text-align:right;">3.1%</td></tr>
+<tr><td>5</td><td style="text-align:right;">16.0%</td><td style="text-align:right;">3.0%</td></tr>
+</table>
+<div class="col" style="width:620px; gap:20px;">
+<h3>By script, 1 example</h3>
+<table class="tbl-small">
+<tr><th style="width:60%;">Collection</th><th style="text-align:right;">Forgeries missed</th></tr>
+<tr><td>Hindi</td><td style="text-align:right;">6%</td></tr>
+<tr><td>Bengali</td><td style="text-align:right;">9%</td></tr>
+<tr><td>Dutch (SigComp)</td><td style="text-align:right;">21%</td></tr>
+<tr><td>English (CEDAR)</td><td style="text-align:right;">27%</td></tr>
+<tr><td>Persian (UTSig)</td><td style="text-align:right;">33%</td></tr>
+</table>
+</div>
+</div>
+<p class="small">Spotting someone else’s signature is easy; catching a practised copy of a flowing, scribble-like signature is the hard part.</p>
+<p class="footer">Equal error rates on 74 validation people never trained on. The sealed test people have not been scored for this model yet.</p>
+
+</section></div>
+<div class="slide"><section id="website">
+<p class="eyebrow">STEP 6 · THE WEBSITE</p>
+<h2>Upload, check, and read a ranked list</h2>
+<div class="row" style="gap:28px; align-items:stretch;">
+<div class="card grow">
+<h3>Upload</h3>
+<p>Up to 5 genuine and 40 to check. Each file is a thin row; hover to see the picture, crop any one.</p>
+</div>
+<div class="card grow">
+<h3>Check</h3>
+<p>Lines connect every genuine example to every signature being checked while the server works.</p>
+</div>
+<div class="card grow">
+<h3>Read</h3>
+<p>Results grouped from forged to genuine, the most suspicious first, with each signature’s distance and cleaned picture.</p>
+</div>
+</div>
+<div class="row" style="gap:32px;">
+<p class="small grow"><b>Private by design:</b> pictures are cropped in the browser, compared in memory and never stored or logged.</p>
+<p class="small grow"><b>Light to run:</b> the network is exported to ONNX, so the server needs no GPU and no PyTorch.</p>
+<p class="small grow"><b>Same cleaning code</b> as training, and the server shows what the network actually saw.</p>
+</div>
+
+</section></div>
+<div class="slide"><section id="limits" class="dark">
+<p class="eyebrow">WHAT IS STILL OPEN</p>
+<h2>A working first version, with clear next steps</h2>
+<div class="row" style="gap:28px; align-items:stretch;">
+<div class="col grow" style="gap:20px;">
+<h3>Limits today</h3>
+<p>Trained on flat scans only: tilted or dim phone photos are not handled yet.</p>
+<p>No Hebrew signatures in training; no public Hebrew set was found.</p>
+<p>A demo, not forensic evidence: a good forgery can pass, and a hurried genuine signature can look wrong.</p>
+</div>
+<div class="col grow" style="gap:20px;">
+<h3>Next</h3>
+<p>Add real phone photos back into training, one change at a time.</p>
+<p>Collect Hebrew signatures, ideally photographed with a phone.</p>
+<p>Score the sealed test people once, then put the site online.</p>
+</div>
+</div>
+
+</section></div></div></div>
+<div class="bar"><button id="prev" type="button" aria-label="Previous slide">&larr; Back</button><span id="n"></span><button id="next" type="button" aria-label="Next slide">Next &rarr;</button></div>
+<script>
+var S=[].slice.call(document.querySelectorAll(".slide")),i=0,f=document.getElementById("frame"),st=document.getElementById("stage");
+function fit(){var k=Math.min(st.clientWidth/1920,st.clientHeight/1080)*.96;f.style.transform="translate(-50%,-50%) scale("+k+")"}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.classList.toggle("on",k===i)});
+ document.getElementById("n").textContent=(i+1)+" / "+S.length;document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===S.length-1}
+document.getElementById("prev").onclick=function(){go(i-1)};document.getElementById("next").onclick=function(){go(i+1)};
+addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key===" ")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+var x0=null;st.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+st.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+st.addEventListener("click",function(e){if(e.target.closest("a"))return;var r=st.getBoundingClientRect();go(i+(e.clientX-r.left>r.width/2?1:-1))});
+var SHOT=/shot/.test(location.search);
+if(SHOT){document.querySelector(".bar").style.display="none";st.style.bottom="0";fit=function(){f.style.transform="translate(-50%,-50%)"};var ss=document.createElement("style");ss.textContent=".rise{animation:none!important}";document.head.appendChild(ss)}
+addEventListener("resize",fit);fit();go(parseInt(location.hash.slice(1),10)||0);
+</script></body></html>

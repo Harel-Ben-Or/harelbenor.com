@@ -1,0 +1,496 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Triplet Network in 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one full-bleed 3D stage; mode tabs float top, a narration card floats bottom-left. Deliberately single dark theme (a lab bench at night). */
+:root {
+  --bg: #0D1524; --panel: rgba(15, 24, 41, 0.9); --panel-solid: #0F1829; --fg: #ECE7DB; --soft: #A3AEBF;
+  --line: #2B3B57; --amber: #E8A33D; --violet: #9A8AF0; --green: #45B883; --olive: #8DB33F;
+  --yellow: #D9B23A; --orange: #E07A3A; --red: #E5534B; --paper: #F4F0E6;
+  --sans: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; --mono: 'IBM Plex Mono', Consolas, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; touch-action: none; }
+.top { position: fixed; top: 0; left: 0; right: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; pointer-events: none; }
+.brand { pointer-events: auto; }
+.brand h1 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: 0.2px; }
+.brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--soft); }
+.tabs { pointer-events: auto; display: flex; gap: 6px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+.tabs button { font: 500 13px var(--sans); color: var(--soft); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.tabs button span { font-family: var(--mono); color: var(--amber); margin-right: 6px; }
+.tabs button[aria-pressed="true"] { color: var(--fg); border-color: var(--amber); background: #1A2740; }
+.tabs button:focus-visible, .ctrl button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.card { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  width: min(430px, calc(100% - 32px)); max-height: 46%; overflow-y: auto; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; backdrop-filter: blur(6px); }
+.card .eyebrow { font: 500 11px var(--mono); letter-spacing: 1.6px; color: var(--amber); text-transform: uppercase; margin: 0; }
+.card h2 { font-size: 17px; font-weight: 600; margin: 0; text-wrap: balance; }
+.card p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--soft); }
+.card p b { color: var(--fg); font-weight: 600; }
+.ctrl { display: flex; gap: 8px; align-items: center; }
+.ctrl button { font: 500 13px var(--sans); color: var(--bg); background: var(--amber); border: 0; border-radius: 7px; padding: 7px 14px; cursor: pointer; }
+.ctrl button.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.ctrl .meter { margin-left: auto; font: 12px var(--mono); color: var(--soft); font-variant-numeric: tabular-nums; }
+.results { display: flex; flex-direction: column; gap: 6px; }
+.res { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
+.res img { width: 96px; height: 48px; background: var(--paper); border-radius: 4px; object-fit: contain; }
+.res .d { font-family: var(--mono); color: var(--soft); font-variant-numeric: tabular-nums; }
+.chip { font: 600 11.5px var(--sans); padding: 4px 9px; border-radius: 999px; color: #0D1524; white-space: nowrap; }
+.t-genuine { background: var(--green); } .t-probably_genuine { background: var(--olive); } .t-inconclusive { background: var(--yellow); }
+.t-likely_forged { background: var(--orange); } .t-forged { background: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--soft); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.legend i.f { border-radius: 2px; transform: rotate(45deg); background: transparent; border: 2px solid var(--red); width: 8px; height: 8px; }
+.src { font-size: 11.5px !important; color: #7F8BA0 !important; border-top: 1px solid var(--line); padding-top: 8px; }
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; transform: translate(-50%, 0); font: 11px var(--mono); color: var(--soft); text-align: center; white-space: nowrap; line-height: 1.35; }
+.lbl b { display: block; font: 600 12px var(--sans); color: var(--fg); }
+.lbl.dist { background: rgba(13, 21, 36, 0.85); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--fg); transform: translate(-50%, -50%); }
+#tip { position: fixed; pointer-events: none; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 8px; padding: 8px;
+  font-size: 12px; color: var(--soft); display: flex; flex-direction: column; gap: 6px; max-width: 220px; }
+#tip img { width: 192px; height: 96px; background: var(--paper); border-radius: 4px; }
+#tip b { color: var(--fg); }
+#loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--soft); font: 13px var(--mono); }
+@media (max-width: 640px) {
+  .brand p { display: none; }
+  .card { max-height: 40%; padding: 12px 14px; }
+  .card h2 { font-size: 15px; } .card p { font-size: 13px; }
+}
+</style>
+
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="loading">Loading real signatures…</div>
+<div class="top">
+  <div class="brand"><h1>Triplet network, in 3D</h1><p>The project’s real model and real signatures, step by step</p></div>
+  <div class="tabs" role="group" aria-label="Scenes">
+    <button id="t-network" aria-pressed="true"><span>1</span>Inside the network</button>
+    <button id="t-training" aria-pressed="false"><span>2</span>How it learns</button>
+    <button id="t-check" aria-pressed="false"><span>3</span>Checking signatures</button>
+    <button id="t-explore" aria-pressed="false"><span>4</span>Explore the map</button>
+  </div>
+</div>
+<section class="card" aria-live="polite">
+  <p class="eyebrow" id="c-eyebrow"></p>
+  <h2 id="c-title"></h2>
+  <p id="c-text"></p>
+  <div class="results" id="c-results" hidden></div>
+  <div class="legend" id="c-legend" hidden></div>
+  <div class="ctrl">
+    <button id="b-play" type="button">Pause</button>
+    <button id="b-replay" type="button" class="ghost">Replay</button>
+    <span class="meter" id="c-meter"></span>
+  </div>
+  <p class="src">Signatures: SOHI and HMS collections (Mendeley Data, CC BY 4.0), cleaned and scored by the installed model. These people were in the training set, so they separate more cleanly than unseen people do.</p>
+</section>
+<div id="tip" hidden></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = id => document.getElementById(id);
+const data = await fetch('space.json').then(r => r.json());
+const P = data.points, DIST = data.dist, EX = data.example, LINES = EX.lines;
+$('loading').remove();
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SP = reduced ? 12 : 1;
+const C = { bg: 0x0D1524, line: 0x2B3B57, amber: 0xE8A33D, violet: 0x9A8AF0, green: 0x45B883, red: 0xE5534B, paper: 0xF4F0E6 };
+const HUES = { 'sohi-007': '#7FC8F8', 'sohi-003': '#F2B880', 'sohi-001': '#B5E48C', 'sohi-011': '#E0A3F0',
+  'hms-B-002': '#F28FAD', 'hms-B-005': '#7FD6C2', 'hms-B-012': '#F6E27F', 'sohi-020': '#A7B4F5' };
+const TIER_NAMES = { genuine: 'Genuine', probably_genuine: 'Probably genuine', inconclusive: 'Inconclusive', likely_forged: 'Likely forged', forged: 'Forged' };
+const tierOf = d => d <= LINES[0] ? 'genuine' : d <= LINES[1] ? 'probably_genuine' : d <= LINES[2] ? 'inconclusive' : d <= LINES[3] ? 'likely_forged' : 'forged';
+const describe = i => `${P[i].person} · ${P[i].label} #${P[i].i + 1}`;
+
+// ---------- renderer, camera, lights ----------
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(C.bg);
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(C.bg, 18, 34);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxDistance = 30; controls.minDistance = 2;
+scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(-4, 8, 10); scene.add(sun);
+
+// ---------- the network: real ResNet-18 stage shapes ----------
+const LAYERS = [
+  { name: 'Input picture', dims: '1 × 160 × 320', ch: 1, gh: 160, gw: 320 },
+  { name: 'Conv 7×7', dims: '64 × 80 × 160', ch: 64, gh: 80, gw: 160 },
+  { name: 'Stage 1', dims: '64 × 40 × 80', ch: 64, gh: 40, gw: 80 },
+  { name: 'Stage 2', dims: '128 × 20 × 40', ch: 128, gh: 20, gw: 40 },
+  { name: 'Stage 3', dims: '256 × 10 × 20', ch: 256, gh: 10, gw: 20 },
+  { name: 'Stage 4', dims: '512 × 5 × 10', ch: 512, gh: 5, gw: 10 },
+  { name: 'Head', dims: '128 × 2 × 3', ch: 128, gh: 2, gw: 3 },
+];
+const net = new THREE.Group(); scene.add(net);
+let x = -10.6;
+for (const [i, L] of LAYERS.entries()) {
+  L.w = 1.92 * Math.pow(L.gw / 320, 0.35); L.h = 0.96 * Math.pow(L.gh / 160, 0.35);
+  if (i === 6) { L.w = 0.42; L.h = 0.3; }
+  L.t = i === 0 ? 0.03 : 0.08 + 0.0022 * L.ch;
+  x += L.w / 2; L.x = x; x += L.w / 2 + 0.42;
+  const g = new THREE.Group(); g.position.set(L.x, 0, -L.t / 2);
+  L.mat = new THREE.MeshStandardMaterial({ color: 0x1B2A45, emissive: C.amber, emissiveIntensity: 0, transparent: true, opacity: 0.78, roughness: 0.7 });
+  const box = new THREE.Mesh(new THREE.BoxGeometry(L.w, L.h, L.t), L.mat); g.add(box);
+  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: 0x4A5F85 })));
+  L.canvas = document.createElement('canvas'); L.canvas.width = L.gw; L.canvas.height = L.gh;
+  L.tex = new THREE.CanvasTexture(L.canvas); L.tex.magFilter = i === 0 ? THREE.LinearFilter : THREE.NearestFilter; L.tex.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(L.w * 0.97, L.h * 0.97), new THREE.MeshBasicMaterial({ map: L.tex }));
+  face.position.z = L.t / 2 + 0.002; g.add(face);
+  net.add(g); L.group = g;
+}
+const GRID_X = x + 0.25;
+const gridGroup = new THREE.Group(); gridGroup.position.set(GRID_X + 0.48, 0, 0); scene.add(gridGroup);
+const cell = 0.06, cubeGeo = new THREE.BoxGeometry(cell * 0.82, cell * 0.82, cell * 0.82);
+const grid = new THREE.InstancedMesh(cubeGeo, new THREE.MeshStandardMaterial({ roughness: 0.5 }), 256);
+const tmpM = new THREE.Matrix4(), tmpC = new THREE.Color();
+gridGroup.add(grid);
+function setGrid(emb, k = 1) {
+  for (let n = 0; n < 256; n++) {
+    const v = emb ? emb[n] : 0, a = Math.min(1, Math.abs(v) / 0.16) * k;
+    const r = n % 16, c = Math.floor(n / 16);
+    tmpM.makeScale(1, 1, 1 + a * 5).setPosition((r - 7.5) * cell, (7.5 - c) * cell, a * cell * 2.5);
+    grid.setMatrixAt(n, tmpM);
+    tmpC.set(0x24324D).lerp(new THREE.Color(v >= 0 ? C.amber : C.violet), a);
+    grid.setColorAt(n, tmpC);
+  }
+  grid.instanceMatrix.needsUpdate = true; grid.instanceColor.needsUpdate = true;
+}
+setGrid(null);
+const pulse = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.4), new THREE.MeshBasicMaterial({ color: C.amber, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+pulse.rotation.y = Math.PI / 2; pulse.visible = false; scene.add(pulse);
+
+// ---------- the map: real 256-number outputs squeezed into 3D ----------
+const MAP = new THREE.Vector3(5.6, 0, 0), R = 2.5;
+const mapGroup = new THREE.Group(); mapGroup.position.copy(MAP); scene.add(mapGroup);
+for (const rot of [[0, 0, 0], [Math.PI / 2, 0, 0], [0, Math.PI / 2, 0]]) {
+  const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 96 }, (_, k) => new THREE.Vector3(Math.cos(k / 96 * 6.283) * R * 1.12, Math.sin(k / 96 * 6.283) * R * 1.12, 0))),
+    new THREE.LineBasicMaterial({ color: C.line, transparent: true, opacity: 0.7 }));
+  ring.rotation.set(...rot); mapGroup.add(ring);
+}
+const finalPos = P.map(p => new THREE.Vector3(...p.xyz).multiplyScalar(R));
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const randPos = P.map(() => { let v; do { v = new THREE.Vector3(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1); } while (v.length() > 1); return v.multiplyScalar(R); });
+const sphereGeo = new THREE.SphereGeometry(0.075, 20, 14), octGeo = new THREE.OctahedronGeometry(0.1);
+const dots = P.map((p, i) => {
+  const hue = new THREE.Color(HUES[p.person]);
+  const m = new THREE.Mesh(p.label === 'genuine' ? sphereGeo : octGeo, new THREE.MeshStandardMaterial({ color: hue, emissive: hue, emissiveIntensity: 0.3, transparent: true }));
+  if (p.label === 'forged') m.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.135), new THREE.MeshBasicMaterial({ color: C.red, wireframe: true, transparent: true })));
+  m.position.copy(finalPos[i]); m.userData.i = i; mapGroup.add(m); return m;
+});
+function dotOpacity(i, o) { dots[i].material.opacity = o; if (dots[i].children[0]) dots[i].children[0].material.opacity = o; }
+const worldOf = i => dots[i].getWorldPosition(new THREE.Vector3());
+
+// ---------- images ----------
+const imgCache = {};
+const imgOf = i => imgCache[i] ??= new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = P[i].thumb; });
+function paintLayer(L, i, im) {
+  const ctx = L.canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, L.gw, L.gh);
+  ctx.drawImage(im, 0, 0, L.gw, L.gh);
+  if (i > 0) {
+    const d = ctx.getImageData(0, 0, L.gw, L.gh), px = d.data, gain = 1 + i * 0.9;
+    for (let k = 0; k < px.length; k += 4) {
+      const ink = Math.min(1, (1 - px[k] / 255) * gain);
+      px[k] = 27 + ink * (232 - 27); px[k + 1] = 42 + ink * (163 - 42); px[k + 2] = 69 + ink * (61 - 69);
+    }
+    ctx.putImageData(d, 0, 0);
+  }
+  L.tex.needsUpdate = true;
+}
+function blankLayers() { for (const L of LAYERS) { const c = L.canvas.getContext('2d'); c.fillStyle = L === LAYERS[0] ? '#F4F0E6' : '#1B2A45'; c.fillRect(0, 0, L.gw, L.gh); L.tex.needsUpdate = true; } }
+blankLayers();
+
+// ---------- HTML labels ----------
+const labelBox = $('labels');
+const labels = [];
+function label(html, pos, cls = 'lbl', dy = 0) { const el = document.createElement('div'); el.className = cls; el.innerHTML = html; labelBox.appendChild(el); const l = { el, pos, dy, on: true }; labels.push(l); return l; }
+function dropLabel(l) { l.el.remove(); labels.splice(labels.indexOf(l), 1); }
+const layerLabels = LAYERS.map((L, n) => n >= 3 && n % 2 === 0
+  ? label(`<b>${L.name}</b>${L.dims}`, new THREE.Vector3(L.x, L.h / 2 + 0.12, 0), 'lbl', -34)
+  : label(`<b>${L.name}</b>${L.dims}`, new THREE.Vector3(L.x, -L.h / 2 - 0.12, 0)));
+layerLabels.forEach((l, n) => l.minor = n > 0);   // on a phone only the ends are labelled
+layerLabels.push(label('<b>256 numbers</b>one point on the map', new THREE.Vector3(GRID_X + 0.48, -0.62, 0)));
+const mapLabel = label('<b>The map</b>256 numbers squeezed into 3D', new THREE.Vector3(MAP.x, -R * 1.12 - 0.2, 0));
+const v3 = new THREE.Vector3();
+function placeLabels() {
+  const w = innerWidth, h = innerHeight;
+  for (const l of labels) {
+    v3.copy(typeof l.pos === 'function' ? l.pos() : l.pos).project(camera);
+    const show = l.on && !(l.minor && camera.aspect < 0.8) && v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1;
+    l.el.hidden = !show;
+    if (show) { l.el.style.left = ((v3.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - v3.y) / 2 * h + l.dy) + 'px'; }
+  }
+}
+
+// ---------- lines between points ----------
+const linkGroup = new THREE.Group(); scene.add(linkGroup);
+const links = [];
+function link(a, b, color, text) {
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+  linkGroup.add(line);
+  const ends = () => [typeof a === 'number' ? worldOf(a) : a(), typeof b === 'number' ? worldOf(b) : b()];
+  const lk = { line, ends, lbl: text ? label(text, () => { const [p, q] = ends(); return p.add(q).multiplyScalar(0.5); }, 'lbl dist') : null };
+  links.push(lk); return lk;
+}
+function clearLinks() { for (const l of links) { linkGroup.remove(l.line); if (l.lbl) dropLabel(l.lbl); } links.length = 0; }
+function updateLinks() { for (const l of links) { const [p, q] = l.ends(); l.line.geometry.setFromPoints([p, q]); } }
+
+// ---------- sprites of signatures beside points ----------
+const sprites = [];
+async function spriteFor(i, color = '#F4F0E6') {
+  const im = await imgOf(i), c = document.createElement('canvas'); c.width = 200; c.height = 104;
+  const x2 = c.getContext('2d'); x2.fillStyle = color; x2.fillRect(0, 0, 200, 104); x2.fillStyle = '#F4F0E6'; x2.fillRect(4, 4, 192, 96); x2.drawImage(im, 4, 4, 192, 96);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false })); s.scale.set(0.62, 0.32, 1); s.renderOrder = 5;
+  s.userData.follow = i; scene.add(s); sprites.push(s); return s;
+}
+function clearSprites() { for (const s of sprites) scene.remove(s); sprites.length = 0; }
+function updateSprites() { for (const s of sprites) s.position.copy(worldOf(s.userData.follow)).add(new THREE.Vector3(0, 0.3, 0)); }
+
+// ---------- time: tweens that pause and cancel ----------
+let simTime = 0, paused = false, run = { dead: false };
+const tasks = new Set(), CANCEL = Symbol('cancel');
+const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+function tween(ms, fn) {
+  const mine = run, start = simTime, dur = Math.max(1, ms / SP);
+  return new Promise((res, rej) => {
+    const t = () => { if (mine.dead) { tasks.delete(t); rej(CANCEL); return; } const k = Math.min(1, (simTime - start) / dur); fn(ease(k), k); if (k >= 1) { tasks.delete(t); res(); } };
+    tasks.add(t); t();
+  });
+}
+const wait = ms => tween(ms, () => {});
+
+// ---------- camera moves ----------
+const VIEWS = { network: [new THREE.Vector3(-4.7, 2.0, 8.4), new THREE.Vector3(-4.7, -0.15, 0)],
+  wide: [new THREE.Vector3(-1.1, 4.0, 14.6), new THREE.Vector3(-1.1, -0.3, 0)],
+  map: [new THREE.Vector3(5.6, 1.7, 7.6), new THREE.Vector3(5.6, 0, 0)] };
+function fit(view) { const [p, t] = VIEWS[view]; const k = Math.min(5, Math.max(1, 1.9 / camera.aspect)); return [t.clone().add(p.clone().sub(t).multiplyScalar(k)), t.clone()]; }
+let currentView = 'network';
+function flyTo(view, ms = 900) {
+  currentView = view;
+  const [p1, t1] = fit(view), p0 = camera.position.clone(), t0 = controls.target.clone();
+  return tween(ms, e => { camera.position.lerpVectors(p0, p1, e); controls.target.lerpVectors(t0, t1, e); });
+}
+
+// ---------- one signature passes through the network ----------
+const spark = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: C.amber }));
+spark.visible = false; scene.add(spark);
+async function pass(i, { land = true, hold = 0 } = {}) {
+  const im = await imgOf(i);
+  paintLayer(LAYERS[0], 0, im);
+  LAYERS.forEach(L => L.done = false); LAYERS[0].done = true;
+  setGrid(null);
+  pulse.visible = true;
+  const x0 = LAYERS[0].x, x1 = GRID_X + 0.48;
+  await tween(1700, (e, k) => {
+    const px = x0 + (x1 - x0) * k; pulse.position.set(px, 0, 0.1);
+    LAYERS.forEach((L, n) => {
+      L.mat.emissiveIntensity = Math.max(0, 1 - Math.abs(L.x - px) / 0.7) * 0.8;
+      if (!L.done && px >= L.x - L.w / 2) { L.done = true; paintLayer(L, n, im); }
+    });
+  });
+  pulse.visible = false; LAYERS.forEach(L => L.mat.emissiveIntensity = 0);
+  await tween(450, e => setGrid(P[i].emb, e));
+  if (hold) await wait(hold);
+  if (!land) return;
+  const from = gridGroup.getWorldPosition(new THREE.Vector3()), to = worldOf(i), mid = from.clone().add(to).multiplyScalar(0.5).add(new THREE.Vector3(0, 1.6, 0));
+  const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
+  spark.visible = true;
+  await tween(800, e => spark.position.copy(curve.getPoint(e)));
+  spark.visible = false;
+  dots[i].visible = true; dotOpacity(i, 1);
+  await tween(300, e => dots[i].scale.setScalar(0.2 + 1.3 * Math.sin(e * Math.PI) * 0.4 + 0.8 * e));
+  dots[i].scale.setScalar(1);
+}
+
+// ---------- card ----------
+function card(eyebrow, title, text) { $('c-eyebrow').textContent = eyebrow; $('c-title').textContent = title; $('c-text').innerHTML = text; }
+const meter = t => $('c-meter').textContent = t;
+function legend(on) {
+  const el = $('c-legend'); el.hidden = !on;
+  if (on) el.innerHTML = Object.entries(HUES).map(([p, c]) => `<span><i style="background:${c}"></i>${p}</span>`).join('') + '<span><i class="f"></i>forged</span>';
+}
+function resultsList(items) {
+  const el = $('c-results'); el.hidden = !items;
+  if (items) el.innerHTML = items.map(r => `<div class="res"><img src="${P[r.i].thumb}" alt="${r.what}"><span>${r.what}<br><span class="d">${r.single ? '' : 'average '}distance ${r.d.toFixed(2)}</span></span><span class="chip t-${r.tier}">${TIER_NAMES[r.tier]}</span></div>`).join('');
+}
+
+// ---------- scenes ----------
+function reset() {
+  clearLinks(); clearSprites(); resultsList(null); legend(false); meter('');
+  spark.visible = false; pulse.visible = false; LAYERS.forEach(L => L.mat.emissiveIntensity = 0);
+  dots.forEach((d, i) => { d.visible = true; d.scale.setScalar(1); d.position.copy(finalPos[i]); dotOpacity(i, 1); });
+  selected = null;
+}
+const SCENES = {
+  async network() {
+    layerLabels.forEach(l => l.on = true); mapLabel.on = true;
+    dots.forEach((d, i) => dotOpacity(i, 0.18));
+    flyTo('network');
+    const order = [0, 6, 18, 3, 7, 26];
+    for (let loop = 0; ; loop++) {
+      const i = order[loop % order.length];
+      card('Scene 1 · inside the network', `Reading ${P[i].label === 'forged' ? 'a forged' : 'a genuine'} signature`,
+        `The cleaned picture (320 × 160) enters on the left. Each block is a stage of <b>ResNet-18</b>: the picture gets smaller (each face shows the grid size at that stage) while the number of channels grows, drawn as the block’s depth. At the end the network gives <b>256 numbers</b>, shown as the cube grid: <b style="color:var(--amber)">amber</b> above zero, <b style="color:var(--violet)">violet</b> below. Those numbers become one point on the map.`);
+      meter(describe(i));
+      await pass(i, { hold: 500 });
+      await wait(900);
+    }
+  },
+  async training() {
+    layerLabels.forEach(l => l.on = true); mapLabel.on = true;
+    const A = 0, Pp = 3, N = 6;
+    dots.forEach((d, i) => { d.position.copy(randPos[i]); dotOpacity(i, 0.35); d.visible = ![A, Pp, N].includes(i); });
+    flyTo('wide');
+    card('Scene 2 · how it learns', 'Three pictures at a time: a triplet',
+      'The <b>anchor</b> is a genuine signature. The <b>positive</b> is another genuine one by the same person. The <b>negative</b> is a forgery of it, or another person’s signature. The same network, with the same weights, reads all three.');
+    for (const [i, name] of [[A, 'anchor'], [Pp, 'positive'], [N, 'negative']]) { meter(name + ': ' + describe(i)); await pass(i, { hold: 150 }); }
+    const sa = await spriteFor(A, '#ECE7DB'), sp = await spriteFor(Pp, '#45B883'), sn = await spriteFor(N, '#E5534B');
+    link(A, Pp, C.green, 'positive'); link(A, N, C.red, 'negative');
+    card('Scene 2 · how it learns', 'Before training, the map means nothing',
+      'Untrained, the network puts pictures in arbitrary places, so a forgery can sit closer to the anchor than a genuine signature does. <b>The rule:</b> the positive must end up closer to the anchor than the negative, by at least 0.3. Each training step nudges the weights to obey it.');
+    await wait(2600);
+    card('Scene 2 · how it learns', 'Training: 5,000 steps of 160 signatures',
+      'Every step reads 20 people × 4 genuine + 4 forged signatures, finds triplets that break the rule, and adjusts the network. Genuine signatures of one person gather; forgeries and strangers are pushed out. <b>The starting positions here are illustrative.</b> The end positions are the real trained map.');
+    dots.forEach((d, i) => dotOpacity(i, 1));
+    await tween(7000, (e, k) => { meter(`step ${Math.round(k * 5000).toLocaleString()} / 5,000`); dots.forEach((d, i) => d.position.lerpVectors(randPos[i], finalPos[i], e)); });
+    clearLinks(); link(A, Pp, C.green, `0.21`); link(A, N, C.red, `1.18`);
+    card('Scene 2 · how it learns', 'After training: same hand close, forgery far',
+      `Real distances from the installed model: anchor to positive <b style="color:var(--green)">0.21</b>, anchor to the forgery <b style="color:var(--red)">1.18</b>. Each colour is one person; diamonds with a red frame are forgeries. Distance runs from 0 (identical) to 2 (opposite).`);
+    legend(true);
+  },
+  async check() {
+    layerLabels.forEach(l => l.on = true); mapLabel.on = true;
+    dots.forEach((d, i) => d.visible = false);
+    flyTo('wide');
+    const refs = EX.refs;
+    card('Scene 3 · checking signatures', 'First, read the 3 genuine examples',
+      'You upload up to 5 signatures you know are genuine. Each passes through the same network and lands on the map.');
+    for (const [n, i] of refs.entries()) { meter(`reference ${n + 1} of 3`); await pass(i, { hold: 100 }); await spriteFor(i, '#ECE7DB'); }
+    const checks = [[EX.genuine, 'A 4th genuine signature'], [EX.forged, 'A forgery of this signature'], [EX.stranger, 'Another person’s real signature']];
+    const done = [];
+    for (const [n, [i, what]] of checks.entries()) {
+      card('Scene 3 · checking signatures', `Check ${n + 1} of 3: ${what.toLowerCase()}`,
+        'The picture to check lands on the map. Its distance to each genuine example is measured in all 256 numbers, and the <b>average</b> decides the answer, using four lines set on unseen validation people.');
+      meter('checking…');
+      await pass(i, { hold: 100 });
+      const s = await spriteFor(i, '#D9B23A');
+      const d = refs.reduce((a, r) => a + DIST[i][r], 0) / refs.length, tier = tierOf(d);
+      const col = tier === 'genuine' ? C.green : tier.includes('forged') ? C.red : 0xD9B23A;
+      for (const r of refs) link(i, r, col, DIST[i][r].toFixed(2));
+      done.push({ i, what, d, tier });
+      resultsList(done); meter(`average ${d.toFixed(2)}`);
+      await wait(2200);
+      clearLinks();
+    }
+    for (const r of done) { const col = r.tier === 'genuine' ? C.green : C.red; link(r.i, () => refs.map(worldOf).reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / 3), col, r.d.toFixed(2)); }
+    card('Scene 3 · checking signatures', 'Ranked, most suspicious first on the site',
+      `Lines for 3 examples: genuine up to ${LINES[0]}, probably genuine to ${LINES[1]}, inconclusive to ${LINES[2]}, likely forged to ${LINES[3]}, forged beyond. The forgery copies the name, but not the hand.`);
+    meter('done');
+  },
+  async explore() {
+    layerLabels.forEach(l => l.on = false); mapLabel.on = true;
+    flyTo('map');
+    legend(true);
+    select(0);
+    card('Scene 4 · explore the map', 'Every point is a real signature',
+      'Drag to turn the map, scroll or pinch to zoom. <b>Hover</b> a point to see its signature; <b>click</b> one to measure its true distance to its 4 nearest neighbours. Squeezing 256 numbers into 3D bends some distances, so the labels give the real values.');
+  },
+};
+
+// ---------- explore: select + hover ----------
+let selected = null;
+function select(i) {
+  clearLinks(); clearSprites(); selected = i;
+  const near = DIST[i].map((d, j) => [d, j]).filter(([, j]) => j !== i).sort((a, b) => a[0] - b[0]).slice(0, 4);
+  spriteFor(i, '#ECE7DB');
+  for (const [d, j] of near) link(i, j, P[j].person === P[i].person && P[j].label === P[i].label ? C.green : C.red, d.toFixed(2));
+  const same = near.filter(([, j]) => P[j].person === P[i].person && P[j].label === P[i].label).length;
+  meter(describe(i));
+  resultsList(near.map(([d, j]) => ({ i: j, what: describe(j), d, tier: tierOf(d), single: true })));
+  $('c-text').innerHTML = `Selected <b>${describe(i)}</b>. ${same} of its 4 nearest neighbours are the same person’s ${P[i].label} signatures. The chips show the answer each distance would get on its own, with the 3-example lines.`;
+}
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = $('tip');
+function pick(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(dots.filter(d => d.visible && d.material.opacity > 0.3), false)[0];
+  return hit ? hit.object.userData.i : null;
+}
+renderer.domElement.addEventListener('pointermove', ev => {
+  const i = pick(ev);
+  if (i == null) { tip.hidden = true; renderer.domElement.style.cursor = ''; return; }
+  renderer.domElement.style.cursor = mode === 'explore' ? 'pointer' : '';
+  tip.innerHTML = `<img src="${P[i].thumb}" alt=""><span><b>${describe(i)}</b>${selected != null && selected !== i ? `<br>distance to selected: ${DIST[selected][i].toFixed(2)}` : ''}</span>`;
+  tip.hidden = false;
+  tip.style.left = Math.min(ev.clientX + 14, innerWidth - 230) + 'px'; tip.style.top = Math.min(ev.clientY + 14, innerHeight - 150) + 'px';
+});
+let downAt = null;
+renderer.domElement.addEventListener('pointerdown', ev => downAt = [ev.clientX, ev.clientY]);
+renderer.domElement.addEventListener('pointerup', ev => {
+  if (!downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 6) return;
+  const i = pick(ev); if (i == null) return;
+  if (mode !== 'explore') { setMode('explore').then(() => select(i)); } else select(i);
+});
+
+// ---------- modes ----------
+let mode = null;
+async function setMode(m) {
+  run.dead = true; run = { dead: false }; tasks.clear();
+  paused = false; $('b-play').textContent = 'Pause';
+  mode = m; reset(); blankLayers(); setGrid(null);
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', String(b.id === 't-' + m));
+  $('b-play').hidden = m === 'explore'; $('b-replay').hidden = m === 'explore' || m === 'network';
+  try { await SCENES[m](); } catch (e) { if (e !== CANCEL) console.error(e); }
+}
+for (const m of Object.keys(SCENES)) $('t-' + m).addEventListener('click', () => setMode(m));
+$('b-play').addEventListener('click', () => { paused = !paused; $('b-play').textContent = paused ? 'Play' : 'Pause'; });
+$('b-replay').addEventListener('click', () => setMode(mode));
+
+// ---------- loop ----------
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h;
+  // Lift the scene above the narration card: shift the view down by part of the card's height.
+  const cardH = document.querySelector('.card').getBoundingClientRect().height;
+  camera.setViewOffset(w, h, 0, Math.min(cardH * 0.45, h * 0.2), w, h);
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', () => { resize(); const [p, t] = fit(currentView); camera.position.copy(p); controls.target.copy(t); });
+resize();
+{ const [p, t] = fit('network'); camera.position.copy(p); controls.target.copy(t); }
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1) * 1000;
+  if (!paused) simTime += dt;
+  for (const t of [...tasks]) t();
+  if (!reduced && mode === 'explore') mapGroup.rotation.y += dt * 0.00004;
+  controls.update(); updateLinks(); updateSprites(); placeLabels();
+  renderer.render(scene, camera);
+});
+setMode('network');
+</script>
+
+</body></html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Signature check poster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+html,body{margin:0;background:#2A3345}
+.wrap{display:flex;justify-content:center;padding:16px 0}
+#p{transform-origin:top left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+</style></head><body><div class="wrap"><div id="box"><div id="p"><div style="width: 1200px; height: 1840px; box-sizing: border-box; background: #F6F4EE; color: #14213D; font-family: 'Inter', Arial, sans-serif; display: flex; flex-direction: column;">
+
+<div style="background: #14213D; color: #F6F4EE; padding: 56px 64px 48px; display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #F0A070;">PROJECT ON ONE PAGE</div>
+<h1 style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 600; font-size: 72px; line-height: 1;">Signature check</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.45; color: #C9D2E6; max-width: 900px;">A neural network that compares signatures with known genuine ones and ranks which look forged. Built from public datasets, trained on Kaggle, served as a small website.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: #FFFEFB; border-bottom: 1px solid #C9C6BC;">
+<div style="padding: 24px 20px 22px 64px; display: flex; flex-direction: column; gap: 4px;"><div style="font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1D3A8A; line-height: 1;">8</div><div style="font-size: 14px; color: #4A5568;">public collections</div></div>
+<div style="padding: 24px 20px 22px; display: flex; flex-direction: column; gap: 4px;"><div style="font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1D3A8A; line-height: 1;">39,440</div><div style="font-size: 14px; color: #4A5568;">labelled pictures</div></div>
+<div style="padding: 24px 20px 22px; display: flex; flex-direction: column; gap: 4px;"><div style="font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1D3A8A; line-height: 1;">1,344</div><div style="font-size: 14px; color: #4A5568;">people’s signatures</div></div>
+<div style="padding: 24px 20px 22px; display: flex; flex-direction: column; gap: 4px;"><div style="font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1D3A8A; line-height: 1;">256</div><div style="font-size: 14px; color: #4A5568;">numbers per signature</div></div>
+<div style="padding: 24px 64px 22px 20px; display: flex; flex-direction: column; gap: 4px;"><div style="font-family: 'EB Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #1D3A8A; line-height: 1;">~25 min</div><div style="font-size: 14px; color: #4A5568;">per training run (GPU)</div></div>
+</div>
+
+<div style="padding: 40px 64px 0; display: flex; flex-direction: column; gap: 18px;">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #B8460F;">THE PIPELINE</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;">
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg>
+<div style="font-size: 12px; font-weight: 700; color: #B8460F;">1 · COLLECT</div>
+<div style="font-size: 14px; line-height: 1.4; color: #4A5568;">Eight public scan collections: Hindi, Bengali, English, Dutch, Persian and three mixed.</div>
+</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M3 14h18M9 4v16"></path></svg>
+<div style="font-size: 12px; font-weight: 700; color: #B8460F;">2 · ONE DATABASE</div>
+<div style="font-size: 14px; line-height: 1.4; color: #4A5568;">One row per picture: whose signature, genuine or forged, and its split.</div>
+</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l6-6"></path><path d="M14 4l6 6-8 8-6-6z"></path><path d="M17 3l4 4"></path></svg>
+<div style="font-size: 12px; font-weight: 700; color: #B8460F;">3 · CLEAN</div>
+<div style="font-size: 14px; line-height: 1.4; color: #4A5568;">Paper, pen colour and shadows removed; ink cropped to 320 × 160.</div>
+</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="18" r="2"></circle><circle cx="19" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><path d="M7 6l3 5M7 18l3-5M14 12h3"></path></svg>
+<div style="font-size: 12px; font-weight: 700; color: #B8460F;">4 · TRAIN</div>
+<div style="font-size: 14px; line-height: 1.4; color: #4A5568;">Triplet network (ResNet-18) on a Kaggle GPU, 5,000 steps.</div>
+</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"></path><path d="M7 8v8M12 6v12M17 9v6"></path></svg>
+<div style="font-size: 12px; font-weight: 700; color: #B8460F;">5 · CALIBRATE</div>
+<div style="font-size: 14px; line-height: 1.4; color: #4A5568;">Four distance lines set on 74 people kept aside.</div>
+</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3M7 9h6M7 13h10"></path></svg>
+<div style="font-size: 12px; font-weight: 700; color: #B8460F;">6 · WEBSITE</div>
+<div style="font-size: 14px; line-height: 1.4; color: #4A5568;">Upload 1–5 genuine and up to 40 to check; ranked results.</div>
+</div>
+</div>
+</div>
+
+<div style="padding: 36px 64px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #B8460F;">CLEANING A REAL SCAN</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; gap: 12px; align-items: center;"><img src="img/82ad47f6dfa09abe8b004f396acbf963.png" alt="A real scanned signature with a dark shadow down the right side" style="width: 230px; height: 140px; object-fit: cover; border-radius: 8px; border: 1px solid #C9C6BC; background: #FFFFFF;"><div style="font-size: 15px; line-height: 1.45; color: #4A5568;"><b style="color: #14213D;">Scan in.</b> A real signature from the HMS collection, with a dark shadow down one side.</div></div>
+<div style="display: flex; gap: 12px; align-items: center;"><img src="img/f59f18eaadf91f0210bcbb9173dee858.png" alt="The same signature with the paper and shadow removed" style="width: 230px; height: 140px; object-fit: cover; border-radius: 8px; border: 1px solid #C9C6BC; background: #FFFFFF;"><div style="font-size: 15px; line-height: 1.45; color: #4A5568;"><b style="color: #14213D;">Ink found.</b> Each pixel compared with its own paper; the wide shadow is subtracted.</div></div>
+<div style="display: flex; gap: 12px; align-items: center;"><img src="img/7f0299ba1e811c9c2a86b9aa13ba4d25.png" alt="The final cleaned 320 by 160 signature" style="width: 230px; height: 115px; object-fit: contain; border-radius: 8px; border: 1px solid #C9C6BC; background: #FFFFFF;"><div style="font-size: 15px; line-height: 1.45; color: #4A5568;"><b style="color: #14213D;">Network input.</b> Strays dropped, ink cropped to 320 × 160. Under 1% of the pen line lost on scans.</div></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #B8460F;">HOW IT LEARNS: TRIPLETS (REAL EXAMPLE)</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; gap: 10px; align-items: center;"><img src="img/f5cf996fa03c80681c324e3e32f69eb6.png" alt="Anchor: a real genuine signature" style="width: 150px; height: 72px; object-fit: contain; border: 1px solid #C9C6BC; border-radius: 6px; background: #FFFFFF;"><img src="img/c164c9a2fbe9ab04b469ded68b44b49b.png" alt="Its 256 numbers as a coloured grid" style="width: 72px; height: 72px; image-rendering: pixelated; border-radius: 4px;"><div style="font-size: 15px; line-height: 1.4;"><b>Anchor</b><br><span style="color: #4A5568;">a genuine signature</span></div></div>
+<div style="display: flex; gap: 10px; align-items: center;"><img src="img/548dc7d9e8d286aca4b330889df66746.png" alt="Positive: another genuine signature of the same person" style="width: 150px; height: 72px; object-fit: contain; border: 1px solid #C9C6BC; border-radius: 6px; background: #FFFFFF;"><img src="img/ac4b9b7d353331926a458535257f9aac.png" alt="Its 256 numbers: a similar pattern" style="width: 72px; height: 72px; image-rendering: pixelated; border-radius: 4px;"><div style="font-size: 15px; line-height: 1.4;"><b style="color: #1D7A4C;">Positive · distance 0.21</b><br><span style="color: #4A5568;">same person, genuine</span></div></div>
+<div style="display: flex; gap: 10px; align-items: center;"><img src="img/53f35fe09e466b6279a40eb7fa6c0e21.png" alt="Negative: a real forgery of the same signature" style="width: 150px; height: 72px; object-fit: contain; border: 1px solid #C9C6BC; border-radius: 6px; background: #FFFFFF;"><img src="img/f3d0b8c7d7a63f4ca3563c888173d206.png" alt="Its 256 numbers: a different pattern" style="width: 72px; height: 72px; image-rendering: pixelated; border-radius: 4px;"><div style="font-size: 15px; line-height: 1.4;"><b style="color: #B3261E;">Negative · distance 1.18</b><br><span style="color: #4A5568;">a forgery of it</span></div></div>
+<div style="font-size: 14px; line-height: 1.45; color: #4A5568; border-top: 1px solid #E4E1D8; padding-top: 10px;">Each signature becomes 256 numbers (the grids). Training pulls genuine pairs together and pushes forgeries away. SOHI person 7, scored by the installed model.</div>
+</div>
+</div>
+</div>
+
+<div style="padding: 36px 64px 0; display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #B8460F;">FIVE ANSWERS · WITH 3 GENUINE EXAMPLES</div>
+<div style="display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px 16px; align-items: center;">
+<div style="font-size: 15px; font-weight: 600;">Real signatures</div>
+<div style="display: flex; height: 34px; border-radius: 6px; overflow: hidden; font-size: 13px; font-weight: 700; color: #FFFEFB;">
+<div style="width: 63%; background: #1D7A4C; display: flex; align-items: center; padding-left: 10px;">Genuine 63%</div>
+<div style="width: 11%; background: #4F7A1F; display: flex; align-items: center; justify-content: center;">11%</div>
+<div style="width: 16%; background: #8A5A00; display: flex; align-items: center; justify-content: center;">16%</div>
+<div style="width: 7%; background: #B8460F; display: flex; align-items: center; justify-content: center;">7%</div>
+<div style="width: 3%; background: #B3261E;"></div>
+</div>
+<div style="font-size: 15px; font-weight: 600;">Practised forgeries</div>
+<div style="display: flex; height: 34px; border-radius: 6px; overflow: hidden; font-size: 13px; font-weight: 700; color: #FFFEFB;">
+<div style="width: 5%; background: #1D7A4C;"></div>
+<div style="width: 5%; background: #4F7A1F;"></div>
+<div style="width: 20%; background: #8A5A00; display: flex; align-items: center; justify-content: center;">20%</div>
+<div style="width: 26%; background: #B8460F; display: flex; align-items: center; justify-content: center;">Likely 26%</div>
+<div style="width: 45%; background: #B3261E; display: flex; align-items: center; padding-left: 10px;">Forged 45%</div>
+</div>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #4A5568;">
+<div style="display: flex; gap: 6px; align-items: center;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #1D7A4C;"></div>Genuine</div>
+<div style="display: flex; gap: 6px; align-items: center;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #4F7A1F;"></div>Probably genuine</div>
+<div style="display: flex; gap: 6px; align-items: center;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #8A5A00;"></div>Inconclusive</div>
+<div style="display: flex; gap: 6px; align-items: center;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #B8460F;"></div>Likely forged</div>
+<div style="display: flex; gap: 6px; align-items: center;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #B3261E;"></div>Forged</div>
+<div style="flex: 1; text-align: right;">Only 5% of practised forgeries reach “genuine”; only 3% of real signatures reach “forged”.</div>
+</div>
+</div>
+
+<div style="padding: 36px 64px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px;">
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #B8460F;">MORE EXAMPLES, FEWER MISSES</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 60px; gap: 8px 10px; align-items: center; font-size: 14px;">
+<div style="color: #4A5568;">1 example</div><div style="height: 16px; background: #E3E9F7; border-radius: 4px;"><div style="width: 57.6%; height: 16px; background: #1D3A8A; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">19.0%</div>
+<div style="color: #4A5568;">2 examples</div><div style="height: 16px; background: #E3E9F7; border-radius: 4px;"><div style="width: 53.3%; height: 16px; background: #1D3A8A; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">17.6%</div>
+<div style="color: #4A5568;">3 examples</div><div style="height: 16px; background: #E3E9F7; border-radius: 4px;"><div style="width: 50.3%; height: 16px; background: #1D3A8A; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">16.6%</div>
+<div style="color: #4A5568;">5 examples</div><div style="height: 16px; background: #E3E9F7; border-radius: 4px;"><div style="width: 48.5%; height: 16px; background: #1D3A8A; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">16.0%</div>
+</div>
+<div style="font-size: 13px; line-height: 1.45; color: #4A5568;">Practised forgeries missed (equal error rate). Someone else’s signature is missed only 3–5% of the time.</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #B8460F;">BY SCRIPT · 1 EXAMPLE</div>
+<div style="background: #FFFEFB; border: 1px solid #C9C6BC; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 60px; gap: 8px 10px; align-items: center; font-size: 14px;">
+<div style="color: #4A5568;">Hindi</div><div style="height: 16px; background: #F6E3D8; border-radius: 4px;"><div style="width: 18.2%; height: 16px; background: #B8460F; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">6%</div>
+<div style="color: #4A5568;">Bengali</div><div style="height: 16px; background: #F6E3D8; border-radius: 4px;"><div style="width: 27.3%; height: 16px; background: #B8460F; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">9%</div>
+<div style="color: #4A5568;">Dutch</div><div style="height: 16px; background: #F6E3D8; border-radius: 4px;"><div style="width: 63.6%; height: 16px; background: #B8460F; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">21%</div>
+<div style="color: #4A5568;">English</div><div style="height: 16px; background: #F6E3D8; border-radius: 4px;"><div style="width: 81.8%; height: 16px; background: #B8460F; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">27%</div>
+<div style="color: #4A5568;">Persian</div><div style="height: 16px; background: #F6E3D8; border-radius: 4px;"><div style="width: 100%; height: 16px; background: #B8460F; border-radius: 4px;"></div></div><div style="font-weight: 700; text-align: right;">33%</div>
+</div>
+<div style="font-size: 13px; line-height: 1.45; color: #4A5568;">Flowing, scribble-like signatures are the hardest to tell from a practised copy.</div>
+</div>
+</div>
+</div>
+
+<div style="flex: 1;"></div>
+
+<div style="margin: 36px 64px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;">
+<div style="background: #E3E9F7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;"><div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #1D3A8A;">FAIR TESTING</div><div style="font-size: 14px; line-height: 1.45; color: #14213D;">People, not pictures, are split. Scores come from people the network never saw; a sealed test group is kept for the final score.</div></div>
+<div style="background: #E3E9F7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;"><div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #1D3A8A;">PRIVATE BY DESIGN</div><div style="font-size: 14px; line-height: 1.45; color: #14213D;">Photos are cropped in the browser, compared in memory and never stored. The server needs no GPU.</div></div>
+<div style="background: #E3E9F7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;"><div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #1D3A8A;">NEXT</div><div style="font-size: 14px; line-height: 1.45; color: #14213D;">Real phone photos and Hebrew signatures in training; score the sealed test group; put the site online.</div></div>
+</div>
+
+<div style="padding: 22px 64px 32px; font-size: 12px; line-height: 1.5; color: #4A5568;">A demo, not forensic evidence. Figures are from 74 validation people. Signatures shown are real, from the HMS and SOHI collections; the triplet example person was in training, so its distances are illustrative. Data: Kaggle and Mendeley Data (HMS, SOHI, SignatureAuth, CC BY 4.0).</div>
+</div>
+</div></div></div>
+<script>
+function fit(){var w=Math.min(innerWidth-16,1200),k=w/1200,p=document.getElementById("p"),b=document.getElementById("box");
+ p.style.transform="scale("+k+")";b.style.width=w+"px";b.style.height=(1840*k)+"px"}
+addEventListener("resize",fit);fit();
+</script></body></html>
