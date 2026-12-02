@@ -162,7 +162,8 @@ summary .live{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text
 .links{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:14px}
 .links button,.linkish{background:transparent;border:0;border-bottom:1px solid var(--water);color:var(--water);padding:0;font-size:.95rem}
 .level{font-size:1.5rem;border-top:2px solid var(--ink);padding-top:10px;margin-top:6px}
-.addr{font-family:var(--mono);user-select:all;overflow-wrap:anywhere}
+.addr{font-family:var(--mono);overflow-wrap:anywhere;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:1.05rem}
+.about-contact{display:flex;flex-direction:column;gap:12px;scroll-margin-top:8px}
 .contact-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 /* overlays */
@@ -483,9 +484,9 @@ var FAQ=[
 ];
 /* places on the map, in tour order */
 var SITES=[
- {key:"base",name:"About",title:"Who Harel is",x:-6,z:42,h:1.300,az:.15,
+ {key:"base",name:"About",title:"About Harel",x:-6,z:42,h:1.300,az:.15,
   say:"17 years in geospatial intelligence. In his last role he owned the roadmap of a data platform that hundreds of analysts use every day. Now he is moving into product management in tech."},
- {key:"career",name:"Career",title:"Four roles in seven years",x:-32,z:16,h:9.500,az:-.5,
+ {key:"career",hide:true,name:"Career",title:"Four roles in seven years",x:-32,z:16,h:9.500,az:-.5,
   say:"A research team, international strategy, wartime operations, then a data product. Open a role for the details."},
  {key:"lookout",kind:"Computer vision",name:"Signature fraud detection",title:"Computer vision: Signature fraud detection",x:-30,z:-14,h:7.500,az:-.9,cat:["signatures"],
   say:"A neural network that compares handwritten signatures and flags the ones that look forged."},
@@ -497,10 +498,10 @@ var SITES=[
   say:"Finds ships in satellite images and estimates which way each one is heading."},
  {key:"play",kind:"Game dev",name:"Survivalmon",title:"Game dev: Survivalmon",x:34,z:-18,h:3.200,az:.9,cat:["survivelmon"],
   say:"A pixel-art survival game you can play in the browser or on a phone."},
- {key:"campus",name:"Education",title:"Education and skills",x:8,z:-30,h:4.200,az:.1,
+ {key:"campus",hide:true,name:"Education",title:"Education and skills",x:8,z:-30,h:4.200,az:.1,
   say:"Master's in Information Science, GPA 93.6. Skills are sorted by honest level."},
  {key:"kitchen",hide:true,name:"Kitchen",title:"",x:-14,z:-38,h:2.400,az:-.3,say:""},
- {key:"signal",name:"Contact",title:"Get in touch",x:16,z:-50,h:3.200,az:.4,
+ {key:"signal",hide:true,name:"Contact",title:"Get in touch",x:16,z:-50,h:3.200,az:.4,
   say:"Email is the fastest way to reach him."}
 ];
 var siteBy={};SITES.forEach(function(s,i){s.i=i;siteBy[s.key]=s;s.full=s.kind?s.kind+": "+s.name:s.name});
@@ -559,7 +560,8 @@ function spots(b){var s=el("div","spots");
 function roles(b,openFirst){var l=el("div","list");
   ROLES.forEach(function(r,i){var d=el("details");if(openFirst&&i===0)d.open=true;var s=el("summary");s.appendChild(el("h3",null,r.title));s.appendChild(el("span",null,r.sub));d.appendChild(s);var ul=el("ul");r.pts.forEach(function(p){ul.appendChild(el("li",null,p))});d.appendChild(ul);l.appendChild(d)});b.appendChild(l)}
 function contactRow(b){
-  var ad=el("span","addr","Baleshbenor1990@gmail.com");b.appendChild(ad);
+  /* tapping the address opens a new email in the visitor's own mail app (Gmail, Outlook, Apple Mail…) */
+  var ad=el("a","addr","Baleshbenor1990@gmail.com");ad.href="mailto:Baleshbenor1990@gmail.com?subject="+encodeURIComponent("Hello from your portfolio");ad.setAttribute("data-track","email-link");b.appendChild(ad);
   var r2=el("div","contact-row"),cp=el("button","btn primary","Copy email");cp.type="button";cp.setAttribute("data-track","copy-email");cp.addEventListener("click",function(){copyText(ad.textContent,cp,"Copy email")});
   var a=linkBtn("https://www.linkedin.com/in/harel-ben-or-1b911a243","LinkedIn",null,"linkedin");
   r2.appendChild(cp);r2.appendChild(a);b.appendChild(r2);
@@ -574,9 +576,12 @@ var RENDER={
   var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature fraud detection");sg.type="button";sg.setAttribute("data-track","about-go:signatures");sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
   var cvb=el("button","btn","CV on one page");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.setAttribute("data-track","about-go:earthwatch");ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
   st.appendChild(sg);st.appendChild(ewb);st.appendChild(cvb);b.appendChild(st);
-  b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"));
+  /* Career, Education and Contact used to be their own places; they are sections of About now */
+  b.appendChild(el("h3","level","Career"));RENDER.career(b);
+  b.appendChild(el("h3","level","Education and skills"));RENDER.campus(b);
+  var ct=el("div","about-contact");ct.id="about-contact";ct.appendChild(el("h3","level","Contact"));RENDER.signal(ct);b.appendChild(ct);
  },
- career:function(b){roles(b,true);b.appendChild(el("p","label","Military work is described by type and impact only."))},
+ career:function(b){roles(b,false);b.appendChild(el("p","label","Military work is described by type and impact only."))},
  campus:function(b){
   b.appendChild(block("Master's in Information Science","Bar-Ilan University, Information Technologies track, 2024 to 2026. GPA 93.6. Coursework: supervised and unsupervised ML, deep learning, LLMs and knowledge graphs, big data, SQL, Python, BI."));
   b.appendChild(block("B.A. Geography","Ben-Gurion University of the Negev, 2017 to 2019. Accelerated two-year track."));
@@ -696,7 +701,7 @@ function openMinute(){
 $("p-close").addEventListener("click",closePanel);
 $("t-tour").addEventListener("click",function(){openSite(0)});
 $("t-facts").addEventListener("click",openFacts);
-$("t-contact").addEventListener("click",function(){openSite(siteBy.signal.i)});
+$("t-contact").addEventListener("click",function(){openSite(siteBy.base.i);setTimeout(function(){var c=$("about-contact");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"})},60)});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document.querySelector(".over");if(o){if(o._close)o._close();else document.body.removeChild(o)}else if(current)closePanel()});
 TOUR.forEach(function(s){var b=el("button","btn",s.full);b.type="button";b.setAttribute("data-track","place:"+s.key);b.addEventListener("click",function(){openSite(s.i)});$("fallback").appendChild(b)});
 
