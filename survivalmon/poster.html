@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Survivalmon poster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>:root{--acc:#2F7D32;--acc2:#9BD48E;--ink2:#1D3A8A;--soft:#E6EFE1}
+html,body{margin:0;background:#2A3345}
+.wrap{display:flex;justify-content:center;padding:16px 0}
+#p{transform-origin:top left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.pg{width:1200px;box-sizing:border-box;background:#F6F4EE;color:#14213D;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column;padding-bottom:8px}
+.head{background:#14213D;color:#F6F4EE;padding:56px 64px 48px;display:flex;flex-direction:column;gap:14px}
+.kick{font-size:14px;font-weight:700;letter-spacing:3px;color:var(--acc)}
+.head .kick{color:var(--acc2)}
+h1{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:72px;line-height:1}
+.head p{margin:0;font-size:22px;line-height:1.45;color:#C9D2E6;max-width:960px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFEFB;border-bottom:1px solid #C9C6BC}
+.stats>div{padding:24px 20px 22px;display:flex;flex-direction:column;gap:4px}
+.stats>div:first-child{padding-left:64px}.stats>div:last-child{padding-right:64px}
+.stats b{font-family:'EB Garamond',Georgia,serif;font-size:44px;font-weight:600;color:var(--ink2);line-height:1}
+.stats span{font-size:14px;color:#4A5568}
+.sec{padding:36px 64px 0;display:flex;flex-direction:column;gap:16px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.card{background:#FFFEFB;border:1px solid #C9C6BC;border-radius:12px}
+.step{padding:16px 14px;display:flex;flex-direction:column;gap:8px}
+.step i{font-style:normal;font-size:12px;font-weight:700;color:var(--acc)}
+.step div{font-size:14px;line-height:1.4;color:#4A5568}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid2 figure,.grid3 figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.pic{position:relative;border-radius:10px;overflow:hidden;border:1px solid #C9C6BC;background:#0D1524}
+.pic img{display:block;width:100%;height:auto}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+figcaption{font-size:14px;line-height:1.4;color:#4A5568}figcaption b{color:#14213D}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.col{display:flex;flex-direction:column;gap:14px}
+.bars{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.bg{display:grid;grid-template-columns:170px minmax(0,1fr) 74px;gap:9px 10px;align-items:center;font-size:14px}
+.bg .l{color:#4A5568}.bg .v{font-weight:700;text-align:right}
+.tr{height:16px;border-radius:4px;position:relative;background:var(--soft)}
+.tr>div{height:16px;border-radius:4px;background:var(--ink2)}
+.tr>div.hi{background:var(--acc)}
+.note{font-size:13px;line-height:1.45;color:#4A5568}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th{text-align:left;font-weight:600;color:#4A5568;border-bottom:2px solid #C9C6BC;padding:8px 10px}
+td{padding:9px 10px;border-bottom:1px solid #E4E1D8}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.boxes{margin:36px 64px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.boxes>div{background:var(--soft);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.boxes b{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--ink2)}
+.boxes div div{font-size:14px;line-height:1.45;color:#14213D}
+.foot{padding:22px 64px 32px;font-size:12px;line-height:1.5;color:#4A5568}
+svg.ic{width:28px;height:28px;fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><div class="wrap"><div id="box"><div id="p"><div class="pg">
+
+<div class="head">
+<div class="kick">PROJECT ON ONE PAGE</div>
+<h1>Survivalmon</h1>
+<p>A cozy pixel-art survival game with a creature-collector twist. Survive the night, catch and breed creatures, and come back stronger. It plays in the browser and installs on a phone like an app.</p>
+</div>
+<div class="stats">
+<div><b>175</b><span>survivalmons to find: 10 species, 55 breeds, 110 evolutions</span></div>
+<div><b>8 min</b><span>a full run, with four bosses</span></div>
+<div><b>16</b><span>gate levels, each one harder</span></div>
+<div><b>6</b><span>zones in an endless generated world</span></div>
+<div><b>0</b><span>libraries: plain JavaScript, about 23,000 lines</span></div>
+</div>
+<div class="sec">
+<div class="kick">THE LOOP</div>
+<div class="steps">
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><i>1 · RUN</i><div>The first runs last 20 seconds. Every monster defeated pays coins.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg><i>2 · TOWN</i><div>Spend coins in the Training Hall. Runs grow longer, up to 8 minutes.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg><i>3 · CATCH</i><div>Defeat a wild survivalmon within 25 seconds and it joins you.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c4 0 7 7 7 11a7 7 0 0 1-14 0c0-4 3-11 7-11z"/></svg><i>4 · BREED</i><div>Two species make one of 45 mixes. Breeds evolve at level 30 and 55.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><i>5 · NIGHT</i><div>At nightfall monsters hit 40% harder. Night creatures fear light.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5M20 21V5M2 5h20M4 9h16"/></svg><i>6 · GATES</i><div>16 gate levels. Past each one the Blight is thicker and pays more.</div></div>
+</div>
+</div>
+<div class="sec">
+<div class="kick">IN THE GAME · REAL SCREENSHOTS</div>
+<div class="grid2">
+<figure><div class="pic"><img src="town.jpg" alt="The village: buildings round a square, a pond and a fenced pasture"></div><figcaption><b>The village.</b> Every building has a keeper and a job: hatchery, training hall, workshop, clinic, ranch.</figcaption></figure>
+<figure><div class="pic"><img src="fight.jpg" alt="A run: the hero and the team fight a swarm of ink monsters on the plaza"></div><figcaption><b>A run.</b> The hero fights with two weapons; the survivalmons do the rest with their own skills.</figcaption></figure>
+<figure><div class="pic"><img src="night.jpg" alt="Night: ink wolves charge while a witch lobs venom, its landing marked by a red ring"></div><figcaption><b>Night.</b> Moonfang wolves charge; the Nightshade Witch lobs venom where a red ring marks the spot.</figcaption></figure>
+<figure><div class="pic"><img src="mons.jpg" alt="A sheet of survivalmon creatures"></div><figcaption><b>The creatures.</b> Each one has its own attack, a random passive skill, size and build.</figcaption></figure>
+</div>
+</div>
+<div class="sec">
+<div class="two">
+<div class="col">
+<div class="kick">EVERY NUMBER IS DESIGNED · SKILL GRADE ODDS</div>
+<div class="card bars"><div class="bg"><div class="l">Grade D</div><div class="tr"><div style="width:100.0%"></div></div><div class="v">65%</div><div class="l">Grade C</div><div class="tr"><div style="width:30.8%"></div></div><div class="v">20%</div><div class="l">Grade B</div><div class="tr"><div style="width:15.4%"></div></div><div class="v">10%</div><div class="l">Grade A</div><div class="tr"><div style="width:6.2%"></div></div><div class="v">4%</div><div class="l">Grade S</div><div class="tr"><div class=hi style="width:1.5%"></div></div><div class="v">1%</div></div>
+<div class="note">Each new survivalmon rolls a grade for each skill. Training, breeding and research can raise it later.</div></div>
+</div>
+<div class="col">
+<div class="kick">DIFFICULTY PAST THE GATES</div>
+<div class="card bars">
+<table><thead><tr><th>Gate</th><th class="n">Monster health</th><th class="n">Monster damage</th></tr></thead><tbody>
+<tr><td>North, level 1</td><td class="n">×1</td><td class="n">×1</td></tr>
+<tr><td>West, level 1</td><td class="n">×16</td><td class="n">×3.4</td></tr>
+<tr><td>West, level 4</td><td class="n">×614</td><td class="n">×16</td></tr>
+</tbody></table>
+<div class="note">Health grows as (1 + t/2)³ and damage as (1 + 0.6t)^1.2, where t counts the gates before. Tuned with simulated runs: a near-maxed team gets through West level 3 only with good dodging.</div></div>
+</div>
+</div>
+</div>
+<div class="boxes">
+<div><b>WHO DID WHAT</b><div>Harel designed the game and directed it, and tested it mostly on his own phone. AI coding tools wrote the code. Art, music and sound were made with PixelLab.</div></div>
+<div><b>RUNS ANYWHERE</b><div>Plays in any browser. On Android it installs like an app, works offline after one load and updates itself.</div></div>
+<div><b>WHERE IT STANDS</b><div>Playable end to end, with a story opening and a guide for new players. Later story chapters are planned.</div></div>
+</div>
+<div class="foot">Play it: harel-ben-or.github.io/survivalmon. Screenshots from the game itself. Plain JavaScript and Canvas, WebAudio for sound, no build step.</div>
+
+</div></div></div></div>
+<script>
+function fit(){var w=Math.min(innerWidth-16,1200),k=w/1200,p=document.getElementById("p"),b=document.getElementById("box");
+ p.style.transform="scale("+k+")";b.style.width=w+"px";b.style.height=(p.offsetHeight*k)+"px"}
+addEventListener("resize",fit);addEventListener("load",fit);fit();
+</script></body></html>

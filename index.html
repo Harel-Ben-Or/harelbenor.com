@@ -349,7 +349,8 @@ var PROJECTS=[
   what:"Oriented-box detection plus a bow and stern step that gives each ship a heading. Several models are compared side by side. The best combination found 43 of 45 ships that were confirmed by AIS position reports in the test scene.",
   part:"A personal learning project. Harel set the goal, picked the public datasets, designed the experiments and judged the results. Training ran on free cloud GPUs because his laptop has none.",
   shows:"He learns a technical field by building in it, and he reports what did not work: the specialist models he tried did not beat the general ones.",
-  stack:["YOLO OBB","PyTorch","DOTA","HRSC2016","Kaggle GPUs"]},
+  stack:["YOLO OBB","PyTorch","DOTA","HRSC2016","Kaggle GPUs"],
+  show:[{k:"poster",art:"shipposter",t:"Poster",s:"The project on one page",src:"ships/poster.html"}]},
  {id:"cnn",title:"CNN Layer Explorer",shot:"shots/cnn.jpg",cap:"Draw a digit and watch each layer of the network react.",line:"A 3D page where you draw a digit, or pick a ship, and watch each layer of a neural network light up.",
   what:"Two teaching pages that show real activations from real trained networks: a small digit network (99.28% on its test set) and his ship detector.",
   part:"Harel wanted to understand what a neural network actually sees, so he asked for a tool that shows it and kept shaping it until it explained the idea.",
@@ -423,7 +424,8 @@ var PROJECTS=[
   what:"Pick a hero, survive waves of monsters, duck into houses to find weapons, spells and pet eggs, and raise a small team of critters that level up and evolve. It runs in the browser and on a phone, in plain JavaScript with no dependencies.",
   part:"His design and direction, tested mostly on his own phone.",
   shows:"He ships something playable end to end.",
-  stack:["JavaScript","Canvas","Pixel art"],link:"https://harel-ben-or.github.io/survivalmon/",linkText:"Play the real game"},
+  stack:["JavaScript","Canvas","Pixel art"],link:"https://harel-ben-or.github.io/survivalmon/",linkText:"Play the real game",
+  show:[{k:"poster",art:"smposter",t:"Poster",s:"The game on one page",src:"survivalmon/poster.html"}]},
  {id:"four-circles",title:"Four Circles",shot:"shots/fourcircles.jpg",cap:"The opening frame of the film.",line:"A short animated film about the connections we cannot see from where we stand.",
   what:"Beings in a flat world see four unrelated circles. From above, they are the legs of one chair. The film carries the idea into a life: a missed bus, rain, a cafe, a seat that happens to be free. It runs 1:46 with an original generated score.",
   part:"His story and direction, built from a parable he remembered.",
@@ -521,6 +523,8 @@ function say(text){return el("p","intro",text)}
 var SHOWART={
  poster:'<div class="paper"><img src="sig/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
  scoutposter:'<div class="paper"><img src="scout-house/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
+ shipposter:'<div class="paper"><img src="ships/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
+ smposter:'<div class="paper"><img src="survivalmon/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
  ewposter:'<div class="paper"><img src="earthwatch/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
  deck:'<div class="deck"><img class="d3" src="sig/thumb-slide13.jpg" alt=""><img class="d2" src="sig/thumb-slide2.jpg" alt=""><img class="d1" src="sig/thumb-slide0.jpg" alt=""></div><i class="shadow"></i>',
  sim:'<div class="screen"><img src="sig/thumb-sim.jpg" alt=""><i class="scan"></i><i class="dot a"></i><i class="dot b"></i><i class="dot c"></i></div><i class="shadow"></i>'
