@@ -266,6 +266,8 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 var STATS={key:"phc_ttaN6sfZH2WiQRh6Aov6vqfhCvmcCQfoqGBPjjbxEm2p",host:"https://eu.i.posthog.com"};
 var DRY=/[?&]stats=dry/.test(location.search);
 var LIVE=/(^|\.)harelbenor\.com$/.test(location.hostname)&&window.top===window;
+function sos(){var u=navigator.userAgent;return /Android/i.test(u)?"Android":/iPhone|iPod/i.test(u)?"iOS (iPhone)":/iPad/i.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"iOS (iPad)":/Windows/i.test(u)?"Windows":/Mac/i.test(u)?"Mac OS X":/Linux/i.test(u)?"Linux":"Other"}
+function sbr(){var u=navigator.userAgent;return /Edg\//.test(u)?"Edge":/SamsungBrowser/.test(u)?"Samsung Internet":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"Other"}
 function rid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)}
 var SQ=[],STimer=0,SID=rid(),ST0=Date.now(),SREF=(new URLSearchParams(location.search).get("r")||"").replace(/[^\w.-]/g,"").slice(0,40),AID;
 try{AID=localStorage.getItem("harelbenor.anonId");if(!AID){AID=rid();localStorage.setItem("harelbenor.anonId",AID)}}catch(e){AID=AID||rid()}
@@ -276,7 +278,7 @@ function track(ev,props){
   if(ME||(!LIVE&&!DRY))return;
   var p={distinct_id:AID,$session_id:SID,$current_url:location.origin+location.pathname,$host:location.host,$pathname:location.pathname,
     $referrer:document.referrer||"$direct",$device_type:matchMedia("(pointer: coarse)").matches?"Mobile":"Desktop",
-    $screen_width:screen.width,$screen_height:screen.height,$lib:"portfolio",ref:SREF||null};
+    $os:sos(),$browser:sbr(),$screen_width:screen.width,$screen_height:screen.height,$lib:"portfolio",ref:SREF||null};
   for(var k in props)p[k]=props[k];
   if(DRY){console.log("[stats]",ev,p);return}
   SQ.push({event:ev,timestamp:new Date().toISOString(),properties:p});
