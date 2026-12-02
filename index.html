@@ -639,8 +639,7 @@ var RENDER={
   var tour=el("button","btn","See the projects");tour.type="button";tour.setAttribute("data-track","about-go:projects");tour.addEventListener("click",function(){openSite(TOUR[1].i)});
   st.appendChild(cvb);st.appendChild(tour);b.appendChild(st);
   b.appendChild(el("h3","level","Experience"));
-  ROLES.forEach(function(r){var d=el("div","cv-role"),h=el("div","cv-head");h.appendChild(el("b",null,r.title));h.appendChild(el("span",null,r.sub));d.appendChild(h);
-   var ul=el("ul");r.pts.forEach(function(p){ul.appendChild(rich("li",p))});d.appendChild(ul);b.appendChild(d)});
+  roles(b,true);   /* collapsible roles (Harel likes them), the latest one open; same text as the CV */
   b.appendChild(el("p","label","Military work is described by type and impact only."));
   b.appendChild(el("h3","level","Projects"));b.appendChild(el("p","small","Built with Claude Code. Tap one to open it on the map."));
   var pl=el("div","cv-list");CV_PROJECTS.forEach(function(p){var bt=el("button","cv-proj");bt.type="button";bt.setAttribute("data-track","about-proj:"+p[0]);
