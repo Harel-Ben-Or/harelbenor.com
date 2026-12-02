@@ -368,7 +368,7 @@ var PROJECTS=[
   part:"His game design: the mechanics, the skill economy (points per level, prices and pacing targets) and step-by-step approval of the art.",
   shows:"Systems design with numbers behind it.",
   stack:["Unity","C#","PixelLab"],link:"https://harel-ben-or.github.io/HandOfGod-Play/",linkText:"Play the real game"},
- {id:"survivelmon",title:"Survivelmon",shot:"shots/survivelmon.jpg",cap:"The title screen.",line:"A cozy pixel-art survival roguelite: survive 25 minutes, loot houses, befriend critters.",
+ {id:"survivelmon",title:"Survivalmon",shot:"shots/survivelmon.jpg",cap:"The title screen.",line:"A cozy pixel-art survival roguelite: survive 25 minutes, loot houses, befriend critters.",
   what:"Pick a hero, survive waves of monsters, duck into houses to find weapons, spells and pet eggs, and raise a small team of critters that level up and evolve. It runs in the browser and on a phone, in plain JavaScript with no dependencies.",
   part:"His design and direction, tested mostly on his own phone.",
   shows:"He ships something playable end to end.",
@@ -451,7 +451,7 @@ var SITES=[
   say:"Twelve AI scouts, a manager that merges their finds, and a checker that keeps them fresh."},
  {key:"port",name:"Ship detector",title:"Computer vision: ships",x:42,z:10,h:1.000,az:1.1,cat:["ships"],
   say:"Finds ships in satellite images and estimates which way each one is heading."},
- {key:"play",name:"Survivelmon",title:"A game: Survivelmon",x:34,z:-18,h:3.200,az:.9,cat:["survivelmon"],
+ {key:"play",name:"Survivalmon",title:"A game: Survivalmon",x:34,z:-18,h:3.200,az:.9,cat:["survivelmon"],
   say:"A pixel-art survival game you can play in the browser or on a phone."},
  {key:"campus",name:"Education",title:"Education and skills",x:8,z:-30,h:4.200,az:.1,
   say:"Master's in Information Science, GPA 93.6. Skills are sorted by honest level."},
@@ -708,7 +708,7 @@ var GAMES=[
      raf=requestAnimationFrame(tick)}
    raf=requestAnimationFrame(tick);
    return function(){alive=false;cancelAnimationFrame(raf)}}},
- {name:"Survivelmon",about:"A mockup of Harel's survival roguelite. Your hero follows the pointer and attacks on its own, with a critter at its side. Survive 45 seconds here. In the real game it is 25 minutes, with houses to loot and critters to catch.",
+ {name:"Survivalmon",about:"A mockup of Harel's survival roguelite. Your hero follows the pointer and attacks on its own, with a critter at its side. Survive 45 seconds here. In the real game it is 25 minutes, with houses to loot and critters to catch.",
   make:function(cv,c,hud){
    var W=cv.width,H=cv.height,alive=true,raf=0,h={x:W/2,y:H/2},tx=W/2,ty=H/2,mon=[],shots=[],ber=[],hp=5,inv=0,xp=0,t=0,fire=0,spawn=0,bite=0,last=performance.now(),over=0;
    cv.addEventListener("pointermove",function(e){var p=cpos(cv,e);tx=p[0];ty=p[1]});cv.addEventListener("pointerdown",function(e){var p=cpos(cv,e);tx=p[0];ty=p[1]});
