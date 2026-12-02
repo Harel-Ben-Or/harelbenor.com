@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scout House: the Research Scout Crew</title>
+<meta name="description" content="Fifteen scheduled AI agents that research the job market every day. Click an agent to see what it does and what it found.">
+<link rel="icon" href="art/room/jobboard.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Scout House</h1>
+    <p class="lede">Fifteen scheduled AI agents research the job market every morning. Twelve scouts cover one industry each, a manager merges their finds into one report, and a checker re-reads every open posting. Click anyone to see their work.</p>
+  </div>
+  <p class="rule"><strong>The house rule:</strong> a find counts only if it appears on the company's official page.</p>
+</header>
+
+<main>
+  <section class="room-wrap" aria-label="The scouts' room">
+    <div id="fit">
+      <div id="stage">
+        <canvas id="bg" width="704" height="584" aria-hidden="true"></canvas>
+        <button id="board" type="button" aria-label="Open the job tracker">
+          <img src="art/room/jobboard.png" alt="" width="192" height="128">
+          <span class="hint">Open the tracker</span>
+        </button>
+        <div id="people"></div>
+      </div>
+    </div>
+    <p class="room-note">Click an agent, or the board on the wall to open the full tracker.</p>
+  </section>
+
+  <section class="wall" aria-labelledby="wall-h">
+    <h2 id="wall-h">The crew's last seven days</h2>
+    <div id="tiles" class="tiles"></div>
+    <div class="table-scroll">
+      <table id="days" class="days">
+        <thead><tr><th scope="col">Day</th><th scope="col">Roles found</th><th scope="col">Verified on official page</th><th scope="col">Postings closed</th><th scope="col">Tokens used</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="crew-h">
+    <h2 id="crew-h">The crew</h2>
+    <div id="roster" class="roster"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="snap"></p>
+  <p>The agents, their schedules and the numbers are real. The roles shown are invented examples: the real finds, and everything about applications, stay private.</p>
+  <p>Directed by Harel Ben Or. The code was written with AI tools; the pixel art was made with PixelLab for his agent village.</p>
+</footer>
+
+<dialog id="agent" aria-labelledby="agent-name">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <div id="agent-body"></div>
+</dialog>
+
+<dialog id="tracker" aria-labelledby="tracker-h">
+  <div class="tracker-head">
+    <h2 id="tracker-h">Job tracker</h2>
+    <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  </div>
+  <p id="example-note" class="example-note" hidden><strong>Example rows.</strong> These companies and roles are invented to show how the tracker works. The real tracker is private; every real row carries a link to the company's official posting.</p>
+  <div class="filters">
+    <label>Search <input id="f-q" type="search" placeholder="Company or role"></label>
+    <label>Industry <select id="f-d"><option value="">All</option></select></label>
+    <label>Posting <select id="f-s"><option value="">Open and closed</option><option value="open">Open</option><option value="closed">Closed</option></select></label>
+    <span id="f-count" aria-live="polite"></span>
+  </div>
+  <div class="table-scroll grow">
+    <table class="jobs">
+      <thead><tr>
+        <th scope="col"><button type="button" data-sort="found">Found</button></th>
+        <th scope="col"><button type="button" data-sort="company">Company</button></th>
+        <th scope="col"><button type="button" data-sort="role">Role</button></th>
+        <th scope="col">Location</th><th scope="col">Industry</th><th scope="col">Posting</th>
+      </tr></thead>
+      <tbody id="jobs-body"></tbody>
+    </table>
+  </div>
+</dialog>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
