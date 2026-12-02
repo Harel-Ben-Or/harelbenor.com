@@ -605,7 +605,7 @@ var RENDER={
   b.appendChild(block("What he builds now","Products with AI tools: a GeoAI pipeline with live maps, a signature-checking model, a ship detector, a crew of AI agents and a game. He owns the product and the decisions; AI tools write most of the code."));
   b.appendChild(block("What he is looking for","Product roles in data and AI platforms, geospatial, intelligence and defense tech, govtech and cyber threat intelligence."));
   var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature fraud detection");sg.type="button";sg.setAttribute("data-track","about-go:signatures");sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
-  var cvb=el("button","btn","CV on one page");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.setAttribute("data-track","about-go:earthwatch");ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
+  var cvb=el("button","btn","CV (PDF)");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.setAttribute("data-track","about-go:earthwatch");ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
   st.appendChild(sg);st.appendChild(ewb);st.appendChild(cvb);b.appendChild(st);
   /* Career, Education and Contact used to be their own places; they are sections of About now */
   b.appendChild(el("h3","level","Career"));RENDER.career(b);
@@ -645,7 +645,14 @@ function openSite(i,projId){
   $("p-next").textContent=next?"Next: "+next.name+" ›":"Back to the island";$("p-next").onclick=function(){if(next)openSite(next.i);else closePanel()};
   if(world)world.focus(i);
 }
-function openFacts(){
+/* the CV buttons open the real base CV (PDF). Phones get it in a new tab, because Android browsers don't show a PDF inside a page frame. */
+var CV_PDF="cv/Harel-Ben-Or-CV.pdf";
+function openFacts(e){
+  var from=e&&e.currentTarget,phone=matchMedia("(max-width:760px),(pointer:coarse)").matches;
+  if(phone){var w=window.open(CV_PDF,"_blank","noopener");if(!w)location.href=CV_PDF;return}
+  openViewer(CV_PDF,"CV",from);
+}
+function openFactsPanel(){
   current="facts";showPanel("CV on one page","Harel Ben Or");
   pBody.appendChild(el("p","intro","Platform and data leader with 17 years in the IDF intelligence community. He turns user needs into requirements, KPIs and priorities with engineering teams, and turns large, complex, multi-source data into clear, actionable insights. He is looking for product roles in data and AI platforms."));
   spots(pBody);pBody.appendChild(el("h3","level","Experience"));roles(pBody,false);
@@ -718,7 +725,7 @@ function openMinute(){
     if(m.q){var q=el("p","s-quote","“"+m.q+"”");q.appendChild(el("small",null,"Harel, in his own words"));body.appendChild(q)}
     if(m.note)body.appendChild(el("p","label",m.note));
     if(m.last){contactRow(body);var ac=el("div","s-acts"),t=el("button","btn","Take the map tour"),f=el("button","btn","The CV version");t.type="button";f.type="button";
-      t.addEventListener("click",function(){o._close();openSite(0)});f.addEventListener("click",function(){o._close();openFacts()});ac.appendChild(t);ac.appendChild(f);body.appendChild(ac)}
+      t.addEventListener("click",function(){o._close();openSite(0)});f.addEventListener("click",function(e){o._close();openFacts(e)});ac.appendChild(t);ac.appendChild(f);body.appendChild(ac)}
     prev.style.visibility=i?"visible":"hidden";next.textContent=i===0?"Start ›":m.last?"Explore the map":"Next ›";
   }
   function go(d){var n=i+d;if(n<0)return;if(n>=MIN.length){o._close();return}i=n;render()}
