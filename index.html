@@ -922,7 +922,21 @@ function startWorld(){
   var tgeo=new T.PlaneGeometry(2*HALF,2*HALF,220,220);tgeo.rotateX(-Math.PI/2);
   var tp=tgeo.attributes.position;for(ii=0;ii<tp.count;ii++)tp.setY(ii,H(tp.getX(ii),tp.getZ(ii)));tgeo.computeVertexNormals();
   var terrain=new T.Mesh(tgeo,new T.MeshStandardMaterial({map:sheet,roughness:1}));terrain.receiveShadow=true;terrain.castShadow=true;scene.add(terrain);
-  var sea=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshStandardMaterial({color:0x2F8698,transparent:true,opacity:.72,roughness:.18,metalness:.15}));sea.rotation.x=-Math.PI/2;sea.position.y=0;scene.add(sea);
+  /* water texture: a tileable ripple field (sums of waves with whole-number frequencies, so the edges meet), baked into a normal map for the light and a soft colour map for crests; both drift slowly */
+  var WS=256,waves=[],wr=0;function wrand(){wr=(wr*9301+49297)%233280;return wr/233280}
+  for(var wq=0;wq<18;wq++){var fx=Math.round((wrand()-.5)*14),fz=Math.round((wrand()-.5)*14);if(!fx&&!fz)fx=3;waves.push([fx,fz,1/Math.hypot(fx,fz),wrand()*6.283])}
+  var nC=document.createElement("canvas"),cC=document.createElement("canvas");nC.width=nC.height=cC.width=cC.height=WS;
+  var nX=nC.getContext("2d"),cX=cC.getContext("2d"),nI=nX.createImageData(WS,WS),cI=cX.createImageData(WS,WS);
+  for(var wy=0;wy<WS;wy++)for(var wx=0;wx<WS;wx++){var u=wx/WS*6.283,v=wy/WS*6.283,hh=0,gx=0,gz=0;
+    for(wq=0;wq<waves.length;wq++){var w=waves[wq],ph=w[0]*u+w[1]*v+w[3],a=w[2];hh+=a*Math.sin(ph);gx+=a*w[0]*Math.cos(ph);gz+=a*w[1]*Math.cos(ph)}
+    var nx=-gx*.09,nz=-gz*.09,nl=Math.hypot(nx,nz,1),o=(wy*WS+wx)*4;
+    nI.data[o]=(nx/nl*.5+.5)*255;nI.data[o+1]=(nz/nl*.5+.5)*255;nI.data[o+2]=(1/nl*.5+.5)*255;nI.data[o+3]=255;
+    var c=Math.max(0,Math.min(1,hh*.32+.5)),cr=Math.pow(c,3);cI.data[o]=226+cr*29;cI.data[o+1]=236+cr*19;cI.data[o+2]=238+cr*17;cI.data[o+3]=255}
+  nX.putImageData(nI,0,0);cX.putImageData(cI,0,0);
+  var wN=new T.CanvasTexture(nC),wC=new T.CanvasTexture(cC);wC.encoding=T.sRGBEncoding;
+  [wN,wC].forEach(function(t){t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy()});wN.repeat.set(70,70);wC.repeat.set(44,44);
+  var sea=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshStandardMaterial({color:0x2A8096,map:wC,normalMap:wN,normalScale:new T.Vector2(.6,.6),transparent:true,opacity:.74,roughness:.42,metalness:.05}));sea.rotation.x=-Math.PI/2;sea.position.y=0;scene.add(sea);
+  anim.push(function(t){wN.offset.set(t*.012,t*.007);wC.offset.set(-t*.006,t*.009)});
   var floorSea=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshStandardMaterial({color:0x164A62,roughness:1}));floorSea.rotation.x=-Math.PI/2;floorSea.position.y=-5.1;scene.add(floorSea);
   var skyC=document.createElement("canvas");skyC.width=4;skyC.height=256;var sg=skyC.getContext("2d"),sgr=sg.createLinearGradient(0,0,0,256);
   sgr.addColorStop(0,"#5E9CC9");sgr.addColorStop(.42,"#A9CDE0");sgr.addColorStop(.5,"#DCE7E4");sgr.addColorStop(1,"#DCE7E4");sg.fillStyle=sgr;sg.fillRect(0,0,4,256);
