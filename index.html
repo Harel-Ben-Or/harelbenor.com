@@ -118,6 +118,20 @@ details dd{margin:0}
 .small{font-size:.85rem;color:var(--muted)}
 .live-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 6px}
 #p-body>.show3d{margin-top:4px}
+/* About = the CV */
+.cv-role{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.cv-head{display:flex;flex-direction:column;gap:1px}
+.cv-head b{font-family:var(--display);font-size:1.18rem;font-weight:600;letter-spacing:.01em;line-height:1.2}
+.cv-head span{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.03em}
+.cv-role ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.95rem;line-height:1.45}
+.cv-role li b,.cv-row b{font-weight:700}
+.cv-list{display:flex;flex-direction:column;gap:8px}
+.cv-proj{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--paper);padding:9px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.cv-proj:hover{border-color:var(--ink);border-left-color:var(--accent)}
+.cv-proj b{font-family:var(--display);font-size:1.08rem;font-weight:600}
+.cv-proj span{font-size:.88rem;color:var(--muted);line-height:1.4}
+.cv-row{display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr);gap:4px 12px;font-size:.93rem;line-height:1.45;border-top:1px solid var(--line);padding-top:7px}
+@media (max-width:520px){.cv-row{grid-template-columns:minmax(0,1fr)}}
 .more-links{display:grid;gap:8px}
 .piece{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--water);background:var(--paper);padding:10px 12px}
 .piece:hover{border-color:var(--ink);border-left-color:var(--water)}
@@ -316,27 +330,41 @@ var BOT='<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l
 
 /* ================= content (third person: the assistant speaks about Harel) ================= */
 var ROLES=[
- {title:"Head of Geospatial Data Product & Domain Lead",sub:"Unit 9900, IDF | 2023 - 2026",pts:[
-  "Owned the product roadmap for the organization's core data platform, used daily by hundreds of analysts.",
-  "Drove integration of computer vision and AI into core workflows, scaling area coverage about 10x.",
-  "Gathered user needs and prioritized features with engineering teams.",
-  "Defined KPIs for users and platform performance, and turned findings into improvements.",
-  "Designed the data model end to end: ontology, schema, storage and dashboards.",
-  "Subject-matter lead for geospatial intelligence. Wrote standards adopted by about 500 analysts.",
-  "Led the core analyst training program (about 200 trainees a year) with a 10-person team."]},
+ /* same text as the base CV (2026-12-03); **x** marks the words the CV sets in bold */
+ {title:"Head of Geospatial Data Product & Domain Lead",sub:"Unit 9900, IDF | 2023 - Present",pts:[
+  "Owned the **product roadmap** for the organization's core data platform, used daily by hundreds of analysts.",
+  "Scaled area coverage **~10x** by driving **computer vision & AI** into core analyst workflows.",
+  "Turned **operational user needs** into **prioritized features** with engineering, implementation and product teams.",
+  "Defined **KPIs** for users and platform performance, turning findings into improvements.",
+  "Designed the **data model end to end**: ontology, schema, storage and dashboards.",
+  "**Subject-matter lead** for geospatial intelligence; wrote standards adopted by **~500 analysts**.",
+  "Led the core **analyst training program** (~200 trainees a year) with a 10-person team."]},
  {title:"Head of Analysis Operations",sub:"Unit 9900, IDF | Oct 2023 - early 2024",pts:[
-  "Managed 7 team leaders (over 60 analysts).",
-  "Sustained uninterrupted intelligence output in a fast-paced environment.",
+  "**Managed 7 team leaders** (over 60 analysts).",
+  "Sustained uninterrupted intelligence output in a **fast-paced environment**.",
   "Improved daily workflows and user experience with technical teams."]},
  {title:"Head of International Partnerships & Strategy",sub:"Unit 9900, IDF | Aug 2021 - 2023",pts:[
-  "Owned the international partnership strategy and roadmap for the organization.",
-  "Negotiated engagement terms with multiple international partners.",
-  "Managed a multi-million-dollar budget and large-scale technical projects.",
+  "Owned the **international partnership strategy** and roadmap for the organization.",
+  "**Negotiated** engagement terms with multiple international partners.",
+  "Managed a **multi-million-dollar** budget and **large-scale technical** projects.",
   "Led 6 teams (15 people) executing the strategy."]},
  {title:"Research & Analytics Team Lead",sub:"Northern Command, IDF | Aug 2019 - Aug 2021",pts:[
-  "Initiated a prioritization model that was adopted as standing methodology and raised team output about 30%.",
-  "Led a 10-person multidisciplinary team of researchers and analysts."]}
+  "Raised team output **~30%** with a **prioritization model** he initiated, adopted as **standing methodology**.",
+  "Led a **10-person multidisciplinary team** of researchers and analysts."]}
 ];
+var CV_SUMMARY="Platform and data leader with 17 years in the IDF intelligence community, specializing in turning user needs into requirements, KPIs and priorities with engineering, implementation and product teams. A people-first leader who drives action through listening, respect and data. He builds AI products hands-on with Claude Code: multi-agent systems, GeoAI and computer vision. Focused on senior product roles in data and AI platforms.";
+var CV_EDU=[["Master's in Information Science","Bar-Ilan University · GPA 93.6 · ML, deep learning, LLMs, big data, SQL, Python"],["B.A. Geography","Ben-Gurion University of the Negev · 2017 - 2019, accelerated track"]];
+var CV_SKILLS=[["Product","Roadmap, requirements, KPIs, prioritization, user research, stakeholder management, AI integration"],
+ ["Data & AI","Claude Code (daily), multi-agent systems, MCP tools, applied ML, computer vision, SQL, Python, Power BI"],
+ ["Geospatial","ArcGIS Pro, GEOINT methodology, satellite imagery (Sentinel-2), PostGIS, MapLibre"],
+ ["Build & ship","GitHub, Vercel, Hugging Face Spaces, Docker, product analytics (PostHog)"],
+ ["Languages","Hebrew (native), English (fluent)"]];
+/* the CV's project lines; on the site each one opens its place */
+var CV_PROJECTS=[["town","Multi-agent research system","12 scheduled LLM agents with an orchestrator agent, deduplication, a source-verification rule and persistent agent memory."],
+ ["geo","Earth Watch (GeoAI)","Monthly change-detection pipeline on Sentinel-2 imagery: U-Net segmentation, PostGIS vectorization and a FastAPI + MapLibre map app."],
+ ["lookout","Signature fraud detection","Triplet-loss Siamese network (ResNet-18, PyTorch) that scores signatures from genuine to forged; live app on ONNX Runtime, FastAPI and Docker."],
+ ["port","Ship detection","YOLO oriented-box detectors fine-tuned on DOTA and HRSC2016, plus a bow classifier for heading; validated against AIS, 43 of 45 ships found."],
+ ["play","Survivalmon","Pixel-art survival roguelite (PWA, JavaScript, Canvas, Web Audio) with 175 creatures, breeding and evolution."]];
 var PROJECTS=[
  {id:"geo-pipelines",title:"Geo Data Pipelines",shot:"shots/gis.jpg",cap:"The live overview page of the six pipelines.",line:"Six geospatial pipelines on one open-source stack, from raw feeds to map dashboards.",
   what:"One stack (Python into PostGIS, served by FastAPI, shown on MapLibre maps) running six pipelines: where buses lose time in the Gush Dan core, a global earthquake feed refreshed every five minutes, rail timetable and punctuality insights, new construction found in satellite imagery, a road network extracted from GPS traces, and seven elections mapped vote by vote.",
@@ -497,7 +525,7 @@ var FAQ=[
 /* places on the map, in tour order */
 var SITES=[
  {key:"base",name:"About",title:"About Harel",x:-6,z:42,h:1.300,az:.15,
-  say:"17 years in geospatial intelligence. In his last role he owned the roadmap of a data platform that hundreds of analysts use every day. Now he is moving into product management in tech."},
+  say:CV_SUMMARY},
  {key:"career",hide:true,name:"Career",title:"Four roles in seven years",x:-32,z:16,h:9.500,az:-.5,
   say:"A research team, international strategy, wartime operations, then a data product. Open a role for the details."},
  {key:"lookout",kind:"Computer vision",name:"Signature fraud detection",title:"Computer vision: Signature fraud detection",x:-30,z:-14,h:7.500,az:-.9,cat:["signatures"],
@@ -590,8 +618,10 @@ function renderProjects(b,ids,openId){
 }
 function spots(b){var s=el("div","spots");
   [["17","years in geospatial intelligence"],["~500","analysts adopted the standards he wrote"],["~10x","area coverage after he brought AI into the workflow"],["93.6","master's GPA, Information Science"]].forEach(function(r){var d=el("div","spot");d.appendChild(el("b",null,r[0]));d.appendChild(el("span",null,r[1]));s.appendChild(d)});b.appendChild(s)}
+/* text with **bold** parts, built as DOM (no innerHTML) */
+function rich(tag,t){var n=el(tag);t.split("**").forEach(function(s,i){if(s)n.appendChild(i%2?el("b",null,s):document.createTextNode(s))});return n}
 function roles(b,openFirst){var l=el("div","list");
-  ROLES.forEach(function(r,i){var d=el("details");if(openFirst&&i===0)d.open=true;var s=el("summary");s.appendChild(el("h3",null,r.title));s.appendChild(el("span",null,r.sub));d.appendChild(s);var ul=el("ul");r.pts.forEach(function(p){ul.appendChild(el("li",null,p))});d.appendChild(ul);l.appendChild(d)});b.appendChild(l)}
+  ROLES.forEach(function(r,i){var d=el("details");if(openFirst&&i===0)d.open=true;var s=el("summary");s.appendChild(el("h3",null,r.title));s.appendChild(el("span",null,r.sub));d.appendChild(s);var ul=el("ul");r.pts.forEach(function(p){ul.appendChild(rich("li",p))});d.appendChild(ul);l.appendChild(d)});b.appendChild(l)}
 function contactRow(b){
   /* tapping the address opens a new email in the visitor's own mail app (Gmail, Outlook, Apple Mail…) */
   var ad=el("a","addr","Baleshbenor1990@gmail.com");ad.href="mailto:Baleshbenor1990@gmail.com?subject="+encodeURIComponent("Hello from your portfolio");ad.setAttribute("data-track","email-link");b.appendChild(ad);
@@ -603,17 +633,22 @@ function contactRow(b){
 }
 function faq(b){var l=el("div","list");FAQ.forEach(function(f){var d=el("details"),s=el("summary");s.appendChild(el("h3",null,f[0]));d.appendChild(s);var dl=el("dl");dl.appendChild(el("dd",null,f[1]));d.appendChild(dl);l.appendChild(d)});b.appendChild(l)}
 var RENDER={
+ /* About follows the base CV, section by section (summary is the place's intro) */
  base:function(b){
-  spots(b);
-  b.appendChild(block("What he did","Owned the roadmap of a data platform used daily by hundreds of analysts: user needs, priorities with engineering teams, KPIs and the data model. Led teams of 10 to more than 60."));
-  b.appendChild(block("What he builds now","Products with AI tools: a GeoAI pipeline with live maps, a signature-checking model, a ship detector, a crew of AI agents and a game. He owns the product and the decisions; AI tools write most of the code."));
-  b.appendChild(block("What he is looking for","Product roles in data and AI platforms, geospatial, intelligence and defense tech, govtech and cyber threat intelligence."));
-  var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature fraud detection");sg.type="button";sg.setAttribute("data-track","about-go:signatures");sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
-  var cvb=el("button","btn","CV (PDF)");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.setAttribute("data-track","about-go:earthwatch");ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
-  st.appendChild(sg);st.appendChild(ewb);st.appendChild(cvb);b.appendChild(st);
-  /* Career, Education and Contact used to be their own places; they are sections of About now */
-  b.appendChild(el("h3","level","Career"));RENDER.career(b);
-  b.appendChild(el("h3","level","Education and skills"));RENDER.campus(b);
+  var st=el("div","contact-row"),cvb=el("button","btn primary","CV (PDF)");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);
+  var tour=el("button","btn","See the projects");tour.type="button";tour.setAttribute("data-track","about-go:projects");tour.addEventListener("click",function(){openSite(TOUR[1].i)});
+  st.appendChild(cvb);st.appendChild(tour);b.appendChild(st);
+  b.appendChild(el("h3","level","Experience"));
+  ROLES.forEach(function(r){var d=el("div","cv-role"),h=el("div","cv-head");h.appendChild(el("b",null,r.title));h.appendChild(el("span",null,r.sub));d.appendChild(h);
+   var ul=el("ul");r.pts.forEach(function(p){ul.appendChild(rich("li",p))});d.appendChild(ul);b.appendChild(d)});
+  b.appendChild(el("p","label","Military work is described by type and impact only."));
+  b.appendChild(el("h3","level","Projects"));b.appendChild(el("p","small","Built with Claude Code. Tap one to open it on the map."));
+  var pl=el("div","cv-list");CV_PROJECTS.forEach(function(p){var bt=el("button","cv-proj");bt.type="button";bt.setAttribute("data-track","about-proj:"+p[0]);
+   bt.appendChild(el("b",null,p[1]));bt.appendChild(el("span",null,p[2]));bt.addEventListener("click",function(){openSite(siteBy[p[0]].i)});pl.appendChild(bt)});b.appendChild(pl);
+  b.appendChild(el("h3","level","Education"));
+  CV_EDU.forEach(function(e){var d=el("div","cv-row");d.appendChild(el("b",null,e[0]));d.appendChild(el("span",null,e[1]));b.appendChild(d)});
+  b.appendChild(el("h3","level","Skills & tools"));
+  CV_SKILLS.forEach(function(s){var d=el("div","cv-row");d.appendChild(el("b",null,s[0]));d.appendChild(el("span",null,s[1]));b.appendChild(d)});
   var ct=el("div","about-contact");ct.id="about-contact";ct.appendChild(el("h3","level","Contact"));RENDER.signal(ct);b.appendChild(ct);
  },
  career:function(b){roles(b,false);b.appendChild(el("p","label","Military work is described by type and impact only."))},
