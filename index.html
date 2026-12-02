@@ -108,11 +108,13 @@ details dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-tra
 details dd{margin:0}
 .shot{display:block;width:100%;border:1px solid var(--ink);padding:0;background:var(--paper);margin:2px 0 6px;cursor:zoom-in}
 .shot img{display:block;width:100%;height:auto}
+.vid{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#000;margin:2px 0 6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);padding:2px 8px;border-radius:3px}
 .intro{font-size:1.05rem;line-height:1.5;color:var(--ink);border-left:3px solid var(--accent);padding-left:12px}
 .small{font-size:.85rem;color:var(--muted)}
 .live-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 6px}
+#p-body>.show3d{margin-top:4px}
 .more-links{display:grid;gap:8px}
 .piece{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--water);background:var(--paper);padding:10px 12px}
 .piece:hover{border-color:var(--ink);border-left-color:var(--water)}
@@ -128,7 +130,7 @@ details dd{margin:0}
 .tcap small{font-size:.74rem;color:var(--muted);line-height:1.2}
 .shadow{position:absolute;left:50%;bottom:6px;width:62%;height:10px;margin-left:-31%;border-radius:50%;background:radial-gradient(closest-side,rgba(29,42,46,.28),transparent);animation:shadow 4.2s ease-in-out infinite}
 .paper{width:62px;height:95px;transform-style:preserve-3d;animation:floaty 4.2s ease-in-out infinite}
-.paper img{width:100%;height:100%;display:block;transform:rotateY(-24deg) rotateX(12deg);box-shadow:-6px 10px 16px rgba(29,42,46,.28),0 0 0 1px rgba(29,42,46,.12);border-radius:1px;transition:transform .35s}
+.paper img{width:100%;height:100%;display:block;object-fit:cover;object-position:top;transform:rotateY(-24deg) rotateX(12deg);box-shadow:-6px 10px 16px rgba(29,42,46,.28),0 0 0 1px rgba(29,42,46,.12);border-radius:1px;transition:transform .35s}
 .tile:hover .paper img{transform:rotateY(-6deg) rotateX(4deg) scale(1.08)}
 .deck{position:relative;width:86px;height:48px;transform-style:preserve-3d;transform:rotateX(22deg) rotateY(-16deg);animation:floaty 4.6s ease-in-out infinite;animation-delay:-1.2s}
 .deck img{position:absolute;inset:0;width:100%;height:100%;border-radius:2px;box-shadow:-3px 6px 12px rgba(29,42,46,.3),0 0 0 1px rgba(29,42,46,.15);transition:transform .35s}
@@ -380,6 +382,8 @@ var PROJECTS=[
   shows:"I measure before I claim. The first version was right about 38% of the time, and it took seven written rounds to get there; the groceries answer turned out to be car ownership, not price.",
   stack:["Python","Sentinel-2","U-Net","PostGIS","FastAPI","MapLibre","GTFS","Spatial statistics (PySAL)","Docker","Hugging Face Spaces"],
   results:["New building, Gush Dan, 2020 to mid-2023: 31 of 33 sampled detections were real, and 29 of 37 real changes were found","Tip list for an analyst: 42 of 59 sampled half-year tips were real","Groceries: 12% of residents in the poorest tenth have no car and no cheap branch within an hour, against 2% in the richest"],
+  show:[{k:"poster",art:"ewposter",t:"Poster",s:"The project on one page",src:"earthwatch/poster.html"}],
+  video:"shots/earthwatch-tour.mp4",vposter:"shots/earthwatch-tour.jpg",vcap:"34 seconds at real speed: open a flagged place, scrub 90 months of its images, play them with greenness below, mark it, then draw your own area.",
   link:"https://harel-ben-or-earth-watch.hf.space",linkText:"Open the live maps",
   linkNote:"Hosted on a free server that sleeps; the first visit can take about a minute.",
   footnote:"The samples were labelled with AI help from public imagery and have not yet been checked by a person. A coarse screen for an analyst, not an accurate statistic. Prices come from two chains only."},
@@ -493,7 +497,7 @@ var SITES=[
  {key:"lookout",kind:"Computer vision",name:"Signature fraud detection",title:"Computer vision: Signature fraud detection",x:-30,z:-14,h:7.500,az:-.9,cat:["signatures"],
   say:"A neural network that compares handwritten signatures and flags the ones that look forged."},
  {key:"geo",kind:"GeoAI",name:"Earth Watch",title:"GeoAI: Earth Watch",x:-4,z:-2,h:8.500,az:.3,cat:["earthwatch"],
-  say:"His home ground, now a live GeoAI pipeline built on free public data."},
+  say:"Live maps from free public data: where new building may have started in Israel, what shops charge, and who can reach a cheap supermarket."},
  {key:"town",kind:"AI agents",name:"Research scout crew",title:"AI agents: Research scout crew",x:14,z:24,h:2.200,az:.5,cat:["scouts"],
   say:"Twelve AI scouts, a manager that merges their finds, and a checker that keeps them fresh."},
  {key:"port",kind:"Computer vision",name:"Ship detection",title:"Computer vision: Ship detection",x:42,z:10,h:1.000,az:1.1,cat:["ships"],
@@ -517,6 +521,7 @@ function say(text){return el("p","intro",text)}
 var SHOWART={
  poster:'<div class="paper"><img src="sig/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
  scoutposter:'<div class="paper"><img src="scout-house/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
+ ewposter:'<div class="paper"><img src="earthwatch/thumb-poster.jpg" alt=""></div><i class="shadow"></i>',
  deck:'<div class="deck"><img class="d3" src="sig/thumb-slide13.jpg" alt=""><img class="d2" src="sig/thumb-slide2.jpg" alt=""><img class="d1" src="sig/thumb-slide0.jpg" alt=""></div><i class="shadow"></i>',
  sim:'<div class="screen"><img src="sig/thumb-sim.jpg" alt=""><i class="scan"></i><i class="dot a"></i><i class="dot b"></i><i class="dot c"></i></div><i class="shadow"></i>'
 };
@@ -546,6 +551,8 @@ function projectDetails(p,open){
       b.addEventListener("click",function(){openViewer(m.src,m.t,b)});sg.appendChild(b)});dl.appendChild(sg);
     if(p.showNote)dl.appendChild(el("dd","small",p.showNote))}
   if(p.results){dl.appendChild(el("dt",null,"Results"));var rd=el("dd"),ru=el("ul","res");p.results.forEach(function(r){ru.appendChild(el("li",null,r))});rd.appendChild(ru);dl.appendChild(rd)}
+  if(p.video){var dv=el("dd"),v=document.createElement("video");v.className="vid";v.src=p.video;v.poster=p.vposter;v.controls=true;v.muted=true;v.playsInline=true;v.preload="none";v.setAttribute("aria-label","Video tour of "+p.title+". "+p.vcap);
+    v.addEventListener("play",function(){if(!v.dataset.t){v.dataset.t=1;track("click",{label:"Video tour",button_id:"video:"+p.id,project:p.id})}});dv.appendChild(v);dv.appendChild(el("span","label",p.vcap));dl.appendChild(dv)}
   if(p.shot){var dd0=el("dd"),b=el("button","shot"),im=el("img");b.type="button";b.setAttribute("data-track","screenshot:"+p.id);b.setAttribute("aria-label","Enlarge screenshot of "+p.title);im.src=p.shot;im.alt="Screenshot of "+p.title+". "+p.cap;im.loading="lazy";b.appendChild(im);
     b.addEventListener("click",function(){showImage(p.shot,im.alt)});dd0.appendChild(b);dd0.appendChild(el("span","label",p.cap));dl.appendChild(dd0)}
   [["What it is",p.what],[p.id==="signatures"||p.mine?"My part":"Harel's part",p.part],["What it shows",p.shows]].forEach(function(r){dl.appendChild(el("dt",null,r[0]));dl.appendChild(el("dd",null,r[1]))});
@@ -553,6 +560,21 @@ function projectDetails(p,open){
   var dd=el("dd"),tags=el("div","tags");p.stack.forEach(function(t){tags.appendChild(el("span",null,t))});dd.appendChild(tags);dl.appendChild(dd);
   if(p.footnote)dl.appendChild(el("dd","small",p.footnote+(p.updated?" Last updated "+p.updated+".":"")));
   d.appendChild(dl);return d;
+}
+/* a project place: one goal sentence (the place's "say"), then the material as tiles. The depth lives in the poster, slides, simulation and live app. */
+function projectPage(b,p){
+  if(!p)return;
+  if(p.link){var lr=el("div","live-row");lr.appendChild(linkBtn(p.link,p.linkText,"primary","live:"+p.id));if(p.linkNote)lr.appendChild(el("span","small",p.linkNote));b.appendChild(lr)}
+  var items=(p.show||[]).slice();
+  if(p.video)items.push({k:"video",t:"Video tour",s:"34 seconds of the live maps",src:p.video,img:p.vposter});
+  if(p.shot&&!p.show)items.push({k:"shot",t:"Screenshot",s:p.cap,img:p.shot});
+  if(items.length){var sg=el("div","show3d");
+    items.forEach(function(m){var b2=el("button","tile t-"+m.k);b2.type="button";b2.setAttribute("data-track","show:"+p.id+":"+m.k);b2.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" full screen");
+      var art=el("div","art");art.innerHTML=m.img?'<div class="screen"><img src="'+m.img+'" alt=""></div><i class="shadow"></i>':SHOWART[m.art||m.k];b2.appendChild(art);
+      var c=el("span","tcap");c.appendChild(el("b",null,m.t));c.appendChild(el("small",null,m.s));b2.appendChild(c);
+      b2.addEventListener("click",function(){if(m.k==="shot")showImage(m.img,"Screenshot of "+p.title+". "+m.s);else openViewer(m.src,m.t,b2)});sg.appendChild(b2)});
+    b.appendChild(sg)}
+  if(p.footnote)b.appendChild(el("p","small",p.footnote));
 }
 function renderProjects(b,ids,openId){
   var l=el("div","list");ids.forEach(function(id,i){l.appendChild(projectDetails(byId[id],openId?id===openId:i===0))});b.appendChild(l);
@@ -611,7 +633,7 @@ function openSite(i,projId){
   var s=SITES[i];if(!s||s.hide)return;var ti=TOUR.indexOf(s);current=s.key;track("place_open",{place:s.key,name:s.name,project:projId||null});showPanel((ti+1)+" of "+TOUR.length+(s.kind?" · "+s.kind:" · "+s.name),s.title);
   if(s.say)pBody.appendChild(say(s.say));
   if(RENDER[s.key]){RENDER[s.key](pBody);if(projId){var t=pBody.querySelector('[data-proj="'+projId+'"]');if(t){t.open=true;setTimeout(function(){t.scrollIntoView({block:"start"})},30)}}}
-  else renderProjects(pBody,s.cat,projId);
+  else projectPage(pBody,byId[s.cat[0]]);
   pFoot.hidden=false;
   var prev=TOUR[ti-1],next=TOUR[ti+1];
   $("p-prev").hidden=!prev;if(prev){$("p-prev").textContent="‹ "+prev.name;$("p-prev").setAttribute("aria-label","Back: "+prev.full);$("p-prev").onclick=function(){openSite(prev.i)}}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Earth Watch poster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+html,body{margin:0;background:#2A3345}
+.wrap{display:flex;justify-content:center;padding:16px 0}
+#p{transform-origin:top left;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.pg{width:1200px;height:2120px;box-sizing:border-box;background:#F6F4EE;color:#14213D;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column}
+.serif{font-family:'EB Garamond',Georgia,serif}
+.head{background:#14213D;color:#F6F4EE;padding:56px 64px 48px;display:flex;flex-direction:column;gap:14px}
+.kick{font-size:14px;font-weight:700;letter-spacing:3px;color:#B8460F}
+.head .kick{color:#F0A070}
+h1{margin:0;font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:72px;line-height:1}
+.head p{margin:0;font-size:22px;line-height:1.45;color:#C9D2E6;max-width:940px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFEFB;border-bottom:1px solid #C9C6BC}
+.stats>div{padding:24px 20px 22px;display:flex;flex-direction:column;gap:4px}
+.stats>div:first-child{padding-left:64px}.stats>div:last-child{padding-right:64px}
+.stats b{font-family:'EB Garamond',Georgia,serif;font-size:44px;font-weight:600;color:#1D3A8A;line-height:1}
+.stats span{font-size:14px;color:#4A5568}
+.sec{padding:36px 64px 0;display:flex;flex-direction:column;gap:16px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.card{background:#FFFEFB;border:1px solid #C9C6BC;border-radius:12px}
+.step{padding:16px 14px;display:flex;flex-direction:column;gap:8px}
+.step i{font-style:normal;font-size:12px;font-weight:700;color:#B8460F}
+.step div{font-size:14px;line-height:1.4;color:#4A5568}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.strip figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.strip img{width:100%;aspect-ratio:138/148;object-fit:cover;border-radius:8px;border:1px solid #C9C6BC;image-rendering:pixelated;display:block}
+.strip figcaption{font-size:14px;color:#4A5568}.strip figcaption b{color:#14213D}
+.ndvi{padding:16px 18px 12px;display:flex;flex-direction:column;gap:6px}
+.ndvi .t{font-size:14px;color:#4A5568}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.bars{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.bg{display:grid;grid-template-columns:150px minmax(0,1fr) 74px;gap:9px 10px;align-items:center;font-size:14px}
+.bg .l{color:#4A5568}.bg .v{font-weight:700;text-align:right}
+.tr{height:16px;border-radius:4px;position:relative}
+.tr>div{height:16px;border-radius:4px}
+.tr .tg{position:absolute;top:-4px;bottom:-4px;width:2px;background:#14213D}
+.note{font-size:13px;line-height:1.45;color:#4A5568}
+.page{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.page h3{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:26px;font-weight:600}
+.page p{margin:0;font-size:14px;line-height:1.45;color:#4A5568}
+.big{display:flex;gap:18px;align-items:flex-end;margin-top:4px}
+.big>div{display:flex;flex-direction:column;gap:2px}
+.big b{font-family:'EB Garamond',Georgia,serif;font-size:38px;font-weight:600;line-height:1}
+.big span{font-size:13px;color:#4A5568}
+.boxes{margin:36px 64px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.boxes>div{background:#E3E9F7;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.boxes b{font-size:13px;font-weight:700;letter-spacing:2px;color:#1D3A8A}
+.boxes div div{font-size:14px;line-height:1.45;color:#14213D}
+.foot{padding:22px 64px 32px;font-size:12px;line-height:1.5;color:#4A5568}
+svg.ic{width:28px;height:28px;fill:none;stroke:#1D3A8A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><div class="wrap"><div id="box"><div id="p"><div class="pg">
+
+<div class="head">
+<div class="kick">PROJECT ON ONE PAGE</div>
+<h1>Earth Watch</h1>
+<p>A small open GeoAI pipeline built with AI tools. Free 10 m Sentinel-2 images of Gush Dan, month by month, flag places that started to look built, as a list for a person to check. Runs on a laptop CPU and a free server.</p>
+</div>
+
+<div class="stats">
+<div><b>675 km²</b><span>Gush Dan, processed end to end</span></div>
+<div><b>90</b><span>monthly images, June 2019 to Nov 2026</span></div>
+<div><b>445</b><span>confirmed new built-up sites (838 ha)</span></div>
+<div><b>~3 months</b><span>from the ground changing to a tip</span></div>
+<div><b>CPU</b><span>only: no GPU, no accounts or keys, free data</span></div>
+</div>
+
+<div class="sec">
+<div class="kick">THE PIPELINE</div>
+<div class="steps">
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><i>1 · COMPOSITE</i><div>One cloud-masked median image per tile per month, from AWS open data.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M7 6l3 5M7 18l3-5M14 12h3"/></svg><i>2 · DETECT</i><div>A small U-Net scores every 10 m pixel as built-up. Trained on CPU.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg><i>3 · CHANGE RULE</i><div>Not built at the start, then built three months running.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M5 9h14M9 4v16"/><path d="M13 13h3v3h-3z"/></svg><i>4 · YEARLY CHECK</i><div>Two whole years must look built. Sites under 1 ha get a stricter test.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><i>5 · POLYGONS</i><div>Outlines in PostGIS, 0.25 ha minimum, with a FastAPI on top.</div></div>
+<div class="card step"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h7M6.5 21V3.5M3 6h18M6.5 3.5L13 6M17 6v3.5"/><path d="M11.5 16c1.5-2.2 3-3.2 4.75-3.2S19.5 13.8 21 16c-1.5 2.2-3 3.2-4.75 3.2S13 18.2 11.5 16z"/></svg><i>6 · MAP PAGE</i><div>A tip list to check, with each place's own images over time.</div></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="kick">ONE TIP, FIVE MOMENTS · LOD, 17.9 HA</div>
+<div class="strip">
+<figure><img src="lod-2019-08.jpg" alt="Lod site, August 2019: fields"><figcaption><b>Aug 2019</b> · fields</figcaption></figure>
+<figure><img src="lod-2021-08.jpg" alt="Lod site, August 2021: a new road across the fields"><figcaption><b>Aug 2021</b> · a new road</figcaption></figure>
+<figure><img src="lod-2023-08.jpg" alt="Lod site, August 2023: ground cleared, streets marked"><figcaption><b>Aug 2023</b> · ground cleared</figcaption></figure>
+<figure><img src="lod-2025-08.jpg" alt="Lod site, August 2025: street grid laid"><figcaption><b>Aug 2025</b> · street grid</figcaption></figure>
+<figure><img src="lod-2026-10.jpg" alt="Lod site, October 2026: buildings on the grid"><figcaption><b>Oct 2026</b> · built up</figcaption></figure>
+</div>
+<div class="card ndvi">
+<div class="t"><b style="color:#14213D">Greenness (NDVI) of the same square, month by month.</b> A crop peak every winter while it was mostly fields; none in the winter of 2024–25, once the ground was cleared.</div>
+<svg viewBox="0 -6 1072 140" width="1072" height="140" style="max-width:100%;height:auto" aria-hidden="true">
+<line x1="84.3" x2="84.3" y1="0" y2="112" stroke="#E4E1D8"/><text x="88.3" y="128" font-size="12" fill="#4A5568" font-family="Inter,Arial">2020</text><line x1="228.9" x2="228.9" y1="0" y2="112" stroke="#E4E1D8"/><text x="232.9" y="128" font-size="12" fill="#4A5568" font-family="Inter,Arial">2021</text><line x1="373.4" x2="373.4" y1="0" y2="112" stroke="#E4E1D8"/><text x="377.4" y="128" font-size="12" fill="#4A5568" font-family="Inter,Arial">2022</text><line x1="517.9" x2="517.9" y1="0" y2="112" stroke="#E4E1D8"/><text x="521.9" y="128" font-size="12" fill="#4A5568" font-family="Inter,Arial">2023</text><line x1="662.5" x2="662.5" y1="0" y2="112" stroke="#E4E1D8"/><text x="666.5" y="128" font-size="12" fill="#4A5568" font-family="Inter,Arial">2024</text><line x1="807.0" x2="807.0" y1="0" y2="112" stroke="#E4E1D8"/><text x="811.0" y="128" font-size="12" fill="#4A5568" font-family="Inter,Arial">2025</text><line x1="951.6" x2="951.6" y1="0" y2="112" stroke="#E4E1D8"/><text x="955.6" y="128" font-size="12" fill="#4A5568" font-family="Inter,Arial">2026</text>
+<path d="M0.0,79.0 L12.0,78.9 L24.1,82.2 L36.1,83.9 L48.2,84.7 L60.2,92.7 L72.3,79.4 L84.3,22.6 L96.4,7.9 L108.4,3.0 L120.4,46.0 L132.5,80.9 L144.5,77.3 L156.6,80.5 L168.6,89.9 L180.7,92.6 L192.7,92.6 L204.8,83.8 L216.8,31.7 L228.9,18.9 L240.9,1.6 L252.9,12.4 L265.0,72.4 L277.0,85.0 L289.1,89.7 L301.1,92.7 L313.2,93.0 L325.2,97.3 L337.3,95.1 L349.3,94.0 L361.3,58.3 L373.4,5.3 L385.4,32.8 L397.5,17.3 L409.5,52.5 L421.6,80.5 L433.6,83.3 L445.7,88.9 L457.7,92.6 L469.8,96.5 L481.8,98.8 L493.8,91.0 L505.9,50.1 L517.9,10.4 L530.0,11.0 L542.0,13.8 L554.1,57.4 L566.1,83.0 L578.2,89.4 L590.2,93.2 L602.2,95.9 L614.3,95.9 L626.3,96.8 L638.4,101.0 L650.4,62.9 L662.5,24.2 L674.5,22.6 L686.6,25.3 L698.6,74.2 L710.7,91.5 L722.7,97.0 L734.7,99.5 L746.8,101.5 L758.8,101.7 L770.9,102.9 L782.9,100.3 L795.0,97.0 L807.0,87.2 L819.1,98.5 L831.1,65.5 L843.1,92.2 L855.2,101.5 L867.2,103.6 L879.3,105.3 L891.3,107.2 L903.4,104.5 L915.4,102.3 L927.5,102.1 L939.5,95.1 L951.6,68.4 L963.6,32.2 L975.6,26.7 L987.7,42.4 L999.7,96.3 L1011.8,97.9 L1023.8,100.6 L1035.9,101.0 L1047.9,99.8 L1060.0,98.5 L1072.0,100.6" fill="none" stroke="#1D7A4C" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="note">The pipeline's own 10 m composites, shown pixel for pixel. This is the top tip on the map page today; the place was flagged in June 2026.</div>
+</div>
+
+<div class="sec">
+<div class="two">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="kick">MEASURED ON HAND-LABELLED SAMPLES</div>
+<div class="card bars">
+<div class="bg">
+<div class="l">Detections real</div><div class="tr" style="background:#E3E9F7"><div style="width:94%;background:#1D3A8A"></div><div class="tg" style="left:80%"></div></div><div class="v">31 of 33</div>
+<div class="l">Real changes found</div><div class="tr" style="background:#E3E9F7"><div style="width:78%;background:#1D3A8A"></div><div class="tg" style="left:60%"></div></div><div class="v">29 of 37</div>
+<div class="l">Analyst tips real</div><div class="tr" style="background:#E3E9F7"><div style="width:71%;background:#1D3A8A"></div></div><div class="v">42 of 59</div>
+<div class="l">First version</div><div class="tr" style="background:#F6E3D8"><div style="width:38%;background:#B8460F"></div></div><div class="v">~38%</div>
+</div>
+<div class="note">Gush Dan, 2020 to mid-2023. The black ticks are the targets set before testing (0.80 and 0.60; weighted results 0.95 and 0.71). Seven written rounds from the first version to this one.</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="kick">WHAT IT FINDS DEPENDS ON WHEN YOU ASK</div>
+<div class="card bars">
+<div class="bg">
+<div class="l">Run ending 2024</div><div class="tr" style="background:#E3E9F7"><div style="width:37.8%;background:#1D3A8A"></div></div><div class="v">14 of 37</div>
+<div class="l">Run ending 2025</div><div class="tr" style="background:#E3E9F7"><div style="width:62.2%;background:#1D3A8A"></div></div><div class="v">23 of 37</div>
+<div class="l">Run ending 2026</div><div class="tr" style="background:#E3E9F7"><div style="width:78.4%;background:#1D3A8A"></div></div><div class="v">29 of 37</div>
+</div>
+<div class="note">The same rule on the same real changes, run with one and two years less data after them. A site is confirmed about 11 months after it first appears, so the tip list is what an analyst sees early.</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sec">
+<div class="kick">TWO MORE PAGES ON THE SAME STACK</div>
+<div class="two">
+<div class="card page"><h3>Retail prices</h3><p>The food price transparency law makes chains publish every shelf price. One day of files from the two chains open without a login: 3.3 million prices, 557 branches on the map, and a basket index per branch over 62 common products.</p>
+<div class="big"><div><b>557</b><span>branches</span></div><div><b>~70–86</b><span>Eilat's index, no VAT (typical = 100)</span></div></div></div>
+<div class="card page"><h3>Groceries and income</h3><p>3,037 neighbourhoods (9.0 million people): how far homes are from a cheap branch on foot, by car and by bus, against the CBS socio-economic index. Poorer areas sit near cheaper branches; the gap is in who owns a car.</p>
+<div class="big"><div><b style="color:#B3261E">11.9%</b><span>poorest tenth: no car, no cheap branch within an hour</span></div><div><b>1.8%</b><span>richest tenth</span></div></div></div>
+</div>
+</div>
+
+<div style="flex:1"></div>
+
+<div class="boxes">
+<div><b>HONEST LIMITS</b><div>10 m pixels: a house is one or two pixels. "Built-up" means surface, so roads and works count. Misses about one real change in four.</div></div>
+<div><b>WHO DID WHAT</b><div>Harel set the questions, definitions and targets and made every keep-or-drop decision. AI coding tools wrote the code.</div></div>
+<div><b>CIVILIAN SCOPE</b><div>Urban-growth monitoring of one metro area. Not designed for, and not to be pointed at, military or other sensitive sites.</div></div>
+</div>
+
+<div class="foot">A coarse screen for an analyst, not an accurate statistic. The sample labels were made with AI help from public imagery and have not yet been checked by a person; results after mid-2023 are unevaluated. Prices come from two chains, one day, shelf prices only. Data: Sentinel-2 (Copernicus, via AWS open data), ESA WorldCover 2021 (CC BY 4.0), OpenStreetMap (ODbL), Central Bureau of Statistics, Ministry of Transport GTFS.</div>
+</div>
+</div></div></div>
+<script>
+function fit(){var w=Math.min(innerWidth-16,1200),k=w/1200,p=document.getElementById("p"),b=document.getElementById("box");
+ p.style.transform="scale("+k+")";b.style.width=w+"px";b.style.height=(2120*k)+"px"}
+addEventListener("resize",fit);fit();
+</script></body></html>
