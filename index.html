@@ -297,7 +297,8 @@ track("$pageview",SREF?{$set_once:{first_ref:SREF}}:{});
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("a,button,summary");if(!t)return;
   var label=(t.getAttribute("aria-label")||t.textContent||"").replace(/\s+/g," ").trim().slice(0,60),pj=t.closest("[data-proj]");
-  track("click",{label:label,href:t.href||null,project:pj?pj.getAttribute("data-proj"):null,place:current||"map"});
+  /* button_id: a fixed name that survives renaming the visible label (data-track, else the element id) */
+  track("click",{label:label,button_id:t.getAttribute("data-track")||t.id||null,href:t.href||null,project:pj?pj.getAttribute("data-proj"):null,place:current||"map"});
 },true);
 function copyText(text,btn,idle){
   function done(){btn.textContent="Copied";setTimeout(function(){btn.textContent=idle},1800)}
@@ -518,8 +519,8 @@ var SHOWART={
 function openViewer(src,title,from){
   var o=el("div","over viewer"),box=el("div","vbox"),bar=el("div","vbar"),fr=document.createElement("iframe");
   o.setAttribute("role","dialog");o.setAttribute("aria-label",title);
-  bar.appendChild(el("b",null,title));var nt=linkBtn(src,"New tab");bar.appendChild(nt);
-  var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Close");bar.appendChild(x);
+  bar.appendChild(el("b",null,title));var nt=linkBtn(src,"New tab",null,"viewer-newtab:"+src);bar.appendChild(nt);
+  var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Close");x.setAttribute("data-track","viewer-close");bar.appendChild(x);
   fr.src=src;fr.title=title;fr.setAttribute("allow","fullscreen");
   box.appendChild(bar);box.appendChild(fr);o.appendChild(box);
   if(from&&from.getBoundingClientRect){var r=from.getBoundingClientRect();box.style.transformOrigin=(r.left+r.width/2)+"px "+(r.top+r.height/2)+"px"}
@@ -527,21 +528,21 @@ function openViewer(src,title,from){
   o._close=function(){if(o.parentNode)document.body.removeChild(o);if(from)from.focus()};
   x.addEventListener("click",o._close);o.addEventListener("click",function(e){if(e.target===o)o._close()});x.focus();
 }
-function linkBtn(href,text,cls){var a=el("a","btn"+(cls?" "+cls:""),text+" ↗");a.href=href;a.target="_blank";a.rel="noopener";return a}
+function linkBtn(href,text,cls,tid){var a=el("a","btn"+(cls?" "+cls:""),text+" ↗");a.href=href;a.target="_blank";a.rel="noopener";if(tid)a.setAttribute("data-track",tid);return a}
 function block(h,t){var b=el("div","block");b.appendChild(el("h3",null,h));b.appendChild(el("p",null,t));return b}
 function showImage(src,alt){var o=el("div","over"),im=el("img");im.src=src;im.alt=alt;o.appendChild(im);o.addEventListener("click",function(){document.body.removeChild(o)});document.body.appendChild(o)}
 function projectDetails(p,open){
   var d=el("details");d.setAttribute("data-proj",p.id);if(open)d.open=true;
-  var s=el("summary"),sh=el("h3",null,p.title);if(p.link)sh.appendChild(el("span","live","Live"));s.appendChild(sh);s.appendChild(el("span",null,p.line));d.appendChild(s);
+  var s=el("summary"),sh=el("h3",null,p.title);s.setAttribute("data-track","project:"+p.id);if(p.link)sh.appendChild(el("span","live","Live"));s.appendChild(sh);s.appendChild(el("span",null,p.line));d.appendChild(s);
   var dl=el("dl");
-  if(p.link){var lr=el("dd","live-row");lr.appendChild(linkBtn(p.link,p.linkText,"primary"));if(p.linkNote)lr.appendChild(el("span","small",p.linkNote));dl.appendChild(lr)}
+  if(p.link){var lr=el("dd","live-row");lr.appendChild(linkBtn(p.link,p.linkText,"primary","live:"+p.id));if(p.linkNote)lr.appendChild(el("span","small",p.linkNote));dl.appendChild(lr)}
   if(p.show){dl.appendChild(el("dt",null,"How it works"));var sg=el("dd","show3d");
-    p.show.forEach(function(m){var b=el("button","tile t-"+m.k);b.type="button";b.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" full screen");
+    p.show.forEach(function(m){var b=el("button","tile t-"+m.k);b.type="button";b.setAttribute("data-track","show:"+p.id+":"+m.k);b.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" full screen");
       var art=el("div","art");art.innerHTML=SHOWART[m.k];b.appendChild(art);var c=el("span","tcap");c.appendChild(el("b",null,m.t));c.appendChild(el("small",null,m.s));b.appendChild(c);
       b.addEventListener("click",function(){openViewer(m.src,m.t,b)});sg.appendChild(b)});dl.appendChild(sg);
     if(p.showNote)dl.appendChild(el("dd","small",p.showNote))}
   if(p.results){dl.appendChild(el("dt",null,"Results"));var rd=el("dd"),ru=el("ul","res");p.results.forEach(function(r){ru.appendChild(el("li",null,r))});rd.appendChild(ru);dl.appendChild(rd)}
-  if(p.shot){var dd0=el("dd"),b=el("button","shot"),im=el("img");b.type="button";b.setAttribute("aria-label","Enlarge screenshot of "+p.title);im.src=p.shot;im.alt="Screenshot of "+p.title+". "+p.cap;im.loading="lazy";b.appendChild(im);
+  if(p.shot){var dd0=el("dd"),b=el("button","shot"),im=el("img");b.type="button";b.setAttribute("data-track","screenshot:"+p.id);b.setAttribute("aria-label","Enlarge screenshot of "+p.title);im.src=p.shot;im.alt="Screenshot of "+p.title+". "+p.cap;im.loading="lazy";b.appendChild(im);
     b.addEventListener("click",function(){showImage(p.shot,im.alt)});dd0.appendChild(b);dd0.appendChild(el("span","label",p.cap));dl.appendChild(dd0)}
   [["What it is",p.what],[p.id==="signatures"||p.mine?"My part":"Harel's part",p.part],["What it shows",p.shows]].forEach(function(r){dl.appendChild(el("dt",null,r[0]));dl.appendChild(el("dd",null,r[1]))});
   dl.appendChild(el("dt",null,"Built with"));
@@ -559,8 +560,8 @@ function roles(b,openFirst){var l=el("div","list");
   ROLES.forEach(function(r,i){var d=el("details");if(openFirst&&i===0)d.open=true;var s=el("summary");s.appendChild(el("h3",null,r.title));s.appendChild(el("span",null,r.sub));d.appendChild(s);var ul=el("ul");r.pts.forEach(function(p){ul.appendChild(el("li",null,p))});d.appendChild(ul);l.appendChild(d)});b.appendChild(l)}
 function contactRow(b){
   var ad=el("span","addr","Baleshbenor1990@gmail.com");b.appendChild(ad);
-  var r2=el("div","contact-row"),cp=el("button","btn primary","Copy email");cp.type="button";cp.addEventListener("click",function(){copyText(ad.textContent,cp,"Copy email")});
-  var a=linkBtn("https://www.linkedin.com/in/harel-ben-or-1b911a243","LinkedIn");
+  var r2=el("div","contact-row"),cp=el("button","btn primary","Copy email");cp.type="button";cp.setAttribute("data-track","copy-email");cp.addEventListener("click",function(){copyText(ad.textContent,cp,"Copy email")});
+  var a=linkBtn("https://www.linkedin.com/in/harel-ben-or-1b911a243","LinkedIn",null,"linkedin");
   r2.appendChild(cp);r2.appendChild(a);b.appendChild(r2);
 }
 function faq(b){var l=el("div","list");FAQ.forEach(function(f){var d=el("details"),s=el("summary");s.appendChild(el("h3",null,f[0]));d.appendChild(s);var dl=el("dl");dl.appendChild(el("dd",null,f[1]));d.appendChild(dl);l.appendChild(d)});b.appendChild(l)}
@@ -570,8 +571,8 @@ var RENDER={
   b.appendChild(block("What he did","Owned the roadmap of a data platform used daily by hundreds of analysts: user needs, priorities with engineering teams, KPIs and the data model. Led teams of 10 to more than 60."));
   b.appendChild(block("What he builds now","Products with AI tools: a GeoAI pipeline with live maps, a signature-checking model, a ship detector, a crew of AI agents and a game. He owns the product and the decisions; AI tools write most of the code."));
   b.appendChild(block("What he is looking for","Product roles in data and AI platforms, geospatial, intelligence and defense tech, govtech and cyber threat intelligence."));
-  var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature check");sg.type="button";sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
-  var cvb=el("button","btn","CV on one page");cvb.type="button";cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
+  var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature check");sg.type="button";sg.setAttribute("data-track","about-go:signatures");sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
+  var cvb=el("button","btn","CV on one page");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.setAttribute("data-track","about-go:earthwatch");ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
   st.appendChild(sg);st.appendChild(ewb);st.appendChild(cvb);b.appendChild(st);
   b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"));
  },
@@ -699,7 +700,7 @@ $("t-tour").addEventListener("click",function(){openSite(0)});
 $("t-facts").addEventListener("click",openFacts);
 $("t-contact").addEventListener("click",function(){openSite(siteBy.signal.i)});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document.querySelector(".over");if(o){if(o._close)o._close();else document.body.removeChild(o)}else if(current)closePanel()});
-TOUR.forEach(function(s){var b=el("button","btn",s.name);b.type="button";b.addEventListener("click",function(){openSite(s.i)});$("fallback").appendChild(b)});
+TOUR.forEach(function(s){var b=el("button","btn",s.name);b.type="button";b.setAttribute("data-track","place:"+s.key);b.addEventListener("click",function(){openSite(s.i)});$("fallback").appendChild(b)});
 
 function endScreen(c,W,H,title,sub){c.fillStyle="rgba(5,10,16,.74)";c.fillRect(0,0,W,H);c.fillStyle="#ECE7DF";c.textAlign="center";c.font="600 34px 'Barlow Condensed',Arial";c.fillText(title,W/2,H/2-6);c.font="15px 'IBM Plex Sans',Arial";c.fillText(sub,W/2,H/2+22);c.textAlign="left"}
 function cpos(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]}
@@ -1127,7 +1128,7 @@ function startWorld(){
     var a=t*.07;satG.position.set(Math.cos(a)*34,ALT+2,Math.sin(a)*34);satG.rotation.y=-a;foot.position.set(satG.position.x,Math.max(H(satG.position.x,satG.position.z),0)+.6,satG.position.z)});
 
   /* ---- place names ---- */
-  var places=SITES.map(function(s,i){var b=el("button","place");b.type="button";b.appendChild(el("b",null,s.name));if(s.hide)b.hidden=true;
+  var places=SITES.map(function(s,i){var b=el("button","place");b.type="button";b.setAttribute("data-track","place:"+s.key);b.appendChild(el("b",null,s.name));if(s.hide)b.hidden=true;
     b.addEventListener("click",function(){openSite(i)});placesBox.appendChild(b);return{b:b,pos:new T.Vector3(s.x,s.h+[5.5,8,8,7.5,4.5,8,8,6.5,5.5,10][i],s.z)}});
 
   /* ---- camera ---- */
