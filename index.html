@@ -256,6 +256,44 @@ summary .live{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text
 var SHARE_URL="https://claude.ai/artifact/SWkw1G9RrwtfKDbvXfMqWk";
 var $=function(id){return document.getElementById(id)};
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+/* ================= anonymous visit stats (PostHog, EU) =================
+   Same PostHog project as Survivalmon; filter with $lib = "portfolio" or $host = www.harelbenor.com.
+   Sent: a random id for this browser, which place or project was opened, which button or link was
+   pressed (its label), the referrer, an optional ?r= tag from a personal link (e.g. ?r=wix), and the
+   screen type. Never a name, an email or anything typed. Only on harelbenor.com, not inside a frame.
+   Testing: add ?stats=dry to the address to print the events in the console instead of sending them. */
+var STATS={key:"phc_ttaN6sfZH2WiQRh6Aov6vqfhCvmcCQfoqGBPjjbxEm2p",host:"https://eu.i.posthog.com"};
+var DRY=/[?&]stats=dry/.test(location.search);
+var LIVE=/(^|\.)harelbenor\.com$/.test(location.hostname)&&window.top===window;
+function rid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)}
+var SQ=[],STimer=0,SID=rid(),ST0=Date.now(),SREF=(new URLSearchParams(location.search).get("r")||"").replace(/[^\w.-]/g,"").slice(0,40),AID;
+try{AID=localStorage.getItem("harelbenor.anonId");if(!AID){AID=rid();localStorage.setItem("harelbenor.anonId",AID)}}catch(e){AID=AID||rid()}
+function track(ev,props){
+  if(!LIVE&&!DRY)return;
+  var p={distinct_id:AID,$session_id:SID,$current_url:location.origin+location.pathname,$host:location.host,$pathname:location.pathname,
+    $referrer:document.referrer||"$direct",$device_type:matchMedia("(pointer: coarse)").matches?"Mobile":"Desktop",
+    $screen_width:screen.width,$screen_height:screen.height,$lib:"portfolio",ref:SREF||null};
+  for(var k in props)p[k]=props[k];
+  if(DRY){console.log("[stats]",ev,p);return}
+  SQ.push({event:ev,timestamp:new Date().toISOString(),properties:p});
+  if(SQ.length>=20)sflush();else if(!STimer)STimer=setTimeout(sflush,4000);
+}
+function sflush(leaving){
+  clearTimeout(STimer);STimer=0;if(!SQ.length)return;
+  var body=JSON.stringify({api_key:STATS.key,batch:SQ.splice(0)}),url=STATS.host+"/batch/";
+  try{if(leaving&&navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:"text/plain"})))return;
+    fetch(url,{method:"POST",body:body,headers:{"Content-Type":"application/json"},keepalive:body.length<60000}).catch(function(){})}catch(e){}
+}
+addEventListener("pagehide",function(){sflush(true)});
+document.addEventListener("visibilitychange",function(){if(document.hidden){track("left_page",{seconds:Math.round((Date.now()-ST0)/1000)});sflush(true)}});
+track("$pageview",SREF?{$set_once:{first_ref:SREF}}:{});
+/* every button, link and project heading pressed, with the place it was pressed in */
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("a,button,summary");if(!t)return;
+  var label=(t.getAttribute("aria-label")||t.textContent||"").replace(/\s+/g," ").trim().slice(0,60),pj=t.closest("[data-proj]");
+  track("click",{label:label,href:t.href||null,project:pj?pj.getAttribute("data-proj"):null,place:current||"map"});
+},true);
 function copyText(text,btn,idle){
   function done(){btn.textContent="Copied";setTimeout(function(){btn.textContent=idle},1800)}
   function fb(){btn.textContent=text}
@@ -546,14 +584,15 @@ var RENDER={
  },
  kitchen:function(b){FUN.forEach(function(f){b.appendChild(block(f[0],f[1]))})},
  signal:function(b){contactRow(b);
-  b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"))}
+  b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"));
+  b.appendChild(el("p","small","This site counts visits anonymously: which places are opened and which buttons are pressed. No cookies, no names, nothing you type."))}
 };
 
 /* ================= panel, tour, overlays ================= */
 var app=$("app"),pBody=$("p-body"),pFoot=$("p-foot"),current=null,world=null;
 function showPanel(kicker,title){app.classList.add("open");$("p-kicker").textContent=kicker;$("p-title").textContent=title;pBody.textContent="";pBody.scrollTop=0}
 function openSite(i,projId){
-  var s=SITES[i];if(!s||s.hide)return;var ti=TOUR.indexOf(s);current=s.key;showPanel((ti+1)+" of "+TOUR.length+" · "+s.name,s.title);
+  var s=SITES[i];if(!s||s.hide)return;var ti=TOUR.indexOf(s);current=s.key;track("place_open",{place:s.key,name:s.name,project:projId||null});showPanel((ti+1)+" of "+TOUR.length+" · "+s.name,s.title);
   if(s.say)pBody.appendChild(say(s.say));
   var REAL={base:"base",career:"ridge",lookout:"lookout",geo:"obs",town:"town",port:"port",play:"playground",campus:"campus",kitchen:"kitchen",signal:"signal"};
   if(REAL[s.key]){(function(){var src="shots/real-"+REAL[s.key]+".jpg",rb=el("button","shot"),ri=el("img");rb.type="button";ri.src=src;ri.alt="Rendered close-up of "+s.name;rb.setAttribute("aria-label","Enlarge the close-up of "+s.name);rb.appendChild(ri);ri.onerror=function(){rb.hidden=true};rb.addEventListener("click",function(){showImage(src,ri.alt)});pBody.appendChild(rb)})()}
