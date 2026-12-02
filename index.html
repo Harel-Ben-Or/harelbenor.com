@@ -564,7 +564,9 @@ function contactRow(b){
   var ad=el("a","addr","Baleshbenor1990@gmail.com");ad.href="mailto:Baleshbenor1990@gmail.com?subject="+encodeURIComponent("Hello from your portfolio");ad.setAttribute("data-track","email-link");b.appendChild(ad);
   var r2=el("div","contact-row"),cp=el("button","btn primary","Copy email");cp.type="button";cp.setAttribute("data-track","copy-email");cp.addEventListener("click",function(){copyText(ad.textContent,cp,"Copy email")});
   var a=linkBtn("https://www.linkedin.com/in/harel-ben-or-1b911a243","LinkedIn",null,"linkedin");
-  r2.appendChild(cp);r2.appendChild(a);b.appendChild(r2);
+  /* WhatsApp: opens a chat with Harel's phone (050-7636166, international 972507636166) with a short greeting filled in */
+  var wa=linkBtn("https://wa.me/972507636166?text="+encodeURIComponent("Hi Harel, I saw your portfolio."),"WhatsApp",null,"whatsapp");
+  r2.appendChild(cp);r2.appendChild(wa);r2.appendChild(a);b.appendChild(r2);
 }
 function faq(b){var l=el("div","list");FAQ.forEach(function(f){var d=el("details"),s=el("summary");s.appendChild(el("h3",null,f[0]));d.appendChild(s);var dl=el("dl");dl.appendChild(el("dd",null,f[1]));d.appendChild(dl);l.appendChild(d)});b.appendChild(l)}
 var RENDER={
