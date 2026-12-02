@@ -600,8 +600,6 @@ function showPanel(kicker,title){app.classList.add("open");$("p-kicker").textCon
 function openSite(i,projId){
   var s=SITES[i];if(!s||s.hide)return;var ti=TOUR.indexOf(s);current=s.key;track("place_open",{place:s.key,name:s.name,project:projId||null});showPanel((ti+1)+" of "+TOUR.length+(s.kind?" · "+s.kind:" · "+s.name),s.title);
   if(s.say)pBody.appendChild(say(s.say));
-  var REAL={base:"base",career:"ridge",lookout:"lookout",geo:"obs",town:"town",port:"port",play:"playground",campus:"campus",kitchen:"kitchen",signal:"signal"};
-  if(REAL[s.key]){(function(){var src="shots/real-"+REAL[s.key]+".jpg",rb=el("button","shot"),ri=el("img");rb.type="button";ri.src=src;ri.alt="Rendered close-up of "+s.name;rb.setAttribute("aria-label","Enlarge the close-up of "+s.name);rb.appendChild(ri);ri.onerror=function(){rb.hidden=true};rb.addEventListener("click",function(){showImage(src,ri.alt)});pBody.appendChild(rb)})()}
   if(RENDER[s.key]){RENDER[s.key](pBody);if(projId){var t=pBody.querySelector('[data-proj="'+projId+'"]');if(t){t.open=true;setTimeout(function(){t.scrollIntoView({block:"start"})},30)}}}
   else renderProjects(pBody,s.cat,projId);
   pFoot.hidden=false;
