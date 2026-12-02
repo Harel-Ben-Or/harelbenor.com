@@ -216,8 +216,8 @@ summary .live{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text
   #app.open .cartouche,#app.open .tools,#app.open .ask,#app.open .scale{display:none}
   .tools{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:auto;left:max(14px,env(safe-area-inset-left,0px));justify-content:flex-start}
   .scale{display:none}
-  .place span{display:none}
-  .place b{font-size:.82rem;padding:1px 6px}
+  .place span{font-size:.56rem;padding:0 5px}
+  .place b{font-size:.78rem;padding:1px 6px}
   .p-head{padding:12px 16px 8px;padding-left:max(16px,env(safe-area-inset-left,0px))}
   .p-body,.p-foot{padding-left:max(16px,env(safe-area-inset-left,0px))}
   .p-head h2{font-size:1.6rem}
@@ -342,7 +342,7 @@ var PROJECTS=[
   part:"The original analysis is Harel's own hands-on ArcGIS Pro work.",
   shows:"Care with messy public data. One example: the official booth-to-area files refer to 2011 statistical areas, and joining them to 2022 polygons by code misplaces about half the votes. The rebuild fixes that.",
   stack:["ArcGIS Pro","Python","GeoPackage","MapLibre"]},
- {id:"ships",title:"Ship Detector",line:"Finds ships in high-resolution satellite images and estimates which way each one is heading.",
+ {id:"ships",title:"Ship detection",line:"Finds ships in high-resolution satellite images and estimates which way each one is heading.",
   what:"Oriented-box detection plus a bow and stern step that gives each ship a heading. Several models are compared side by side. The best combination found 43 of 45 ships that were confirmed by AIS position reports in the test scene.",
   part:"A personal learning project. Harel set the goal, picked the public datasets, designed the experiments and judged the results. Training ran on free cloud GPUs because his laptop has none.",
   shows:"He learns a technical field by building in it, and he reports what did not work: the specialist models he tried did not beat the general ones.",
@@ -358,7 +358,7 @@ var PROJECTS=[
   shows:"He applies deep learning to a real intelligence question: pattern of life.",
   stack:["TensorFlow / Keras","Autoencoder","KMeans"]},
  /* Signature check: text copied as written from the project's own card (/portfolio.json, updated 2026-11-29). The card is the source of truth. */
- {id:"signatures",title:"Signature check",line:"I built a neural network that compares handwritten signatures and flags the ones that look forged.",
+ {id:"signatures",title:"Signature fraud detection",line:"I built a neural network that compares handwritten signatures and flags the ones that look forged.",
   what:"A website where you add signatures you know are genuine and the ones you want to check. Each one is cleaned of paper, ink colour and lighting, turned into 256 numbers by a Siamese ResNet-18 trained with a triplet loss, and placed on a five-answer scale from genuine to forged.",
   part:"I built it end to end: gathering and cleaning ten public signature datasets, training on Kaggle, setting the answer thresholds on people the network never saw, and the website, working with an AI coding assistant.",
   shows:"Metric learning that works for people it was never trained on, honest evaluation on held-out writers, and a model served on a CPU behind a privacy-first web page that stores no images.",
@@ -392,7 +392,7 @@ var PROJECTS=[
   part:"Harel designed the organization, the rules and the guardrails, and approved every art batch and its cost. One principle he insisted on: safety comes from real permission rules and approval screens, not from polite wording in a prompt.",
   shows:"Product thinking applied to AI agents: roles, governance, cost control and a human kept in the loop.",
   stack:["Claude Code","Node.js","Phaser","PixelLab"]},
- {id:"scouts",title:"Research Scout Crew",line:"Twelve scheduled AI scouts, one per industry, plus a manager that merges their finds into one daily report.",
+ {id:"scouts",title:"Research scout crew",line:"Twelve scheduled AI scouts, one per industry, plus a manager that merges their finds into one daily report.",
   what:"Each scout covers one domain, reads the news first, keeps a watchlist of companies and writes down what it learned for its next run. A manager agent removes duplicates and writes one report. A checker keeps old entries fresh.",
   part:"Harel wrote the operating rules and keeps tightening them, including a verification rule: a find counts only if it appears on the company's official page.",
   shows:"He designs processes that improve with every run and have quality rules built in.",
@@ -487,15 +487,15 @@ var SITES=[
   say:"17 years in geospatial intelligence. In his last role he owned the roadmap of a data platform that hundreds of analysts use every day. Now he is moving into product management in tech."},
  {key:"career",name:"Career",title:"Four roles in seven years",x:-32,z:16,h:9.500,az:-.5,
   say:"A research team, international strategy, wartime operations, then a data product. Open a role for the details."},
- {key:"lookout",name:"Signature check",title:"Computer vision: signatures",x:-30,z:-14,h:7.500,az:-.9,cat:["signatures"],
+ {key:"lookout",kind:"Computer vision",name:"Signature fraud detection",title:"Computer vision: Signature fraud detection",x:-30,z:-14,h:7.500,az:-.9,cat:["signatures"],
   say:"A neural network that compares handwritten signatures and flags the ones that look forged."},
- {key:"geo",name:"Earth Watch",title:"Geospatial: Earth Watch",x:-4,z:-2,h:8.500,az:.3,cat:["earthwatch"],
+ {key:"geo",kind:"GeoAI",name:"Earth Watch",title:"GeoAI: Earth Watch",x:-4,z:-2,h:8.500,az:.3,cat:["earthwatch"],
   say:"His home ground, now a live GeoAI pipeline built on free public data."},
- {key:"town",name:"AI agents",title:"A crew of AI agents",x:14,z:24,h:2.200,az:.5,cat:["scouts"],
+ {key:"town",kind:"AI agents",name:"Research scout crew",title:"AI agents: Research scout crew",x:14,z:24,h:2.200,az:.5,cat:["scouts"],
   say:"Twelve AI scouts, a manager that merges their finds, and a checker that keeps them fresh."},
- {key:"port",name:"Ship detector",title:"Computer vision: ships",x:42,z:10,h:1.000,az:1.1,cat:["ships"],
+ {key:"port",kind:"Computer vision",name:"Ship detection",title:"Computer vision: Ship detection",x:42,z:10,h:1.000,az:1.1,cat:["ships"],
   say:"Finds ships in satellite images and estimates which way each one is heading."},
- {key:"play",name:"Survivalmon",title:"A game: Survivalmon",x:34,z:-18,h:3.200,az:.9,cat:["survivelmon"],
+ {key:"play",kind:"Game dev",name:"Survivalmon",title:"Game dev: Survivalmon",x:34,z:-18,h:3.200,az:.9,cat:["survivelmon"],
   say:"A pixel-art survival game you can play in the browser or on a phone."},
  {key:"campus",name:"Education",title:"Education and skills",x:8,z:-30,h:4.200,az:.1,
   say:"Master's in Information Science, GPA 93.6. Skills are sorted by honest level."},
@@ -503,7 +503,7 @@ var SITES=[
  {key:"signal",name:"Contact",title:"Get in touch",x:16,z:-50,h:3.200,az:.4,
   say:"Email is the fastest way to reach him."}
 ];
-var siteBy={};SITES.forEach(function(s,i){s.i=i;siteBy[s.key]=s});
+var siteBy={};SITES.forEach(function(s,i){s.i=i;siteBy[s.key]=s;s.full=s.kind?s.kind+": "+s.name:s.name});
 /* the tour skips hidden places; they stay in SITES because the island's shape and landmarks are built from it */
 var TOUR=SITES.filter(function(s){return !s.hide});
 function siteOfProject(id){for(var i=0;i<SITES.length;i++)if(SITES[i].cat&&SITES[i].cat.indexOf(id)>=0)return SITES[i];return null}
@@ -571,7 +571,7 @@ var RENDER={
   b.appendChild(block("What he did","Owned the roadmap of a data platform used daily by hundreds of analysts: user needs, priorities with engineering teams, KPIs and the data model. Led teams of 10 to more than 60."));
   b.appendChild(block("What he builds now","Products with AI tools: a GeoAI pipeline with live maps, a signature-checking model, a ship detector, a crew of AI agents and a game. He owns the product and the decisions; AI tools write most of the code."));
   b.appendChild(block("What he is looking for","Product roles in data and AI platforms, geospatial, intelligence and defense tech, govtech and cyber threat intelligence."));
-  var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature check");sg.type="button";sg.setAttribute("data-track","about-go:signatures");sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
+  var st=el("div","contact-row"),sg=el("button","btn primary","Start with Signature fraud detection");sg.type="button";sg.setAttribute("data-track","about-go:signatures");sg.addEventListener("click",function(){openSite(siteBy.lookout.i,"signatures")});
   var cvb=el("button","btn","CV on one page");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);var ewb=el("button","btn","See Earth Watch");ewb.type="button";ewb.setAttribute("data-track","about-go:earthwatch");ewb.addEventListener("click",function(){openSite(siteBy.geo.i,"earthwatch")});
   st.appendChild(sg);st.appendChild(ewb);st.appendChild(cvb);b.appendChild(st);
   b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"));
@@ -598,7 +598,7 @@ var RENDER={
 var app=$("app"),pBody=$("p-body"),pFoot=$("p-foot"),current=null,world=null;
 function showPanel(kicker,title){app.classList.add("open");$("p-kicker").textContent=kicker;$("p-title").textContent=title;pBody.textContent="";pBody.scrollTop=0}
 function openSite(i,projId){
-  var s=SITES[i];if(!s||s.hide)return;var ti=TOUR.indexOf(s);current=s.key;track("place_open",{place:s.key,name:s.name,project:projId||null});showPanel((ti+1)+" of "+TOUR.length+" · "+s.name,s.title);
+  var s=SITES[i];if(!s||s.hide)return;var ti=TOUR.indexOf(s);current=s.key;track("place_open",{place:s.key,name:s.name,project:projId||null});showPanel((ti+1)+" of "+TOUR.length+(s.kind?" · "+s.kind:" · "+s.name),s.title);
   if(s.say)pBody.appendChild(say(s.say));
   var REAL={base:"base",career:"ridge",lookout:"lookout",geo:"obs",town:"town",port:"port",play:"playground",campus:"campus",kitchen:"kitchen",signal:"signal"};
   if(REAL[s.key]){(function(){var src="shots/real-"+REAL[s.key]+".jpg",rb=el("button","shot"),ri=el("img");rb.type="button";ri.src=src;ri.alt="Rendered close-up of "+s.name;rb.setAttribute("aria-label","Enlarge the close-up of "+s.name);rb.appendChild(ri);ri.onerror=function(){rb.hidden=true};rb.addEventListener("click",function(){showImage(src,ri.alt)});pBody.appendChild(rb)})()}
@@ -606,7 +606,7 @@ function openSite(i,projId){
   else renderProjects(pBody,s.cat,projId);
   pFoot.hidden=false;
   var prev=TOUR[ti-1],next=TOUR[ti+1];
-  $("p-prev").hidden=!prev;if(prev){$("p-prev").textContent="‹ "+prev.name;$("p-prev").onclick=function(){openSite(prev.i)}}
+  $("p-prev").hidden=!prev;if(prev){$("p-prev").textContent="‹ "+prev.name;$("p-prev").setAttribute("aria-label","Back: "+prev.full);$("p-prev").onclick=function(){openSite(prev.i)}}
   $("p-count").textContent=(ti+1)+" / "+TOUR.length;
   $("p-next").textContent=next?"Next: "+next.name+" ›":"Back to the island";$("p-next").onclick=function(){if(next)openSite(next.i);else closePanel()};
   if(world)world.focus(i);
@@ -700,7 +700,7 @@ $("t-tour").addEventListener("click",function(){openSite(0)});
 $("t-facts").addEventListener("click",openFacts);
 $("t-contact").addEventListener("click",function(){openSite(siteBy.signal.i)});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document.querySelector(".over");if(o){if(o._close)o._close();else document.body.removeChild(o)}else if(current)closePanel()});
-TOUR.forEach(function(s){var b=el("button","btn",s.name);b.type="button";b.setAttribute("data-track","place:"+s.key);b.addEventListener("click",function(){openSite(s.i)});$("fallback").appendChild(b)});
+TOUR.forEach(function(s){var b=el("button","btn",s.full);b.type="button";b.setAttribute("data-track","place:"+s.key);b.addEventListener("click",function(){openSite(s.i)});$("fallback").appendChild(b)});
 
 function endScreen(c,W,H,title,sub){c.fillStyle="rgba(5,10,16,.74)";c.fillRect(0,0,W,H);c.fillStyle="#ECE7DF";c.textAlign="center";c.font="600 34px 'Barlow Condensed',Arial";c.fillText(title,W/2,H/2-6);c.font="15px 'IBM Plex Sans',Arial";c.fillText(sub,W/2,H/2+22);c.textAlign="left"}
 function cpos(cv,e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]}
@@ -1128,7 +1128,7 @@ function startWorld(){
     var a=t*.07;satG.position.set(Math.cos(a)*34,ALT+2,Math.sin(a)*34);satG.rotation.y=-a;foot.position.set(satG.position.x,Math.max(H(satG.position.x,satG.position.z),0)+.6,satG.position.z)});
 
   /* ---- place names ---- */
-  var places=SITES.map(function(s,i){var b=el("button","place");b.type="button";b.setAttribute("data-track","place:"+s.key);b.appendChild(el("b",null,s.name));if(s.hide)b.hidden=true;
+  var places=SITES.map(function(s,i){var b=el("button","place");b.type="button";b.setAttribute("data-track","place:"+s.key);b.setAttribute("aria-label",s.full);if(s.kind)b.appendChild(el("span",null,s.kind));b.appendChild(el("b",null,s.name));if(s.hide)b.hidden=true;
     b.addEventListener("click",function(){openSite(i)});placesBox.appendChild(b);return{b:b,pos:new T.Vector3(s.x,s.h+[5.5,8,8,7.5,4.5,8,8,6.5,5.5,10][i],s.z)}});
 
   /* ---- camera ---- */
@@ -1169,7 +1169,9 @@ function startWorld(){
     if(!reduced)for(var q=0;q<anim.length;q++)anim[q](t,dt);
     renderer.render(scene,camera);
     places.forEach(function(p){v.copy(p.pos).project(camera);if(v.z>1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1){p.b.style.display="none";return}p.b.style.display="";
-      p.b.style.transform="translate(-50%,-100%) translate("+((v.x+1)/2*W).toFixed(1)+"px,"+((1-v.y)/2*Hh).toFixed(1)+"px)"});
+      /* keep the whole label on screen: clamp its centre by half its width */
+      if(!p.w||p.wW!==W){p.w=p.b.offsetWidth;p.wW=W}var px=(v.x+1)/2*W,hw=p.w/2+6;if(W>2*hw)px=Math.min(W-hw,Math.max(hw,px));
+      p.b.style.transform="translate(-50%,-100%) translate("+px.toFixed(1)+"px,"+((1-v.y)/2*Hh).toFixed(1)+"px)"});
   }
   if(reduced)for(var aq=0;aq<anim.length;aq++)anim[aq](3,0);
   requestAnimationFrame(renderLoop);
