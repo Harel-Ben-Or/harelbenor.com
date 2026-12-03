@@ -1,0 +1,48 @@
+# Harel Ben Or
+
+> Product Manager | Geospatial Domain Lead | Data & AI Platforms. 17 years in the IDF intelligence community, most recently owning the product roadmap of a core geospatial data platform used daily by hundreds of analysts. He builds AI products hands-on with Claude Code: multi-agent systems, GeoAI and computer vision. Looking for senior product roles in data and AI platforms.
+
+This file is a plain-text summary of harelbenor.com for AI assistants and agents. The main site is an interactive 3D island map, which is hard to read without a browser; everything important is here and in the CV.
+
+How the projects were made: Harel chose the problems, the data and the rules, and checked every result. He directed the work; AI tools (Claude Code) wrote the code.
+
+## CV
+
+- [CV (PDF)](https://www.harelbenor.com/cv/Harel-Ben-Or-CV.pdf): one page, the full and current CV
+
+## Experience (Unit 9900 and Northern Command, IDF)
+
+- Head of Geospatial Data Product & Domain Lead (2023 - present): owned the product roadmap for the organization's core data platform; scaled area coverage ~10x by bringing computer vision and AI into core analyst workflows; turned operational user needs into prioritized features with engineering, implementation and product teams; defined user and platform KPIs; designed the data model end to end (ontology, schema, storage, dashboards); wrote geospatial standards adopted by ~500 analysts; led the core analyst training program (~200 trainees a year).
+- Head of Analysis Operations (Oct 2023 - early 2024): managed 7 team leaders (over 60 analysts).
+- Head of International Partnerships & Strategy (2021 - 2023): owned the partnership strategy and roadmap, negotiated terms with international partners, managed a multi-million-dollar budget, led 6 teams.
+- Research & Analytics Team Lead, Northern Command (2019 - 2021): raised team output ~30% with a prioritization model he initiated, adopted as standing methodology.
+
+Military work is described by type and impact only.
+
+## Projects
+
+- [Multi-agent research system](https://www.harelbenor.com/scout-house/poster.html): 12 scheduled LLM agents with an orchestrator agent, deduplication, a source-verification rule and persistent agent memory, on a shared database.
+- [Earth Watch (GeoAI)](https://www.harelbenor.com/earthwatch/poster.html): monthly change detection on Sentinel-2 satellite imagery; U-Net segmentation, PostGIS vectorization and a FastAPI + MapLibre map app. [Live maps](https://harel-ben-or-earth-watch.hf.space)
+- [Signature fraud detection (computer vision)](https://www.harelbenor.com/sig/poster.html): a triplet-loss Siamese network (ResNet-18, PyTorch) trained on 10 public datasets that scores signatures from genuine to forged; live app on ONNX Runtime, FastAPI and Docker. [Live app](https://harel-ben-or-signature-check.hf.space)
+- [Ship detection (computer vision)](https://www.harelbenor.com/ships/poster.html): YOLO oriented-box detectors fine-tuned on DOTA and HRSC2016 on cloud GPUs, plus a bow classifier for ship heading; validated against AIS tracks, 43 of 45 ships found.
+- [Survivalmon (game)](https://www.harelbenor.com/survivalmon/poster.html): a pixel-art survival roguelite (PWA, JavaScript, Canvas, Web Audio) with 175 creatures, breeding and evolution, and difficulty tuned with simulated runs. [Play it](https://harel-ben-or.github.io/survivalmon/)
+
+## Education
+
+- Master's in Information Science, Bar-Ilan University (GPA 93.6): ML, deep learning, LLMs, big data, SQL, Python
+- B.A. Geography, Ben-Gurion University of the Negev
+
+## Skills
+
+- Product: roadmap, requirements, KPIs, prioritization, user research, stakeholder management, AI integration
+- Data & AI: Claude Code (daily), multi-agent systems, MCP tools, applied ML, computer vision, SQL, Python, Power BI
+- Geospatial: ArcGIS Pro, GEOINT methodology, satellite imagery (Sentinel-2), PostGIS, MapLibre
+- Build & ship: GitHub, Vercel, Hugging Face Spaces, Docker, product analytics (PostHog)
+- Languages: Hebrew (native), English (fluent)
+
+## Contact
+
+- Email: Baleshbenor1990@gmail.com
+- Site: https://www.harelbenor.com
+
+Visits to this site, automated ones included, are counted anonymously (page, time, declared user agent, network owner; never the raw IP address).

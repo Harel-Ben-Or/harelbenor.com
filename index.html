@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <title>Harel Ben Or Island</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI agents">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout concept: a living topographic map of one person. A 3D island fills the stage, each
@@ -312,7 +313,29 @@ function sflush(leaving){
 }
 addEventListener("pagehide",function(){sflush(true)});
 document.addEventListener("visibilitychange",function(){if(document.hidden){track("left_page",{seconds:Math.round((Date.now()-ST0)/1000)});sflush(true)}});
-track("$pageview",SREF?{$set_once:{first_ref:SREF}}:{});
+/* bot check: signs that this "visitor" is an automated browser (email link scanners, agents, scrapers).
+   Sent once with the page view as bot (likely / maybe / no) and the reasons. Nothing personal is read. */
+function botCheck(){
+  var r=[],s=0,n=navigator,u=n.userAgent||"";
+  if(n.webdriver){r.push("webdriver");s+=3}
+  if(/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|bot\b|crawl|spider/i.test(u)){r.push("ua");s+=3}
+  try{var c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");
+    if(!g){r.push("no-webgl");s+=1}else{var d=g.getExtension("WEBGL_debug_renderer_info"),gpu=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):"";
+      if(/SwiftShader|llvmpipe|softpipe|Software|Mesa OffScreen/i.test(gpu)){r.push("software-gpu");s+=2}}}catch(e){}
+  var sw=screen.width,sh=screen.height;
+  if((sw===800&&sh===600)||(sw===1024&&sh===768)){r.push("default-screen");s+=1}
+  if(window.outerWidth===0&&window.outerHeight===0){r.push("no-window");s+=1}
+  if(!n.languages||!n.languages.length){r.push("no-languages");s+=1}
+  var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  return {bot:s>=3?"likely":s>=1?"maybe":"no",bot_score:s,bot_reasons:r.join(",")||null,tz:tz,lang:(n.language||"").slice(0,12),cores:n.hardwareConcurrency||null};
+}
+var BOT={};try{BOT=botCheck()}catch(e){}
+var pv={};for(var bk in BOT)pv[bk]=BOT[bk];if(SREF)pv.$set_once={first_ref:SREF};
+track("$pageview",pv);
+/* the first real human input (mouse move, touch, scroll or key), and how long after loading it came */
+(function(){var done=false,evs=["pointermove","touchstart","wheel","keydown","scroll"];
+  function h(e){if(done)return;done=true;evs.forEach(function(x){removeEventListener(x,h,true)});track("first_input",{kind:e.type,ms:Date.now()-ST0})}
+  evs.forEach(function(x){addEventListener(x,h,{capture:true,passive:true})});})();
 /* every button, link and project heading pressed, with the place it was pressed in */
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("a,button,summary");if(!t)return;
