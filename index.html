@@ -329,7 +329,12 @@ function botCheck(){
   var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
   return {bot:s>=3?"likely":s>=1?"maybe":"no",bot_score:s,bot_reasons:r.join(",")||null,tz:tz,lang:(n.language||"").slice(0,12),cores:n.hardwareConcurrency||null};
 }
-var BOT={};try{BOT=botCheck()}catch(e){}
+/* in-app browsers (LinkedIn, WhatsApp, Facebook, Instagram... on Android they are "; wv)" web views) often ignore
+   links that open a new tab, so a tap does nothing. There, such links open in the same tab instead. */
+var INAPP=/; wv\)|FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|\bLine\/|WhatsApp|Snapchat|TikTok|musical_ly/i.test(navigator.userAgent||"")||/[?&]inapp=1/.test(location.search); /* ?inapp=1 = test it */
+if(INAPP)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[target="_blank"]');
+  if(!a||!/^https?:/i.test(a.href)||e.defaultPrevented)return;e.preventDefault();var to=a.href;setTimeout(function(){sflush(true);location.href=to},0)},false);
+var BOT={};try{BOT=botCheck()}catch(e){}BOT.inapp=INAPP;
 var pv={};for(var bk in BOT)pv[bk]=BOT[bk];if(SREF)pv.$set_once={first_ref:SREF};
 track("$pageview",pv);
 /* the first real human input (mouse move, touch, scroll or key), and how long after loading it came */
@@ -710,6 +715,7 @@ function openSite(i,projId){
 var CV_PDF="cv/Harel-Ben-Or-CV.pdf";
 function openFacts(e){
   var from=e&&e.currentTarget,phone=matchMedia("(max-width:760px),(pointer:coarse)").matches;
+  if(phone&&INAPP){location.href=CV_PDF;return}
   if(phone){var w=window.open(CV_PDF,"_blank","noopener");if(!w)location.href=CV_PDF;return}
   openViewer(CV_PDF,"CV",from);
 }
