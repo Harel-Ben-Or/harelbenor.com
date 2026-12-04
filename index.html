@@ -1255,17 +1255,20 @@ function startWorld(){
 
   /* ---- camera ---- */
   var W=1,Hh=1,idle=true,focused=-1,cam={x:0,y:3,z:0,r:190,az:.9,pol:.8},goal={x:0,y:3,z:0,r:128,az:.45,pol:.98};
-  function homeR(){var a=W/Hh;return Math.max(118,Math.min(230,150/Math.min(a,1.5)*1.1))}
+  function homeR(){var a=W/Hh;return a<.8?245:Math.max(118,Math.min(230,150/Math.min(a,1.5)*1.1))}
+  /* tall screens (phones): look more from above and from the east, so the whole island and all six signs fit the narrow screen, with Earth Watch in the middle */
+  function tall(){return W/Hh<.8}
+  function homePol(){return tall()?.62:.98}
   function clampG(){goal.pol=Math.max(.3,Math.min(1.36,goal.pol));goal.r=Math.max(16,Math.min(260,goal.r))}
   function resize(){W=stage.clientWidth||1;Hh=stage.clientHeight||1;renderer.setSize(W,Hh,false);camera.aspect=W/Hh;camera.updateProjectionMatrix()}
   world={
    focus:function(i){focused=i;places.forEach(function(p,q){p.b.classList.toggle("on",q===i)});
      if(i>=0){idle=false;var s=SITES[i];goal.x=s.x;goal.y=s.h+2;goal.z=s.z;goal.r=W/Hh<1?40:27;goal.az=s.az;goal.pol=1.08}
-     else{goal.x=0;goal.y=3;goal.z=0;goal.r=homeR();goal.pol=.98}},
+     else{goal.x=tall()?5:0;goal.y=3;goal.z=tall()?14:0;goal.r=homeR();goal.pol=homePol()}},
    wake:function(){idle=true}
   };
   if("ResizeObserver" in window)new ResizeObserver(resize).observe(stage);else window.addEventListener("resize",resize);
-  resize();goal.r=homeR();
+  resize();goal.r=homeR();goal.pol=homePol();if(tall()){goal.az=1.85;goal.x=5;goal.z=14;cam.az=1.45}  /* (5,14) is the island's visual centre */
 
   var ray=new T.Raycaster(),ndc=new T.Vector2(),ptrs={},downAt=null,moved=false,pinch=0;
   function pick(e){var r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(ndc,camera);
@@ -1285,7 +1288,8 @@ function startWorld(){
   function renderLoop(now){
     requestAnimationFrame(renderLoop);
     var t=(now-t0)/1000,dt=Math.min(.1,(now-lastT)/1000);lastT=now;
-    if(idle&&!reduced&&focused<0)goal.az+=dt*.035;
+    /* idle drift: wide screens turn slowly all the way round; tall screens only sway, so all six signs stay in view */
+    if(idle&&!reduced&&focused<0){if(tall())goal.az=1.85+.12*Math.sin(t*.25);else goal.az+=dt*.035}
     var k=reduced?1:.055;for(var n in goal)cam[n]+=(goal[n]-cam[n])*k;
     var sp=Math.sin(cam.pol);camera.position.set(cam.x+cam.r*sp*Math.sin(cam.az),cam.y+cam.r*Math.cos(cam.pol),cam.z+cam.r*sp*Math.cos(cam.az));camera.lookAt(cam.x,cam.y,cam.z);
     if(!reduced)for(var q=0;q<anim.length;q++)anim[q](t,dt);
@@ -1297,7 +1301,7 @@ function startWorld(){
   }
   if(reduced)for(var aq=0;aq<anim.length;aq++)anim[aq](3,0);
   requestAnimationFrame(renderLoop);
-  window.__world={sites:SITES.length,trees:trees.length,cam:cam};
+  window.__world={sites:SITES.length,trees:trees.length,cam:cam,goal:goal};
 }
 try{if(!window.THREE)throw new Error("3D library did not load");startWorld()}catch(err){app.classList.add("nogl");if(window.console)console.error(err)}
 })();
