@@ -725,7 +725,7 @@ var RENDER={
   st.appendChild(cvb);st.appendChild(tour);b.appendChild(st);
   b.appendChild(el("h3","level","Experience"));
   roles(b,true);   /* collapsible roles (Harel likes them), the latest one open; same text as the CV */
-  b.appendChild(el("h3","level","Projects"));b.appendChild(el("p","small","Built with Claude Code. Tap one to open it on the map."));
+  b.appendChild(el("h3","level","Projects"));b.appendChild(el("p","small","Tap one to open it on the map."));
   var pl=el("div","cv-list");CV_PROJECTS.forEach(function(p){var bt=el("button","cv-proj");bt.type="button";bt.setAttribute("data-track","about-proj:"+p[0]);
    bt.appendChild(el("b",null,p[1]));bt.appendChild(el("span",null,p[2]));bt.addEventListener("click",function(){openSite(siteBy[p[0]].i)});pl.appendChild(bt)});b.appendChild(pl);
   b.appendChild(el("h3","level","Education"));
