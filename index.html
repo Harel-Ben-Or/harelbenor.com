@@ -116,9 +116,9 @@ details dd{margin:0}
 .vid{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#000;margin:2px 0 6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);padding:2px 8px;border-radius:3px}
-.wip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 4px;padding:10px 12px;border:1.5px dashed var(--ink);background:repeating-linear-gradient(135deg,rgba(232,163,61,.16) 0 12px,transparent 12px 24px)}
-.wip b{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--card);padding:3px 8px;white-space:nowrap}
-.wip span{flex:1 1 200px;min-width:0}
+.wip-tag{display:inline-flex;align-items:center;gap:6px;margin-left:12px;padding:3px 9px 3px 6px;vertical-align:middle;font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;white-space:nowrap;color:var(--ink);background:#FBE9B8;border:1.5px dashed var(--ink)}
+.wip-tag svg{width:20px;height:20px;flex:none}
+.more-wisdom{margin:4px 0 0;font-family:var(--mono);font-size:.85rem;letter-spacing:.03em;color:var(--muted)}
 .lessons{list-style:none;counter-reset:ls;display:flex;flex-direction:column;gap:14px;padding:0;margin:0}
 .lessons li{counter-increment:ls;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;font-size:1.02rem;line-height:1.5;border-bottom:1px solid var(--line);padding-bottom:14px}
 .lessons li::before{content:counter(ls);font-family:var(--display);font-size:1.7rem;line-height:1;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -739,9 +739,12 @@ var RENDER={
  },
  /* Harel's own sentences: only spelling and grammar were fixed. Do not reword them. */
  product:function(b){
-  var wip=el("p","wip");wip.appendChild(el("b",null,"Under construction"));wip.appendChild(el("span",null,"This is not the full list. I keep adding to it as I go."));b.appendChild(wip);
+  /* a small hard-hat tag beside the title: the list is not finished */
+  var wip=el("span","wip-tag");wip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0z" fill="#F2B01E" stroke="#1D2A2E" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.2 8.3V13M13.8 8.3V13" stroke="#1D2A2E" stroke-width="1.4" stroke-linecap="round"/><rect x="2" y="16" width="20" height="3.2" rx="1.2" fill="#F2B01E" stroke="#1D2A2E" stroke-width="1.6"/></svg>';
+  wip.appendChild(document.createTextNode("Under construction"));$("p-title").appendChild(wip);
   b.appendChild(el("h3","level","Things I learned over the years"));
-  var ol=el("ol","lessons");LESSONS.forEach(function(t){ol.appendChild(el("li",null,t))});b.appendChild(ol)},
+  var ol=el("ol","lessons");LESSONS.forEach(function(t){ol.appendChild(el("li",null,t))});b.appendChild(ol);
+  b.appendChild(el("p","more-wisdom","More wisdom will be added shortly."))},
  campus:function(b){
   b.appendChild(block("Master's in Information Science","Bar-Ilan University, Information Technologies track, 2024 to 2026. GPA 93.6. Coursework: supervised and unsupervised ML, deep learning, LLMs and knowledge graphs, big data, SQL, Python, BI."));
   b.appendChild(block("B.A. Geography","Ben-Gurion University of the Negev, 2017 to 2019. Accelerated two-year track."));
