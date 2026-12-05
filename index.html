@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .place{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:0;border:0;background:transparent;padding:0;text-align:center}
 .place b{font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;padding:2px 9px;background:var(--card);border:1px solid var(--ink);color:var(--ink)}
 .place span{font-family:var(--mono);font-size:.66rem;white-space:nowrap;padding:1px 6px;background:var(--ink);color:var(--card)}
+.place.k-product span{background:var(--accent);color:var(--accent-ink)}   /* Product World's tag is pink; project tags stay dark */
 .place::after{content:"";width:1px;height:16px;background:var(--ink)}
 .place:hover b,.place.on b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
@@ -115,6 +116,9 @@ details dd{margin:0}
 .vid{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#000;margin:2px 0 6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);padding:2px 8px;border-radius:3px}
+.lessons{list-style:none;counter-reset:ls;display:flex;flex-direction:column;gap:14px;padding:0;margin:0}
+.lessons li{counter-increment:ls;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;font-size:1.02rem;line-height:1.5;border-bottom:1px solid var(--line);padding-bottom:14px}
+.lessons li::before{content:counter(ls);font-family:var(--display);font-size:1.7rem;line-height:1;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
 .intro{font-size:1.05rem;line-height:1.5;color:var(--ink);border-left:3px solid var(--accent);padding-left:12px}
 .small{font-size:.85rem;color:var(--muted)}
 .live-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 6px}
@@ -550,15 +554,23 @@ var FAQ=[
  ["Which roles fit him best?","Product roles where data is the product: data and AI platforms, geospatial, intelligence and defense tech, govtech, and cyber threat intelligence. He likes working closely with people and using data to find the insight."],
  ["When can he start?","He is completing 17 years of service. He is available as a civilian from January 2027 and is open to starting earlier for the right role."]
 ];
+var LESSONS=[
+ "I work with people, not machines. The faster I understand this, the better.",
+ "Most of the problems I solved over the years were listening problems. People tend to decide they are right before listening to the other side.",
+ "If you don't know why, you won't be able to navigate problems ahead. Make sure you and your team understand the main goal of the product.",
+ "There is a very fine line between over-planning and shipping on time. I tend to ship faster because I found that friction of users with the product makes your product better.",
+ "Data-driven decisions are crucial. But! Make sure you don't completely disregard people's \"gut feeling\".",
+ "Your insights are as good as the database you built. Make sure it supports your actual questions and not just data for having data."
+];
 /* places on the map, in tour order */
 var SITES=[
  {key:"base",name:"About",title:"About Harel",x:-6,z:42,h:1.300,az:.15,
   say:CV_SUMMARY},
- {key:"career",hide:true,name:"Career",title:"Four roles in seven years",x:-32,z:16,h:9.500,az:-.5,
-  say:"A research team, international strategy, wartime operations, then a data product. Open a role for the details."},
+ /* Product World replaces the hidden Career ridge (second on the route) and stands in the centre of the island; Earth Watch moved to the north-west shore */
+ {key:"product",kind:"Product",name:"Product World",title:"Product World",x:-4,z:-2,h:8.500,az:1.3},
  {key:"lookout",kind:"Computer vision",name:"Signature fraud detection",title:"Computer vision: Signature fraud detection",x:-30,z:-14,h:7.500,az:-.9,cat:["signatures"],
   say:"A neural network that compares handwritten signatures and flags the ones that look forged."},
- {key:"geo",kind:"GeoAI",name:"Earth Watch",title:"GeoAI: Earth Watch",x:-4,z:-2,h:8.500,az:.3,cat:["earthwatch"],
+ {key:"geo",kind:"GeoAI",name:"Earth Watch",title:"GeoAI: Earth Watch",x:-30,z:27,h:6.500,az:.3,cat:["earthwatch"],
   say:"Live maps from free public data: where new building may have started in Israel, what shops charge, and who can reach a cheap supermarket."},
  {key:"town",kind:"AI agents",name:"Research scout crew",title:"AI agents: Research scout crew",x:14,z:24,h:2.200,az:.5,cat:["scouts"],
   say:"Twelve AI scouts, a manager that merges their finds, and a checker that keeps them fresh."},
@@ -664,7 +676,7 @@ var RENDER={
  /* About follows the base CV, section by section (summary is the place's intro) */
  base:function(b){
   var st=el("div","contact-row"),cvb=el("button","btn primary","CV (PDF)");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);
-  var tour=el("button","btn","See the projects");tour.type="button";tour.setAttribute("data-track","about-go:projects");tour.addEventListener("click",function(){openSite(TOUR[1].i)});
+  var tour=el("button","btn","See the projects");tour.type="button";tour.setAttribute("data-track","about-go:projects");tour.addEventListener("click",function(){openSite(siteBy.lookout.i)});
   st.appendChild(cvb);st.appendChild(tour);b.appendChild(st);
   b.appendChild(el("h3","level","Experience"));
   roles(b,true);   /* collapsible roles (Harel likes them), the latest one open; same text as the CV */
@@ -678,7 +690,10 @@ var RENDER={
   CV_SKILLS.forEach(function(s){var d=el("div","cv-row");d.appendChild(el("b",null,s[0]));d.appendChild(el("span",null,s[1]));b.appendChild(d)});
   var ct=el("div","about-contact");ct.id="about-contact";ct.appendChild(el("h3","level","Contact"));RENDER.signal(ct);b.appendChild(ct);
  },
- career:function(b){roles(b,false);b.appendChild(el("p","label","Military work is described by type and impact only."))},
+ /* Harel's own sentences: only spelling and grammar were fixed. Do not reword them. */
+ product:function(b){
+  b.appendChild(el("h3","level","Things I learned over the years"));
+  var ol=el("ol","lessons");LESSONS.forEach(function(t){ol.appendChild(el("li",null,t))});b.appendChild(ol)},
  campus:function(b){
   b.appendChild(block("Master's in Information Science","Bar-Ilan University, Information Technologies track, 2024 to 2026. GPA 93.6. Coursework: supervised and unsupervised ML, deep learning, LLMs and knowledge graphs, big data, SQL, Python, BI."));
   b.appendChild(block("B.A. Geography","Ben-Gurion University of the Negev, 2017 to 2019. Accelerated two-year track."));
@@ -1052,13 +1067,19 @@ function startWorld(){
 
   /* Career Ridge */
   B=siteG[1];
-  add(cyl(1.25,1.6,4.6,12),M(STONE),0,2.3,0,B);add(cyl(1.55,1.55,.35,12),M(0xBDB5A3),0,4.75,0,B);
-  for(var cq=0;cq<8;cq++){var ca=cq*Math.PI/4;add(box(.5,.5,.4),M(STONE),Math.cos(ca)*1.4,5.15,Math.sin(ca)*1.4,B).rotation.y=-ca}
-  add(box(.5,.9,.1),M(DWOOD),0,.45,1.56,B);
-  var radar=new T.Group();radar.position.set(0,5.5,0);B.add(radar);add(cyl(.06,.06,.9,6),M(INKC),0,.45,0,radar);
-  var dishC=add(new T.SphereGeometry(.9,16,10,0,Math.PI*2,0,.9),M(0xF2EEE4,{side:T.DoubleSide}),0,1.1,.35,radar);dishC.rotation.x=-1.9;
-  [[3.4,1.2,0x1F6F8B],[5.6,2.6,0xD9A441],[7.6,4.4,0x3E7A4E],[2.2,-2.6,PINK]].forEach(function(f){var fx=f[0],fz=f[1];var fy=H(SITES[1].x+fx,SITES[1].z+fz)-SITES[1].h;var fg=new T.Group();fg.position.set(fx,fy,fz);B.add(fg);flag(fg,0,0,2.4,f[2])});
-  anim.push(function(t){radar.rotation.y=t*.8});
+  /* Product World: an outdoor whiteboard full of sticky notes (both sides, so it reads from any angle), a crossroads signpost for decisions, and two people talking */
+  B.scale.setScalar(1.35);   /* a little bigger than life, so the notes read from the phone's far view */
+  var wb=new T.Group();wb.rotation.y=1.5;B.add(wb);
+  [-2.5,2.5].forEach(function(xo){add(cyl(.09,.11,4.3,8),M(DWOOD),xo,2.15,0,wb);add(box(.2,.12,1.5),M(DWOOD),xo,.06,0,wb)});
+  add(box(5.3,3.1,.14),M(INKC),0,2.75,0,wb);add(box(5,2.8,.2),M(0xFBF8F0,{roughness:.35,emissive:0xFBF8F0,emissiveIntensity:.3}),0,2.75,0,wb);add(box(5.3,.1,.34),M(WOODC),0,1.2,0,wb);
+  var NOTE=[0xF7D154,0xF08AB0,0x7AD3C8,0xF4A259,0xA8D672,0x9FC5F8],nr=7;function nrand(){nr=(nr*9301+49297)%233280;return nr/233280}
+  [1,-1].forEach(function(side){for(var ny=0;ny<3;ny++)for(var nx=0;nx<6;nx++){if(nrand()<.14)continue;
+    var nc=NOTE[Math.floor(nrand()*NOTE.length)],n=add(box(.56,.56,.04),M(nc,{roughness:.6,emissive:nc,emissiveIntensity:.35}),-1.95+nx*.78+(nrand()-.5)*.14,3.62-ny*.84+(nrand()-.5)*.12,side*.115,wb);n.rotation.z=(nrand()-.5)*.3;n.castShadow=false}});
+  var sp=new T.Group();sp.position.set(-1.2,0,3.6);B.add(sp);add(cyl(.09,.11,4.4,8),M(DWOOD),0,2.2,0,sp);add(sph(.16),M(GOLD),0,4.45,0,sp);
+  [[3.75,.5,PINK],[3.1,2.6,0x1F6F8B],[2.45,-1.3,GOLD]].forEach(function(a){var ag=new T.Group();ag.position.y=a[0];ag.rotation.y=a[1];sp.add(ag);
+    add(box(1.5,.42,.08),M(a[2]),.85,0,0,ag);var tip=add(new T.CylinderGeometry(.3,.3,.08,3),M(a[2]),1.72,0,0,ag);tip.rotation.x=Math.PI/2;tip.rotation.z=-Math.PI/2});
+  var pw1=person(B,PINK),pw2=person(B,0x1F6F8B);pw1.scale.setScalar(2.2);pw2.scale.setScalar(2.2);pw1.position.set(2.2,0,-1.1);pw2.position.set(2.5,0,.6);pw1.rotation.y=.2;pw2.rotation.y=2.6;
+  anim.push(function(t){pw1.position.y=Math.abs(Math.sin(t*2.4))*.05;pw2.position.y=Math.abs(Math.sin(t*2.4+1.3))*.05});
 
   /* The Lookout: the assistant's own post */
   B=siteG[2];
@@ -1230,7 +1251,7 @@ function startWorld(){
     if(!T.GLTFLoader||!window.LANDMARKS_GLB)return;
     var bin=atob(window.LANDMARKS_GLB),u8=new Uint8Array(bin.length);for(var bi=0;bi<bin.length;bi++)u8[bi]=bin.charCodeAt(bi);
     new T.GLTFLoader().parse(u8.buffer,"",function(gl){
-      var MAP={base:0,ridge:1,lookout:2,observatory:3,town:4,port:5,playground:6,campus:7,kitchen:8,signal:9};
+      var MAP={base:0,lookout:2,   /* place 1 (Product World) keeps its own whiteboard model */observatory:3,town:4,port:5,playground:6,campus:7,kitchen:8,signal:9};
       var keep=[lh,beamP].concat(puffs,rings,folk.map(function(f){return f.g}));
       Object.keys(MAP).forEach(function(n){var o=gl.scene.getObjectByName("LM_"+n);if(!o)return;var g=siteG[MAP[n]];
         g.children.slice().forEach(function(c){if(keep.indexOf(c)<0)g.remove(c)});
@@ -1250,8 +1271,8 @@ function startWorld(){
     var a=t*.07;satG.position.set(Math.cos(a)*34,ALT+2,Math.sin(a)*34);satG.rotation.y=-a;foot.position.set(satG.position.x,Math.max(H(satG.position.x,satG.position.z),0)+.6,satG.position.z)});
 
   /* ---- place names ---- */
-  var places=SITES.map(function(s,i){var b=el("button","place");b.type="button";b.setAttribute("data-track","place:"+s.key);b.setAttribute("aria-label",s.full);if(s.kind)b.appendChild(el("span",null,s.kind));b.appendChild(el("b",null,s.name));if(s.hide)b.hidden=true;
-    b.addEventListener("click",function(){openSite(i)});placesBox.appendChild(b);return{b:b,pos:new T.Vector3(s.x,s.h+[5.5,8,8,7.5,4.5,8,8,6.5,5.5,10][i],s.z)}});
+  var places=SITES.map(function(s,i){var b=el("button","place k-"+s.key);b.type="button";b.setAttribute("data-track","place:"+s.key);b.setAttribute("aria-label",s.full);if(s.kind)b.appendChild(el("span",null,s.kind));b.appendChild(el("b",null,s.name));if(s.hide)b.hidden=true;
+    b.addEventListener("click",function(){openSite(i)});placesBox.appendChild(b);return{b:b,pos:new T.Vector3(s.x,s.h+[5.5,9.5,8,7.5,4.5,8,8,6.5,5.5,10][i],s.z)}});
 
   /* ---- camera ---- */
   var W=1,Hh=1,idle=true,focused=-1,cam={x:0,y:3,z:0,r:190,az:.9,pol:.8},goal={x:0,y:3,z:0,r:128,az:.45,pol:.98};
