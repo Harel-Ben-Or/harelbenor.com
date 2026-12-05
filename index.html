@@ -564,7 +564,7 @@ var LESSONS=[
 ];
 /* places on the map, in tour order */
 var SITES=[
- {key:"base",name:"About",title:"About Harel",x:-6,z:42,h:1.300,az:.15,
+ {key:"base",name:"About",title:"About me",x:-6,z:42,h:1.300,az:.15,
   say:CV_SUMMARY},
  /* Product World replaces the hidden Career ridge (second on the route) and stands in the centre of the island; Earth Watch moved to the north-west shore */
  {key:"product",kind:"Product",name:"Product World",title:"Product World",x:-4,z:-2,h:8.500,az:1.3},
@@ -707,7 +707,6 @@ var RENDER={
  },
  kitchen:function(b){FUN.forEach(function(f){b.appendChild(block(f[0],f[1]))})},
  signal:function(b){contactRow(b);
-  b.appendChild(el("p","label","Israel · Hebrew (native) · English (fluent) · available from January 2027"));
   b.appendChild(el("p","small","This site counts visits anonymously: which places are opened and which buttons are pressed. No cookies, no names, nothing you type."))}
 };
 
