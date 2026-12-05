@@ -176,6 +176,7 @@ details dd{margin:0}
 .vbox{position:absolute;inset:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;background:#0D1524;border:1px solid #33456A;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.18);opacity:0;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .viewer.in .vbox{transform:none;opacity:1}
 @media (prefers-reduced-motion: reduce){.vbox,.viewer{transition:none}}
+iframe.wait-vid{border:0}
 .wait-vid{flex:1;min-height:0;width:100%;background:#000;object-fit:contain}
 .wait-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;background:var(--card);border-top:1px solid var(--ink)}
 .wait-row p{margin:0;flex:1 1 220px;min-width:0}
@@ -442,7 +443,8 @@ var PROJECTS=[
   results:["Practised forgeries: 19.0% equal error rate with 1 reference, 16.6% with 3","Another person's signature: 5.1% equal error rate with 1 reference, 3.1% with 3","Measured on 74 validation people it never trained on; not yet scored on the test people","Clean scans only; phone photos are less accurate"],
   updated:"2026-11-29",
   link:"https://harel-ben-or-signature-check.hf.space",linkText:"Try it live",
-  linkNote:"The first open can take about a minute. Uploaded images are processed in memory and never stored or logged.",
+  space:"harel-ben-or/signature-check",waitSrc:"sig/sim.html",waitWhat:"the 3D simulation of the network",
+  linkNote:"If the app is asleep, the 3D simulation plays while it starts. Uploaded images are processed in memory and never stored or logged.",
   show:[{k:"poster",t:"Poster",s:"The project on one page",src:"sig/poster.html"},
         {k:"deck",t:"Presentation",s:"16 slides",src:"sig/slides.html"},
         {k:"sim",t:"3D simulation",s:"The real network",src:"sig/sim.html"}],
@@ -657,29 +659,31 @@ function spaceCheck(p){
     if(++n>60){clearInterval(SPACE_T[p.id]);SPACE_T[p.id]=0}}
   SPACE_T[p.id]=setInterval(ask,4000);ask()}
 function openWaiting(p,from){
-  var o=el("div","over viewer"),box=el("div","vbox"),bar=el("div","vbar"),v=document.createElement("video");
+  var o=el("div","over viewer"),box=el("div","vbox"),bar=el("div","vbar"),v=document.createElement(p.video?"video":"iframe"),name=p.video?"The live maps are":"The live app is";
   o.setAttribute("role","dialog");o.setAttribute("aria-label",p.title+" is starting");
   bar.appendChild(el("b",null,p.title));
   var x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Close");x.setAttribute("data-track","viewer-close");bar.appendChild(x);
-  v.className="wait-vid";v.src=p.video;v.poster=p.vposter;v.controls=true;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute("aria-label","Video tour of "+p.title+". "+p.vcap);
-  var row=el("div","wait-row"),msg=el("p"),dot=el("i","dot"),txt=el("span",null,"The live maps are starting. This can take about a minute. Meanwhile, here is the video tour.");
+  v.className="wait-vid";
+  if(p.video){v.src=p.video;v.poster=p.vposter;v.controls=true;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute("aria-label","Video tour of "+p.title+". "+p.vcap)}
+  else{v.src=p.waitSrc;v.title=p.waitWhat;v.setAttribute("allow","fullscreen")}
+  var row=el("div","wait-row"),msg=el("p"),dot=el("i","dot"),txt=el("span",null,name+" starting. This can take about a minute. Meanwhile, here is "+(p.waitWhat||"the video tour")+".");
   msg.setAttribute("role","status");msg.appendChild(dot);msg.appendChild(txt);row.appendChild(msg);
   var go=linkBtn(p.link,"Open anyway",null,"live-wait:"+p.id);row.appendChild(go);
   box.appendChild(bar);box.appendChild(v);box.appendChild(row);o.appendChild(box);
   document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add("in")});
-  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+  if(p.video){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
   spaceCheck(p);
   var t=setInterval(function(){if(SPACE[p.id]!=="RUNNING")return;clearInterval(t);
-    row.classList.add("ready");txt.textContent="The live maps are ready.";go.className="btn primary";go.firstChild.nodeValue=p.linkText+" ↗";go.setAttribute("data-track","live-ready:"+p.id);
+    row.classList.add("ready");txt.textContent=name+" ready.";go.className="btn primary";go.firstChild.nodeValue=p.linkText+" ↗";go.setAttribute("data-track","live-ready:"+p.id);
     track("click",{label:"Live app ready",button_id:"live-woke:"+p.id,project:p.id})},1000);
-  o._close=function(){clearInterval(t);v.pause();if(o.parentNode)document.body.removeChild(o);if(from)from.focus()};
+  o._close=function(){clearInterval(t);if(p.video)v.pause();if(o.parentNode)document.body.removeChild(o);if(from)from.focus()};
   x.addEventListener("click",o._close);o.addEventListener("click",function(e){if(e.target===o)o._close()});x.focus();
 }
 /* a project place: one goal sentence (the place's "say"), then the material as tiles. The depth lives in the poster, slides, simulation and live app. */
 function projectPage(b,p){
   if(!p)return;
   if(p.link){var lr=el("div","live-row"),lb=linkBtn(p.link,p.linkText,"primary","live:"+p.id);lr.appendChild(lb);
-    if(p.space&&p.video){spaceCheck(p);lb.addEventListener("click",function(e){if(SPACE[p.id]&&SPACE[p.id]!=="RUNNING"){e.preventDefault();openWaiting(p,lb)}})}
+    if(p.space&&(p.video||p.waitSrc)){spaceCheck(p);lb.addEventListener("click",function(e){if(SPACE[p.id]&&SPACE[p.id]!=="RUNNING"){e.preventDefault();openWaiting(p,lb)}})}
     if(p.linkNote)lr.appendChild(el("span","small",p.linkNote));b.appendChild(lr)}
   var items=(p.show||[]).slice();
   if(p.video)items.push({k:"video",t:p.vtitle||"Video tour",s:p.vshort||"",src:p.video,img:p.vposter});
