@@ -381,10 +381,10 @@ var ROLES=[
   "Managed a **multi-million-dollar** budget and **large-scale technical** projects.",
   "Led 6 teams (15 people) executing the strategy."]},
  {title:"Research & Analytics Team Lead",sub:"Northern Command, IDF | Aug 2019 - Aug 2021",pts:[
-  "Raised team output **~30%** with a **prioritization model** he initiated, adopted as **standing methodology**.",
+  "Raised team output **~30%** with a self-initiated **prioritization model**, adopted as **standing methodology**.",
   "Led a **10-person multidisciplinary team** of researchers and analysts."]}
 ];
-var CV_SUMMARY="Platform and data leader with 17 years in the IDF intelligence community, specializing in turning user needs into requirements, KPIs and priorities with engineering, implementation and product teams. A people-first leader who drives action through listening, respect and data. He builds AI products hands-on with Claude Code: multi-agent systems, GeoAI and computer vision. Focused on senior product roles in data and AI platforms.";
+var CV_SUMMARY="Platform and data leader with 17 years in the IDF intelligence community, specializing in turning user needs into requirements, KPIs and priorities with engineering, implementation and product teams. A people-first leader who drives action through listening, respect and data. Builds AI products hands-on with Claude Code: multi-agent systems, GeoAI and computer vision. Focused on senior product roles in data and AI platforms.";
 var CV_EDU=[["Master's in Information Science","Bar-Ilan University · GPA 93.6 · ML, deep learning, LLMs, big data, SQL, Python"],["B.A. Geography","Ben-Gurion University of the Negev · 2017 - 2019, accelerated track"]];
 var CV_SKILLS=[["Product","Roadmap, requirements, KPIs, prioritization, user research, stakeholder management, AI integration"],
  ["Data & AI","Claude Code (daily), multi-agent systems, MCP tools, applied ML, computer vision, SQL, Python, Power BI"],
@@ -680,7 +680,6 @@ var RENDER={
   st.appendChild(cvb);st.appendChild(tour);b.appendChild(st);
   b.appendChild(el("h3","level","Experience"));
   roles(b,true);   /* collapsible roles (Harel likes them), the latest one open; same text as the CV */
-  b.appendChild(el("p","label","Military work is described by type and impact only."));
   b.appendChild(el("h3","level","Projects"));b.appendChild(el("p","small","Built with Claude Code. Tap one to open it on the map."));
   var pl=el("div","cv-list");CV_PROJECTS.forEach(function(p){var bt=el("button","cv-proj");bt.type="button";bt.setAttribute("data-track","about-proj:"+p[0]);
    bt.appendChild(el("b",null,p[1]));bt.appendChild(el("span",null,p[2]));bt.addEventListener("click",function(){openSite(siteBy[p[0]].i)});pl.appendChild(bt)});b.appendChild(pl);
