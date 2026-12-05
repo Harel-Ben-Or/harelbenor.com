@@ -29,7 +29,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--sans); overfl
 .tabs button[aria-pressed="true"] { color: var(--fg); border-color: var(--amber); background: #1A2740; }
 .tabs button:focus-visible, .ctrl button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .card { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-  width: min(430px, calc(100% - 32px)); max-height: 46%; overflow-y: auto; background: var(--panel); border: 1px solid var(--line);
+  box-sizing: border-box; width: min(430px, calc(100% - 32px)); max-height: 46%; overflow-y: auto; background: var(--panel); border: 1px solid var(--line);
   border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; backdrop-filter: blur(6px); }
 .card .eyebrow { font: 500 11px var(--mono); letter-spacing: 1.6px; color: var(--amber); text-transform: uppercase; margin: 0; }
 .card h2 { font-size: 17px; font-weight: 600; margin: 0; text-wrap: balance; }
@@ -127,7 +127,7 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(C.bg, 18, 34);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxDistance = 30; controls.minDistance = 2;
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxDistance = 46; /* 30 clamped the pulled-back phone view and cut the row at both ends */ controls.minDistance = 2;
 scene.add(new THREE.AmbientLight(0xffffff, 0.65));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(-4, 8, 10); scene.add(sun);
 
@@ -477,6 +477,8 @@ function resize() {
   const cardH = document.querySelector('.card').getBoundingClientRect().height;
   camera.setViewOffset(w, h, 0, Math.min(cardH * 0.45, h * 0.2), w, h);
   camera.updateProjectionMatrix();
+  // On narrow screens the camera pulls back (see fit); move the fog back with it or the blocks fade out.
+  const fk = Math.min(5, Math.max(1, 1.9 / camera.aspect)); scene.fog.near = 18 * fk; scene.fog.far = 34 * fk;
 }
 addEventListener('resize', () => { resize(); const [p, t] = fit(currentView); camera.position.copy(p); controls.target.copy(t); });
 resize();
