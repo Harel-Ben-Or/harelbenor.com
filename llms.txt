@@ -23,7 +23,7 @@ Military work is described by type and impact only.
 
 ## Projects
 
-- [Multi-agent research system](https://www.harelbenor.com/scout-house/poster.html): 12 scheduled LLM agents with an orchestrator agent, deduplication, a source-verification rule and persistent agent memory, on a shared database.
+- [Multi-agent research system](https://www.harelbenor.com/scout-house/poster.html): 17 scheduled LLM agents: 12 domain search agents with one owner per company, an aggregator, a distributor, an orchestrator agent, a source-verification rule and persistent agent memory, on a shared database.
 - [Earth Watch (GeoAI)](https://www.harelbenor.com/earthwatch/poster.html): monthly change detection on Sentinel-2 satellite imagery; U-Net segmentation, PostGIS vectorization and a FastAPI + MapLibre map app. [Live maps](https://harel-ben-or-earth-watch.hf.space)
 - [Signature fraud detection (computer vision)](https://www.harelbenor.com/sig/poster.html): a triplet-loss Siamese network (ResNet-18, PyTorch) trained on 10 public datasets that scores signatures from genuine to forged; live app on ONNX Runtime, FastAPI and Docker. [Live app](https://harel-ben-or-signature-check.hf.space)
 - [Ship detection (computer vision)](https://www.harelbenor.com/ships/poster.html): YOLO oriented-box detectors fine-tuned on DOTA and HRSC2016 on cloud GPUs, plus a bow classifier for ship heading; validated against AIS tracks, 43 of 45 ships found.

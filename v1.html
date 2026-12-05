@@ -304,7 +304,7 @@ const c=btn('chip',null,()=>openArea(i));c.style.color=a.c;c.innerHTML='<i style
 const itL=[...Array(7)].map((_,j)=>{const b=btn('it','',()=>openItem(j));b.hidden=true;labels.append(b);return b});
 (function(){const v=$('#vit');v.append(el('div','lab','Vitals'));SPOTS.forEach(r=>{const d=el('div','stat');d.append(el('b',null,r[0]),el('span',null,r[1]));v.append(d)});
 v.append(el('div','lab','AI systems he designed'));const s=el('div','sys');
-[['23','named AI agents run as a game studio, with a QA gate','merge'],['12','scheduled AI scouts and a manager that merges their finds','scouts'],['1','village of AI staff, with real permission rules and approvals','village']].forEach(r=>{const b=btn(null,null,()=>openProj(r[2]));b.append(el('b',null,r[0]),el('span',null,r[1]));s.append(b)});
+[['23','named AI agents run as a game studio, with a QA gate','merge'],['12','scheduled AI domain search agents and a manager that merges their finds','scouts'],['1','village of AI staff, with real permission rules and approvals','village']].forEach(r=>{const b=btn(null,null,()=>openProj(r[2]));b.append(el('b',null,r[0]),el('span',null,r[1]));s.append(b)});
 v.append(s,el('div','lab','Available from January 2027'))})();
 $('#b-min').onclick=openMinute;$('#b-cv').onclick=openFacts;$('#t-prev').onclick=()=>openArea(sel-1);$('#t-next').onclick=()=>openArea(sel+1);
 document.addEventListener('keydown',e=>{const o=document.querySelector('.over');if(e.key==='Escape'&&o)o._close();

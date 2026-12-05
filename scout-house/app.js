@@ -1,18 +1,26 @@
-// Scout House: draws the room, the fifteen agents, their panels and the tracker.
+// Scout House: draws the room, the seventeen agents, their panels and the tracker.
 const LABEL = { ai: 'AI', cyber: 'Cyber', data: 'Data', defense: 'Defense', fintech: 'Fintech', gaming: 'Gaming',
   geospatial: 'Geospatial', govtech: 'GovTech', intelligence: 'Intelligence', medtech: 'Medtech', mobility: 'Mobility', retail: 'Retail' };
 
 // Names and looks come from the village roster. Persona lines are character flavour.
 const AGENTS = [
-  { id: 'rivka', name: 'Rivka', role: 'Job Manager', kind: 'manager', when: 'Every day at 11:15 (Israel time)',
-    does: 'Merges the twelve scouts\' finds, removes duplicates, tags roles shared by several industries and writes one daily report.',
+  { id: 'rivka', name: 'Rivka', role: 'Manager', kind: 'manager', when: 'Every day when the last domain search agent finishes, 10:00 at the latest (Israel time)',
+    does: 'Opens the company\'s official page for the day\'s leads and unconfirmed finds, merges the twelve agents\' finds, removes duplicates, rates the roles and writes one daily report.',
     persona: 'Clipboard in hand, patient with everything except a duplicate.' },
-  { id: 'tamar', name: 'Tamar', role: 'Tracker Checker', kind: 'checker', when: 'Every day, after the report',
+  { id: 'tamar', name: 'Tamar', role: 'Job checker', kind: 'checker', when: 'Every day, after the report',
     does: 'Re-reads every open posting on the company\'s own site and closes the ones that are gone. When unsure she asks instead of guessing.',
     persona: 'Carries a magnifying glass and does not take a posting\'s word for it.' },
-  { id: 'avi', name: 'Avi', role: 'Inbox Watcher', kind: 'inbox', when: 'Every day at 10:00 and 22:00 (Israel time)',
-    does: 'Reads job-alert emails and hands possible leads to the manager. What he reads is private, so nothing from it is shown here.',
+  { id: 'avi', name: 'Avi', role: 'Email checker', kind: 'inbox', when: 'Every day at 08:00 (Israel time)',
+    does: 'Reads the inbox once a day, updates the status of jobs in the database, and passes new leads to the distributor. What he reads is private, so nothing from it is shown here.',
     persona: 'Cheerful, punctual, and says nothing about what is in the mail.' },
+  { id: 'noa', name: 'Noa', role: 'Aggregator checker', kind: 'helper', when: 'Every morning, started by the manager',
+    does: 'Checks the job sites once for all twelve domains, so twelve agents do not each run the same searches. She only points: a posting counts for nothing until it is seen on the company\'s official page.',
+    persona: 'Binoculars round her neck and a stack of newspapers under her arm. She reads everything and believes none of it yet.',
+    facts: [['1 run', 'instead of twelve agents searching the same sites'], ['45', 'searches at most per run'], ['0', 'postings logged without an official page']] },
+  { id: 'ziv', name: 'Ziv', role: 'Distributor', kind: 'helper', when: 'Every morning, after Noa',
+    does: 'Looks up every new company in the database. If nobody owns it, gives it exactly one owning domain search agent: one whose domain it fits, and among those the one with the fewest companies. A company that has an owner never gets a second one.',
+    persona: 'Sorting vest, a tray of envelopes, and one rule: one company, one desk.',
+    facts: [['1,853', 'companies, each with one owner'], ['3,341', 'watchlist entries before, counting repeats'], ['1', 'owner per company, never two']] },
   { id: 'maya', name: 'Maya', domain: 'ai', persona: 'Violet streak, white hoodie, and little patience for a role that is machine-learning engineering in disguise.' },
   { id: 'gal', name: 'Gal', domain: 'data', persona: 'Round glasses, burgundy cardigan, and a soft spot for a well-kept data catalogue.' },
   { id: 'itai', name: 'Itai', domain: 'cyber', persona: 'Black hoodie, green-tinted glasses, and a habit of reading a careers page twice.' },
@@ -27,19 +35,21 @@ const AGENTS = [
   { id: 'ido', name: 'Ido', domain: 'gaming', persona: 'Blue hair, headset, and firm opinions on which studios are really hiring.' },
 ];
 for (const a of AGENTS) if (a.domain) {
-  a.kind = 'scout'; a.role = LABEL[a.domain] + ' scout'; a.when = 'Every day at 08:00 (Israel time)';
-  a.does = `Covers ${LABEL[a.domain]} companies in Israel: reads the news first, sweeps a watchlist of careers pages, runs searches, and writes down what was learned for the next run.`;
+  a.kind = 'scout'; a.role = LABEL[a.domain] + ' domain search agent'; a.when = 'Every day at 08:00 (Israel time)';
+  a.does = `Covers ${LABEL[a.domain]} companies in Israel: reads the news first, then checks the careers pages of the companies this agent owns, and writes down what was learned for the next run. No other agent checks the same company.`;
 }
 const byId = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
 
 // ---- room layout (704 x 528, one unit = one art pixel) ----------------------
-const W = 704, H = 584, WALL = 168;
+const W = 704, H = 678, WALL = 168;
 const SEATS = [];                       // { id, cx (centre of the person), deskX, deskY, boss }
 SEATS.push({ id: 'tamar', cx: 44, deskX: 70, deskY: 204 });
 SEATS.push({ id: 'rivka', cx: 268, deskX: 300, deskY: 204, boss: true });
 SEATS.push({ id: 'avi', cx: 548, deskX: 574, deskY: 204 });
+SEATS.push({ id: 'noa', cx: 216, deskX: 242, deskY: 308 });
+SEATS.push({ id: 'ziv', cx: 388, deskX: 414, deskY: 308 });
 const ROWS = [['maya', 'gal', 'itai', 'omer'], ['yoav', 'dana', 'eitan', 'roni'], ['yael', 'shira', 'lior', 'ido']];
-ROWS.forEach((row, r) => row.forEach((id, c) => SEATS.push({ id, cx: 44 + c * 172, deskX: 70 + c * 172, deskY: 308 + r * 94 })));
+ROWS.forEach((row, r) => row.forEach((id, c) => SEATS.push({ id, cx: 44 + c * 172, deskX: 70 + c * 172, deskY: 402 + r * 94 })));
 
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('missing ' + src)); i.src = src; });
 const fmt = (n) => (n == null ? 'not logged' : n.toLocaleString('en-US'));
@@ -49,7 +59,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 
 // The first frame of each sheet faces the camera. Frame sizes differ per character,
 // so read the size from the sheet (8 columns) and trim the empty margin.
-const FRAME_H = { rivka: 112, tamar: 104, avi: 96, yael: 104, omer: 88, shira: 92, eitan: 104, maya: 104, itai: 104, roni: 112, gal: 112, lior: 100, yoav: 108, dana: 96, ido: 96 };
+const FRAME_H = { rivka: 112, tamar: 104, avi: 96, yael: 104, omer: 88, shira: 92, eitan: 104, maya: 104, itai: 104, roni: 112, gal: 112, lior: 100, yoav: 108, dana: 96, ido: 96, noa: 64, ziv: 64 };
 function cutSprite(sheet, id) {
   const fw = sheet.width / 8, fh = FRAME_H[id];
   const c = document.createElement('canvas'); c.width = fw; c.height = fh;
@@ -131,7 +141,7 @@ function placePeople(snap, sprites, last) {
     b.style.top = s.deskY + 62 - sp.height + 'px';
     const c = copyOf(sp, 1); c.style.animationDelay = -(s.cx % 7) * 0.3 + 's';
     b.append(c);
-    const tag = el('span', 'tag', a.name + ' '); tag.append(el('small', null, a.domain ? LABEL[a.domain] : a.role.split(' ').pop())); b.append(tag);
+    const tag = el('span', 'tag', a.name + ' '); tag.append(el('small', null, a.domain ? LABEL[a.domain] : (a.role === 'Aggregator checker' ? 'Aggregator' : a.role))); b.append(tag);
     if (a.domain) {
       const d = snap.scouts[a.domain].days.find((x) => x.date === last.date);
       if (d && d.verified) b.append(el('span', 'bubble', '+' + d.verified));
@@ -216,7 +226,7 @@ function openAgent(a, snap, sprites) {
     const ul = el('ul', 'finds');
     for (const r of mine.slice(0, 6)) ul.append(findItem(r));
     body.append(ul);
-    body.append(el('p', 'muted', snap.rolesAreExamples ? 'These rows are invented examples. The real finds are private; the numbers above are real.' : 'A role tagged with several industries appears under each of them.'));
+    body.append(el('p', 'muted', snap.rolesAreExamples ? 'These rows are invented examples. The real finds are private; the numbers above are real.' : 'A role tagged with several domains appears under each of them.'));
     if (mine.length > 6 || snap.rolesAreExamples) { const b = el('button', 'btn', snap.rolesAreExamples ? 'Open the tracker' : `See all ${mine.length} in the tracker`); b.type = 'button'; b.onclick = () => { document.getElementById('agent').close(); openTracker(a.domain); }; body.append(b); }
   } else if (a.kind === 'manager') {
     body.append(el('h3', null, `Latest report, ${day(last.date)}`));
@@ -227,6 +237,9 @@ function openAgent(a, snap, sprites) {
   } else if (a.kind === 'checker') {
     body.append(el('h3', null, `Latest check, ${day(last.date)}`));
     fact(fmt(last.rechecked), 'postings re-read'); fact(fmt(last.closed), 'closed as gone'); fact(fmt(last.stillOpen), 'confirmed still open');
+    body.append(facts);
+  } else if (a.facts) {
+    for (const [n, t] of a.facts) fact(n, t);
     body.append(facts);
   } else {
     body.append(el('p', 'muted', 'No numbers are shown for the inbox.'));

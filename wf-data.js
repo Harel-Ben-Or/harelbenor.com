@@ -87,8 +87,8 @@ var WF={
   [5,"It runs on my own computer, with phone access on the home network behind a password and a lockout. After using it I changed the rules and re-ran past tasks on the new rules."]
  ],
  scouts:[
-  [2,"Each scout has its own playbook for its domain, plus a list of what it already reported, so nothing comes back as new twice. The playbooks are versioned: the scout is on version 8, the manager on version 7."],
-  [3,"Twelve domain scouts run every day. A manager merges their finds, removes duplicates and tags shared items with every domain. Token use and searches are logged per scout. When unsure, the checker asks instead of guessing."],
+  [2,"Each domain search agent has its own playbook for its domain, plus a list of what it already reported, so nothing comes back as new twice. The playbooks are versioned."],
+  [3,"Twelve domain search agents run every day, and every company has exactly one owner among them. A distributor gives each new company its owner, a manager merges the finds and removes duplicates, and token use and searches are logged per agent. When unsure, the job checker asks instead of guessing."],
   [4,"Verification rule: a find counts only if it appears on the company's official page. In one run: 20 new finds, 14 verified and 6 marked unverified until checked."],
   [5,"Running daily since October, with the rules tightened version by version."]
  ],
