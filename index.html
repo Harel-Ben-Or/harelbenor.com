@@ -116,6 +116,9 @@ details dd{margin:0}
 .vid{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#000;margin:2px 0 6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);padding:2px 8px;border-radius:3px}
+.wip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 4px;padding:10px 12px;border:1.5px dashed var(--ink);background:repeating-linear-gradient(135deg,rgba(232,163,61,.16) 0 12px,transparent 12px 24px)}
+.wip b{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--card);padding:3px 8px;white-space:nowrap}
+.wip span{flex:1 1 200px;min-width:0}
 .lessons{list-style:none;counter-reset:ls;display:flex;flex-direction:column;gap:14px;padding:0;margin:0}
 .lessons li{counter-increment:ls;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;font-size:1.02rem;line-height:1.5;border-bottom:1px solid var(--line);padding-bottom:14px}
 .lessons li::before{content:counter(ls);font-family:var(--display);font-size:1.7rem;line-height:1;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -736,6 +739,7 @@ var RENDER={
  },
  /* Harel's own sentences: only spelling and grammar were fixed. Do not reword them. */
  product:function(b){
+  var wip=el("p","wip");wip.appendChild(el("b",null,"Under construction"));wip.appendChild(el("span",null,"This is not the full list. I keep adding to it as I go."));b.appendChild(wip);
   b.appendChild(el("h3","level","Things I learned over the years"));
   var ol=el("ol","lessons");LESSONS.forEach(function(t){ol.appendChild(el("li",null,t))});b.appendChild(ol)},
  campus:function(b){
