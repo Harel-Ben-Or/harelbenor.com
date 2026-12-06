@@ -54,6 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cartouche p{font-family:var(--display);font-size:1.05rem;color:var(--accent);font-weight:500}
 .tools{position:absolute;top:14px;right:max(14px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .tools .btn{font-size:.88rem;padding:6px 12px}
+.dl-ic{width:1em;height:1em;vertical-align:-.14em;margin-right:5px}
 .ask{position:absolute;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ink);border-radius:999px;padding:5px 16px 5px 5px;font-weight:500}
 .ask svg{width:38px;height:38px}
 .scale{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none;text-align:right}
@@ -249,6 +250,7 @@ summary .live{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text
 @media (max-width:760px){
   #app.open .cartouche,#app.open .tools,#app.open .ask,#app.open .scale{display:none}
   .tools{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:auto;left:max(14px,env(safe-area-inset-left,0px));justify-content:flex-start}
+  .tools{gap:6px}.tools .btn{padding:6px 9px;font-size:.82rem;white-space:nowrap}
   .scale{display:none}
   .place span{font-size:.56rem;padding:0 5px}
   .place b{font-size:.78rem;padding:1px 6px}
@@ -267,7 +269,8 @@ summary .live{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text
     <div class="cartouche"><img class="me" src="shots/harel.jpg" alt="Harel Ben Or" width="64" height="64"><div class="who"><h1>Harel Ben Or</h1><p>Product Manager &middot; Geospatial Domain Lead &middot; Data &amp; AI Platforms</p></div></div>
     <div class="tools">
       <button class="btn primary" id="t-tour" type="button">Start the tour</button>
-      <button class="btn" id="t-facts" type="button">CV</button>
+      <button class="btn" id="t-projects" type="button">Projects</button>
+      <button class="btn" id="t-facts" type="button" aria-label="Download the CV (PDF)"><svg class="dl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.500 7 8 10.500 11.500 7M3 13.500h10" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>CV</button>
       <button class="btn" id="t-contact" type="button">Contact</button>
     </div>
     <div class="scale"><i></i><span class="label">Tap a place to open it &middot; drag to turn</span></div>
@@ -725,12 +728,12 @@ function faq(b){var l=el("div","list");FAQ.forEach(function(f){var d=el("details
 var RENDER={
  /* About follows the base CV, section by section (summary is the place's intro) */
  base:function(b){
-  var st=el("div","contact-row"),cvb=el("button","btn primary","CV (PDF)");cvb.type="button";cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);
+  var st=el("div","contact-row"),cvb=el("button","btn primary");cvb.innerHTML=DL_IC;cvb.appendChild(document.createTextNode("CV (PDF)"));cvb.type="button";cvb.setAttribute("aria-label","Download the CV (PDF)");cvb.setAttribute("data-track","about-cv");cvb.addEventListener("click",openFacts);
   var tour=el("button","btn","See the projects");tour.type="button";tour.setAttribute("data-track","about-go:projects");tour.addEventListener("click",function(){openSite(siteBy.lookout.i)});
   st.appendChild(cvb);st.appendChild(tour);b.appendChild(st);
   b.appendChild(el("h3","level","Experience"));
   roles(b,true);   /* collapsible roles (Harel likes them), the latest one open; same text as the CV */
-  b.appendChild(el("h3","level","Projects"));b.appendChild(el("p","small","Tap one to open it on the map."));
+  var ph=el("h3","level","Projects");ph.id="about-projects";b.appendChild(ph);b.appendChild(el("p","small","Tap one to open it on the map."));
   var pl=el("div","cv-list");CV_PROJECTS.forEach(function(p){var bt=el("button","cv-proj");bt.type="button";bt.setAttribute("data-track","about-proj:"+p[0]);
    bt.appendChild(el("b",null,p[1]));bt.appendChild(el("span",null,p[2]));bt.addEventListener("click",function(){openSite(siteBy[p[0]].i)});pl.appendChild(bt)});b.appendChild(pl);
   b.appendChild(el("h3","level","Education"));
@@ -778,13 +781,17 @@ function openSite(i,projId){
   $("p-next").textContent=next?"Next: "+next.name+" ›":"Back to the island";$("p-next").onclick=function(){if(next)openSite(next.i);else closePanel()};
   if(world)world.focus(i);
 }
-/* the CV buttons open the real base CV (PDF). Phones get it in a new tab, because Android browsers don't show a PDF inside a page frame. */
-var CV_PDF="cv/Harel-Ben-Or-CV.pdf";
-function openFacts(e){
-  var from=e&&e.currentTarget,phone=matchMedia("(max-width:760px),(pointer:coarse)").matches;
-  if(phone&&INAPP){location.href=CV_PDF;return}
-  if(phone){var w=window.open(CV_PDF,"_blank","noopener");if(!w)location.href=CV_PDF;return}
-  openViewer(CV_PDF,"CV",from);
+/* the CV buttons download the real base CV (PDF). Inside an app's built-in browser (LinkedIn, WhatsApp…) a download link does nothing, so there the PDF opens instead. */
+var CV_PDF="cv/Harel-Ben-Or-CV.pdf",DL_IC='<svg class="dl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.500 7 8 10.500 11.500 7M3 13.500h10" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function openFacts(){
+  if(INAPP){location.href=CV_PDF;return}
+  var a=document.createElement("a");a.href=CV_PDF;a.download="Harel-Ben-Or-CV.pdf";a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
+}
+/* the Projects button: open About and bring its project list into view */
+function openProjects(){
+  openSite(siteBy.base.i);
+  function go(){var b=$("p-body"),h=$("about-projects");if(b&&h&&current==="base")b.scrollTop+=h.getBoundingClientRect().top-b.getBoundingClientRect().top-8}
+  [60,450,900].forEach(function(ms){setTimeout(go,ms)});
 }
 function openFactsPanel(){
   current="facts";showPanel("CV on one page","Harel Ben Or");
@@ -872,7 +879,7 @@ function openMinute(){
 }
 $("p-close").addEventListener("click",closePanel);
 $("t-tour").addEventListener("click",function(){openSite(0)});
-$("t-facts").addEventListener("click",openFacts);
+$("t-facts").addEventListener("click",openFacts);$("t-projects").addEventListener("click",openProjects);
 $("t-contact").addEventListener("click",function(){openSite(siteBy.base.i);setTimeout(function(){var c=$("about-contact");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"})},60)});
 document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;var o=document.querySelector(".over");if(o){if(o._close)o._close();else document.body.removeChild(o)}else if(current)closePanel()});
 TOUR.forEach(function(s){var b=el("button","btn",s.full);b.type="button";b.setAttribute("data-track","place:"+s.key);b.addEventListener("click",function(){openSite(s.i)});$("fallback").appendChild(b)});
