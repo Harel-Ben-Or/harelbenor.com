@@ -222,7 +222,7 @@ function over(node,onclose){const o=el('div','over');o.append(node);o._close=()=
 function copy(text,b){const t=b.textContent;try{navigator.clipboard.writeText(text).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent=t,1600)},()=>{})}catch(e){}}
 function spots(){const s=el('div','spots');SPOTS.forEach(r=>{const d=el('div','spot');d.append(el('b',null,r[0]),el('span',null,r[1]));s.append(d)});return s}
 function roles(open){const l=el('div','list');ROLES.forEach((r,i)=>{const d=det(r.title,r.sub,i);if(open&&!i)d.open=true;const u=el('ul');r.pts.forEach(p=>u.append(el('li',null,p)));d.append(u);l.append(d)});return l}
-function contact(){const f=document.createDocumentFragment(),ad=el('span','addr','Baleshbenor1990@gmail.com'),r=el('div','row'),cp=btn('btn pri','Copy my email',()=>copy(ad.textContent,cp)),a=el('a','btn','LinkedIn');
+function contact(){const f=document.createDocumentFragment(),ad=el('span','addr','harelbenor1@gmail.com'),r=el('div','row'),cp=btn('btn pri','Copy my email',()=>copy(ad.textContent,cp)),a=el('a','btn','LinkedIn');
 a.href='https://www.linkedin.com/in/harel-ben-or-1b911a243';a.target='_blank';a.rel='noopener';ad.dataset.i=0;a.dataset.i=1;r.append(cp,a);f.append(ad,r);return f}
 function faqList(skip){const l=el('div','list');FAQ.forEach((f,i)=>{if(i===skip)return;const d=det(f[0]),c=el('div','in');c.append(el('p',null,f[1]));d.append(c);l.append(d)});return l}
 

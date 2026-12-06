@@ -14,10 +14,11 @@ How the projects were made: Harel chose the problems, the data and the rules, an
 
 ## Experience (Unit 9900 and Northern Command, IDF)
 
-- Head of Geospatial Data Product & Domain Lead (2023 - present): owned the product roadmap for the organization's core data platform; scaled area coverage ~10x by bringing computer vision and AI into core analyst workflows; turned operational user needs into prioritized features with engineering, implementation and product teams; defined user and platform KPIs; designed the data model end to end (ontology, schema, storage, dashboards); wrote geospatial standards adopted by ~500 analysts; led the core analyst training program (~200 trainees a year).
-- Head of Analysis Operations (Oct 2023 - early 2024): managed 7 team leaders (over 60 analysts).
-- Head of International Partnerships & Strategy (2021 - 2023): owned the partnership strategy and roadmap, negotiated terms with international partners, managed a multi-million-dollar budget, led 6 teams.
-- Research & Analytics Team Lead, Northern Command (2019 - 2021): raised team output ~30% with a prioritization model he initiated, adopted as standing methodology.
+- Head of Geospatial Data Product & Domain Lead (Mar 2024 - Oct 2026): owned the product roadmap for the organization's core data platform; scaled area coverage ~10x by bringing computer vision and AI into core analyst workflows; turned operational user needs into prioritized features with engineering, implementation and product teams; defined user and platform KPIs; designed the data model end to end (ontology, schema, storage, dashboards); wrote geospatial standards adopted by ~500 analysts; led the core analyst training program (~200 trainees a year).
+- Head of Analysis Operations (Oct 2023 - Mar 2024): managed 7 team leaders (over 60 analysts) in a fast-paced environment; combined 10+ sources (satellite, airborne, drone, maps, open source, partner agencies) into one workflow; raised output ~40% by optimizing the analysis process with technical teams.
+- Head of International Partnerships & Strategy (Aug 2021 - Oct 2023): owned the partnership strategy and roadmap, negotiated terms with international partners, managed a multi-million-dollar budget, led 6 teams.
+- Research & Analytics Team Lead, Northern Command (Aug 2019 - Aug 2021): raised team output ~30% with a prioritization model he initiated, adopted as standing methodology.
+- Geospatial Analysis Team Leader (Dec 2009 - Aug 2019): led 5 different geospatial analysis teams over ten years.
 
 Military work is described by type and impact only.
 
@@ -31,7 +32,7 @@ Military work is described by type and impact only.
 
 ## Education
 
-- Master's in Information Science, Bar-Ilan University (GPA 93.6): ML, deep learning, LLMs, big data, SQL, Python
+- Master's in Information Science, Bar-Ilan University, 2024 - 2026 (GPA 93.6): ML, deep learning, LLMs, big data, SQL, Python
 - B.A. Geography, Ben-Gurion University of the Negev
 
 ## Skills
@@ -44,7 +45,7 @@ Military work is described by type and impact only.
 
 ## Contact
 
-- Email: Baleshbenor1990@gmail.com
+- Email: harelbenor1@gmail.com
 - Site: https://www.harelbenor.com
 
 Visits to this site, automated ones included, are counted anonymously (page, time, declared user agent, network owner; never the raw IP address).

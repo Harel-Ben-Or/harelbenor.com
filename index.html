@@ -371,8 +371,8 @@ var BOT='<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l
 
 /* ================= content (third person: the assistant speaks about Harel) ================= */
 var ROLES=[
- /* same text as the base CV (2026-12-03); **x** marks the words the CV sets in bold */
- {title:"Head of Geospatial Data Product & Domain Lead",sub:"Unit 9900, IDF | 2023 - Present",pts:[
+ /* same text as the base CV (2026-12-06); **x** marks the words the CV sets in bold */
+ {title:"Head of Geospatial Data Product & Domain Lead",sub:"Unit 9900 (geospatial intelligence), IDF | Mar 2024 - Oct 2026",pts:[
   "Owned the **product roadmap** for the organization's core data platform, used daily by hundreds of analysts.",
   "Scaled area coverage **~10x** by driving **computer vision & AI** into core analyst workflows.",
   "Turned **operational user needs** into **prioritized features** with engineering, implementation and product teams.",
@@ -380,21 +380,23 @@ var ROLES=[
   "Designed the **data model end to end**: ontology, schema, storage and dashboards.",
   "**Subject-matter lead** for geospatial intelligence; wrote standards adopted by **~500 analysts**.",
   "Led the core **analyst training program** (~200 trainees a year) with a 10-person team."]},
- {title:"Head of Analysis Operations",sub:"Unit 9900, IDF | Oct 2023 - early 2024",pts:[
-  "**Managed 7 team leaders** (over 60 analysts).",
-  "Sustained uninterrupted intelligence output in a **fast-paced environment**.",
-  "Improved daily workflows and user experience with technical teams."]},
- {title:"Head of International Partnerships & Strategy",sub:"Unit 9900, IDF | Aug 2021 - 2023",pts:[
+ {title:"Head of Analysis Operations",sub:"Unit 9900, IDF | Oct 2023 - Mar 2024",pts:[
+  "**Managed 7 team leaders** (over 60 analysts) in a **fast-paced environment**.",
+  "Combined **10+ sources** (satellite, airborne, drone, maps, open source, partner agencies) into **one workflow**.",
+  "Raised output **~40%** by optimizing the analysis process with technical teams."]},
+ {title:"Head of International Partnerships & Strategy",sub:"Unit 9900, IDF | Aug 2021 - Oct 2023",pts:[
   "Owned the **international partnership strategy** and roadmap for the organization.",
   "**Negotiated** engagement terms with multiple international partners.",
   "Managed a **multi-million-dollar** budget and **large-scale technical** projects.",
   "Led 6 teams (15 people) executing the strategy."]},
  {title:"Research & Analytics Team Lead",sub:"Northern Command, IDF | Aug 2019 - Aug 2021",pts:[
   "Raised team output **~30%** with a self-initiated **prioritization model**, adopted as **standing methodology**.",
-  "Led a **10-person multidisciplinary team** of researchers and analysts."]}
+  "Led a **10-person multidisciplinary team** of researchers and analysts."]},
+ {title:"Geospatial Analysis Team Leader",sub:"Unit 9900, IDF | Dec 2009 - Aug 2019",pts:[
+  "Led **5 different geospatial analysis teams** over ten years."]}
 ];
 var CV_SUMMARY="Platform and data leader with 17 years in the IDF intelligence community, specializing in turning user needs into requirements, KPIs and priorities with engineering, implementation and product teams. A people-first leader who drives action through listening, respect and data. Builds AI products hands-on with Claude Code: multi-agent systems, GeoAI and computer vision. Focused on senior product roles in data and AI platforms.";
-var CV_EDU=[["Master's in Information Science","Bar-Ilan University · GPA 93.6 · ML, deep learning, LLMs, big data, SQL, Python"],["B.A. Geography","Ben-Gurion University of the Negev · 2017 - 2019, accelerated track"]];
+var CV_EDU=[["Master's in Information Science","Bar-Ilan University · 2024 - 2026 · GPA 93.6 · ML, deep learning, LLMs, big data, SQL, Python"],["B.A. Geography","Ben-Gurion University of the Negev · 2017 - 2019, accelerated track"]];
 var CV_SKILLS=[["Product","Roadmap, requirements, KPIs, prioritization, user research, stakeholder management, AI integration"],
  ["Data & AI","Claude Code (daily), multi-agent systems, MCP tools, applied ML, computer vision, SQL, Python, Power BI"],
  ["Geospatial","ArcGIS Pro, GEOINT methodology, satellite imagery (Sentinel-2), PostGIS, MapLibre"],
@@ -712,7 +714,7 @@ function roles(b,openFirst){var l=el("div","list");
   ROLES.forEach(function(r,i){var d=el("details");if(openFirst&&i===0)d.open=true;var s=el("summary");s.appendChild(el("h3",null,r.title));s.appendChild(el("span",null,r.sub));d.appendChild(s);var ul=el("ul");r.pts.forEach(function(p){ul.appendChild(rich("li",p))});d.appendChild(ul);l.appendChild(d)});b.appendChild(l)}
 function contactRow(b){
   /* tapping the address opens a new email in the visitor's own mail app (Gmail, Outlook, Apple Mail…) */
-  var ad=el("a","addr","Baleshbenor1990@gmail.com");ad.href="mailto:Baleshbenor1990@gmail.com?subject="+encodeURIComponent("Hello from your portfolio");ad.setAttribute("data-track","email-link");b.appendChild(ad);
+  var ad=el("a","addr","harelbenor1@gmail.com");ad.href="mailto:harelbenor1@gmail.com?subject="+encodeURIComponent("Hello from your portfolio");ad.setAttribute("data-track","email-link");b.appendChild(ad);
   var r2=el("div","contact-row"),cp=el("button","btn primary","Copy email");cp.type="button";cp.setAttribute("data-track","copy-email");cp.addEventListener("click",function(){copyText(ad.textContent,cp,"Copy email")});
   var a=linkBtn("https://www.linkedin.com/in/harel-ben-or-1b911a243","LinkedIn",null,"linkedin");
   /* WhatsApp: opens a chat with Harel's phone (050-7636166, international 972507636166) with a short greeting filled in */
