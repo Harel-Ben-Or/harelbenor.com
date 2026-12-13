@@ -174,12 +174,17 @@ details dd{margin:0}
 @keyframes scan{to{left:105%}}
 @keyframes blinkdot{0%,100%{opacity:.25}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.paper,.deck,.screen,.shadow,.scan,.dot{animation:none!important}}
-/* full-screen viewer */
-.viewer{padding:0;background:rgba(13,21,36,0);transition:background .3s;place-items:stretch}
-.viewer.in{background:rgba(13,21,36,.82)}
-.vbox{position:absolute;inset:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;background:#0D1524;border:1px solid #33456A;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.18);opacity:0;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .25s}
+/* viewer: a window over the map. The map stays visible and blurred behind it; a click outside closes it. */
+.viewer{padding:0;background:rgba(13,21,36,0);transition:background .3s,backdrop-filter .3s;place-items:stretch;cursor:zoom-out}
+.viewer.in{background:rgba(13,21,36,.42);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.vbox{cursor:auto;position:absolute;inset:max(6vh,env(safe-area-inset-top,0px)) 0 max(6vh,env(safe-area-inset-bottom,0px));margin-inline:auto;width:min(1200px,100% - 18vw);display:flex;flex-direction:column;background:#0D1524;border:1px solid #33456A;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.18);opacity:0;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .viewer.in .vbox{transform:none;opacity:1}
+@media (max-width:700px){.vbox{inset:max(44px,env(safe-area-inset-top,0px)) 0 max(22px,env(safe-area-inset-bottom,0px));width:calc(100% - 20px)}}
 @media (prefers-reduced-motion: reduce){.vbox,.viewer{transition:none}}
+/* native View Transitions: the tile grows into the window and shrinks back. Browsers without it use the scale fallback above. */
+.viewer.vt,.viewer.vt .vbox{transition:none}
+::view-transition-group(viewer){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(viewer),::view-transition-new(viewer){height:100%;object-fit:cover;object-position:top}
 iframe.wait-vid{border:0}
 .wait-vid{flex:1;min-height:0;width:100%;background:#000;object-fit:contain}
 .wait-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;background:var(--card);border-top:1px solid var(--ink)}
@@ -628,9 +633,18 @@ function openViewer(src,title,from){
   fr.src=src;fr.title=title;fr.setAttribute("allow","fullscreen");
   box.appendChild(bar);box.appendChild(fr);o.appendChild(box);
   if(from&&from.getBoundingClientRect){var r=from.getBoundingClientRect();box.style.transformOrigin=(r.left+r.width/2)+"px "+(r.top+r.height/2)+"px"}
-  document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add("in")});
-  o._close=function(){if(o.parentNode)document.body.removeChild(o);if(from)from.focus()};
-  x.addEventListener("click",o._close);o.addEventListener("click",function(e){if(e.target===o)o._close()});x.focus();
+  var vt=!!(from&&document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches));
+  function quiet(t){if(t&&t.finished)t.finished.catch(function(){});if(t&&t.ready)t.ready.catch(function(){});return t}
+  if(vt){o.classList.add("vt","in");from.style.viewTransitionName="viewer";
+    quiet(document.startViewTransition(function(){from.style.viewTransitionName="";box.style.viewTransitionName="viewer";document.body.appendChild(o);x.focus()})).finished.then(function(){box.style.viewTransitionName=""},function(){box.style.viewTransitionName=""})}
+  else{document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add("in")});x.focus()}
+  var closing=false;
+  function gone(){if(o.parentNode)document.body.removeChild(o);if(from&&from.isConnected)from.focus()}
+  o._close=function(){if(closing)return;closing=true;
+    if(!vt||!from.isConnected){gone();return}
+    box.style.viewTransitionName="viewer";
+    quiet(document.startViewTransition(function(){box.style.viewTransitionName="";gone();from.style.viewTransitionName="viewer"})).finished.then(function(){from.style.viewTransitionName=""},function(){from.style.viewTransitionName=""})};
+  x.addEventListener("click",o._close);o.addEventListener("click",function(e){if(e.target===o)o._close()});
 }
 function linkBtn(href,text,cls,tid){var a=el("a","btn"+(cls?" "+cls:""),text+" ↗");a.href=href;a.target="_blank";a.rel="noopener";if(tid)a.setAttribute("data-track",tid);return a}
 function block(h,t){var b=el("div","block");b.appendChild(el("h3",null,h));b.appendChild(el("p",null,t));return b}
@@ -641,7 +655,7 @@ function projectDetails(p,open){
   var dl=el("dl");
   if(p.link){var lr=el("dd","live-row");lr.appendChild(linkBtn(p.link,p.linkText,"primary","live:"+p.id));if(p.linkNote)lr.appendChild(el("span","small",p.linkNote));dl.appendChild(lr)}
   if(p.show){dl.appendChild(el("dt",null,"How it works"));var sg=el("dd","show3d");
-    p.show.forEach(function(m){var b=el("button","tile t-"+m.k);b.type="button";b.setAttribute("data-track","show:"+p.id+":"+m.k);b.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" full screen");
+    p.show.forEach(function(m){var b=el("button","tile t-"+m.k);b.type="button";b.setAttribute("data-track","show:"+p.id+":"+m.k);b.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" in a window");
       var art=el("div","art");art.innerHTML=SHOWART[m.art||m.k];b.appendChild(art);var c=el("span","tcap");c.appendChild(el("b",null,m.t));c.appendChild(el("small",null,m.s));b.appendChild(c);
       b.addEventListener("click",function(){openViewer(m.src,m.t,b)});sg.appendChild(b)});dl.appendChild(sg);
     if(p.showNote)dl.appendChild(el("dd","small",p.showNote))}
@@ -698,7 +712,7 @@ function projectPage(b,p){
   if(p.video)items.push({k:"video",t:p.vtitle||"Video tour",s:p.vshort||"",src:p.video,img:p.vposter});
   if(p.shot&&!p.show)items.push({k:"shot",t:"Screenshot",s:p.cap,img:p.shot});
   if(items.length){var sg=el("div","show3d");
-    items.forEach(function(m){var b2=el("button","tile t-"+m.k);b2.type="button";b2.setAttribute("data-track","show:"+p.id+":"+m.k);b2.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" full screen");
+    items.forEach(function(m){var b2=el("button","tile t-"+m.k);b2.type="button";b2.setAttribute("data-track","show:"+p.id+":"+m.k);b2.setAttribute("aria-label","Open the "+m.t.toLowerCase()+" in a window");
       var art=el("div","art");art.innerHTML=m.img?'<div class="screen"><img src="'+m.img+'" alt=""></div><i class="shadow"></i>':SHOWART[m.art||m.k];b2.appendChild(art);
       var c=el("span","tcap");c.appendChild(el("b",null,m.t));c.appendChild(el("small",null,m.s));b2.appendChild(c);
       b2.addEventListener("click",function(){if(m.k==="shot")showImage(m.img,"Screenshot of "+p.title+". "+m.s);else openViewer(m.src,m.t,b2)});sg.appendChild(b2)});
